@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>datx · de un prompt a un bloque</title>
 <style>
+
 @font-face{font-family:'Figtree';font-weight:400 800;src:url(Figtree.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:500;src:url(JetBrainsMono.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -51,29 +52,6 @@ svg.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke
 .caret{display:inline-block;width:3px;height:30px;background:#13836C;vertical-align:-6px;margin-left:2px}
 .enviar{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:#D5E1DF;color:#fff;font-size:28px;flex:none}
 .enviar.listo{background:linear-gradient(145deg,#20D49A,#13836C)}
-
-/* ===== Escena 4: portal ===== */
-#s4{background:#ECF4F3}
-.portal-top{position:absolute;left:0;right:0;top:0;height:92px;background:#082121;display:flex;align-items:center;padding:0 56px;gap:48px}
-.portal-top .logo{width:150px;height:53px}
-.portal-top nav{display:flex;gap:36px;font-size:21px;font-weight:600;color:#8FB3AE}
-.portal-top nav .act{color:#fff;position:relative}
-.portal-top nav .act::after{content:'';position:absolute;left:0;right:0;bottom:-33px;height:4px;border-radius:4px;background:#20D49A}
-.portal-top .yo{margin-left:auto;width:48px;height:48px;border-radius:50%;background:#13836C;color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px}
-.portal-cab{position:absolute;left:118px;right:118px;top:140px;display:flex;align-items:flex-end;justify-content:space-between}
-.portal-cab h1{font-size:50px;font-weight:800;color:#082E2F;letter-spacing:-.025em}
-.portal-cab p{font-size:22px;color:#5E7775;margin-top:6px}
-.buscar{width:420px;height:58px;border-radius:14px;background:#fff;border:1px solid #D2DFDC;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:20px;color:#93A7A4}
-.tarjeta{position:absolute;width:400px;height:220px;background:#fff;border:1px solid #D6E2DF;border-radius:20px;padding:24px 26px;box-shadow:0 1px 2px rgba(8,46,47,.05),0 12px 28px -14px rgba(8,46,47,.25);display:flex;flex-direction:column;gap:12px}
-.tarjeta .fila{display:flex;align-items:center;gap:16px}
-.tarjeta .mosaico{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:26px;color:#13836C;background:#DDF3EC;flex:none}
-.tarjeta h3{font-size:22px;font-weight:700;color:#082E2F;line-height:1.2}
-.tarjeta p{font-size:17px;color:#5E7775;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tarjeta .pie{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:15px;color:#5E7775}
-.est-pub{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:999px;background:#E3F5EE;color:#13836C;font-weight:700}
-.est-pub::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
-.nuevo{position:absolute;top:-14px;right:20px;background:#F59E0B;color:#2B1700;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(245,158,11,.8)}
-.expansor{position:absolute;background:#eef3f8;border-radius:20px;opacity:0}
 
 /* ===== Escena 5: bloque (estética del módulo) ===== */
 #s5{background:radial-gradient(900px 520px at 0% -10%,rgb(59 130 246/.10),transparent 70%),radial-gradient(900px 520px at 100% -10%,rgb(34 197 94/.10),transparent 70%),#eef3f8;color:#0f172a;padding:34px 60px}
@@ -129,7 +107,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 td.n{font-family:'JetBrains Mono',monospace;font-size:16.5px}
 .mini{height:6px;border-radius:4px;background:#dcfce7;margin-top:5px;overflow:hidden}
 .mini i{display:block;height:100%;background:#22c55e;border-radius:4px}
-.toast{position:absolute;right:60px;top:122px;z-index:7;display:flex;align-items:center;gap:16px;background:#0f172a;color:#fff;border-radius:16px;padding:18px 24px;font-size:19px;box-shadow:0 20px 40px -12px rgb(15 23 42/.55);opacity:0}
+.toast-viejo{position:absolute;right:60px;top:122px;z-index:7;display:flex;align-items:center;gap:16px;background:#0f172a;color:#fff;border-radius:16px;padding:18px 24px;font-size:19px;box-shadow:0 20px 40px -12px rgb(15 23 42/.55);opacity:0}
 .toast .ok{width:38px;height:38px;border-radius:50%;background:#22c55e;display:grid;place-items:center;font-size:22px;color:#052e16}
 .toast small{display:block;color:#94a3b8;font-size:16px;margin-top:2px}
 
@@ -139,6 +117,60 @@ td.n{font-family:'JetBrains Mono',monospace;font-size:16.5px}
 #cursor{position:absolute;left:0;top:0;width:36px;height:44px;z-index:30;opacity:0;transform-origin:4px 4px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
 .onda{position:absolute;width:20px;height:20px;border-radius:50%;border:4px solid #20D49A;z-index:29;opacity:0}
 .fundido{position:absolute;inset:0;background:#082121;opacity:0;z-index:40;pointer-events:none}
+
+
+/* ===== Escena 4: portal real de datx (diseño nativo 1670×940, escalado a 1080p) ===== */
+#s4{background:#fff}
+#portal{position:absolute;left:0;top:0;width:1670px;height:940px;transform:scale(1.14972);transform-origin:0 0;background:#fff;font-family:Figtree,sans-serif;color:#0f2524;overflow:hidden}
+.lat{position:absolute;left:0;top:0;bottom:0;width:234px;background:#0b2524;color:#c4d4d2;font-size:14.5px;display:flex;flex-direction:column}
+.lat .marca-emp{display:flex;align-items:center;gap:10px;padding:12px 20px;height:52px}
+.lat .marca-emp svg{width:28px;height:24px}
+.lat .marca-emp b{font-size:19px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.lat .item{display:flex;align-items:center;gap:10px;padding:7px 10px;margin:0 10px;border-radius:9px;color:#b9cbc9}
+.lat .item svg{font-size:17px;color:#8aa3a0}
+.lat .item.act{background:#143936;color:#3ddcaa;font-weight:600;margin-top:14px;padding:8px 10px}
+.lat .item.act svg{color:#3ddcaa}
+.lat .sec{font-size:12.5px;font-weight:700;color:#fff;padding:0 20px;margin:26px 0 8px}
+.lat .usuario{margin-top:auto;border-top:1px solid #17403c;display:flex;align-items:center;gap:10px;padding:14px 18px}
+.lat .usuario .av{width:28px;height:28px;border-radius:50%;background:#1a3a37;color:#9fb6b3;font-size:11px;display:grid;place-items:center}
+.lat .usuario b{display:block;color:#fff;font-size:14px;font-weight:600}
+.lat .usuario small{color:#8aa3a0;font-size:12px}
+.lat .usuario .cam{margin-left:auto;font-size:19px;color:#c4d4d2}
+.pcab{position:absolute;left:234px;right:0;top:0;height:56px;border-bottom:1px solid #e3eae9;display:flex;align-items:center;padding:0 24px;gap:10px}
+.pcab b{font-size:16px;font-weight:700}
+.pcab svg{font-size:19px;color:#3c5552}
+.nuevo-btn{margin-left:auto;display:flex;align-items:center;gap:8px;background:#f59e0b;color:#2b1700;font-weight:600;font-size:14.5px;padding:8px 14px;border-radius:9px;box-shadow:0 2px 6px -2px rgba(245,158,11,.6)}
+.pbar{position:absolute;left:234px;right:0;top:56px;height:50px;border-bottom:1px solid #e3eae9;display:flex;align-items:center;padding:0 24px}
+.pbuscar{width:384px;height:32px;border:1px solid #c9d5d3;border-radius:9px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#8a9e9b;font-size:13.5px}
+.pbuscar svg{font-size:16px;color:#5f7471}
+.pactivos{margin-left:auto;width:160px;height:32px;border:1px solid #c9d5d3;border-radius:9px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:14px}
+.plista{position:absolute;left:258px;top:126px;width:900px}
+.psec{overflow:hidden}
+.psec-cab{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;height:28px}
+.psec-cab svg{font-size:16px;color:#3c5552}
+.cuenta{min-width:18px;height:18px;border-radius:50%;border:1px solid #c9d5d3;font-size:10.5px;display:grid;place-items:center;color:#3c5552;font-weight:600}
+.pfila{display:flex;gap:16px;margin:10px 0 30px}
+.ptarj{width:440px;height:162px;border:1px solid #dbe4e2;border-radius:12px;background:#f8fafa;padding:16px 16px 14px;display:flex;flex-direction:column;position:relative}
+.ptarj h4{font-size:16.5px;font-weight:600;margin:2px 0 6px;color:#0f2524}
+.ptarj p{font-size:13.8px;line-height:1.45;color:#5a6f6c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ptarj .kebab{position:absolute;right:14px;top:18px;width:4px;height:16px;background:radial-gradient(circle,#3c5552 1.6px,transparent 1.8px) 0 0/4px 5.4px repeat-y}
+.ptarj .pie{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:#8a9e9b}
+.ptarj .pie svg{font-size:14px;color:#8a9e9b}
+.ptarj .pie .der{margin-left:auto;display:flex;align-items:center;gap:6px}
+.estado{font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:5px;border:1px solid #9be3c4;background:#ecfbf4;color:#0f8f5f}
+.estado.borr{border-color:#f5cf8a;background:#fff7e8;color:#a35f00}
+.etq-nuevo{position:absolute;right:34px;top:15px;background:#f59e0b;color:#2b1700;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.pcarp{position:absolute;left:1400px;top:106px;bottom:0;right:0;border-left:1px solid #e3eae9;padding:24px 20px 0 20px;font-size:14px}
+.pcarp .t{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:14px}
+.pcarp .t svg{font-size:17px;color:#3c5552}
+.pcarp .raiz{display:flex;align-items:center;gap:8px;background:#e6f6f1;color:#13836c;font-weight:500;padding:6px 10px;border-radius:9px}
+.pcarp .raiz svg{font-size:17px}
+.pcarp ul{list-style:none;margin:8px 0 0 18px;border-left:1px solid #dbe4e2}
+.pcarp li{display:flex;align-items:center;padding:9px 0 9px 16px;color:#1d3331}
+.pcarp li span{margin-left:auto;color:#8a9e9b;font-size:12px;margin-right:12px}
+.pcarp li i{width:14px;height:4px;background:radial-gradient(circle,#3c5552 1.5px,transparent 1.7px) 0 0/4.7px 4px repeat-x}
+.expansor{position:absolute;background:#eef3f8;border-radius:12px;opacity:0;z-index:8}
+.toast{display:none}
 </style>
 </head>
 <body>
@@ -150,7 +182,7 @@ td.n{font-family:'JetBrains Mono',monospace;font-size:16.5px}
   <div class="frase" id="s1frase">¿Y si pudieras pedir un tablero<br>como se lo pedís <em>a un compañero</em>?</div>
 </section>
 
-<!-- Escena 2 y 3: chat -->
+<!-- Escena 2: chat -->
 <section class="escena" id="s2">
   <div class="ventana" id="ventana">
     <div class="ventana-barra"><i></i><i></i><i></i><span>Asistente · conectado a datx</span></div>
@@ -162,15 +194,9 @@ td.n{font-family:'JetBrains Mono',monospace;font-size:16.5px}
           <div class="avatar">IA</div>
           <div class="resp-cuerpo">
             <div class="resp-txt" id="r0">Dale, lo armo con los datos de Contoso.</div>
-            <div class="paso" id="p1"><div class="est"><div class="giro"></div><div class="ok">✓</div></div><div class="txt">Buscando la definición oficial de <b>“Venta neta”</b></div><div class="det">SUM(SalesAmount)</div></div>
-            <div class="paso" id="p2"><div class="est"><div class="giro"></div><div class="ok">✓</div></div><div class="txt">Explorando la fuente <b>Contoso · dbo.FactSales</b></div><div class="det">3 regiones · 8 categorías</div></div>
-            <div class="paso" id="p3"><div class="est"><div class="giro"></div><div class="ok">✓</div></div><div class="txt">Probando la consulta</div><div class="det">correcta · 0,9 s</div></div>
-            <div class="sql" id="sql"><span class="k">SELECT</span> g.ContinentName <span class="k">AS</span> region, d.FiscalYear <span class="k">AS</span> ejercicio,
-       <span class="k">SUM</span>(f.SalesAmount) <span class="k">AS</span> venta_neta
-<span class="k">FROM</span> dbo.FactSales f <span class="k">JOIN</span> dbo.DimDate d <span class="k">ON</span> d.Datekey = f.DateKey <span class="k">…</span>
-<span class="k">WHERE</span> d.FiscalYear <span class="k">IN</span> (<span class="n">:ejercicio</span>, <span class="n">:ejercicio</span> - 1)</div>
-            <div class="paso" id="p4"><div class="est"><div class="giro"></div><div class="ok">✓</div></div><div class="txt">Armando el bloque: indicadores, gráfico, tabla y filtro de año</div><div class="det">+ exportar a Excel</div></div>
-            <div class="paso" id="p5"><div class="est"><div class="giro"></div><div class="ok">✓</div></div><div class="txt" id="p5txt">Guardando el bloque en datx</div><div class="det"></div></div>
+            <div class="paso" id="p1"><div class="est"><div class="giro"></div><div class="ok">✓</div></div><div class="txt">Usando la definición oficial de <b>“Venta neta”</b></div><div class="det">SUM(SalesAmount)</div></div>
+            <div class="paso" id="p2"><div class="est"><div class="giro"></div><div class="ok">✓</div></div><div class="txt">Probando las consultas en <b>Contoso</b></div><div class="det">3 regiones · 8 categorías</div></div>
+            <div class="paso" id="p3"><div class="est"><div class="giro"></div><div class="ok">✓</div></div><div class="txt" id="p3txt">Armando el bloque</div><div class="det">indicadores · gráfico · tabla · filtro</div></div>
             <div class="final" id="final">Listo. Ya está en datx, junto a tus otros bloques.</div>
           </div>
         </div>
@@ -185,17 +211,38 @@ td.n{font-family:'JetBrains Mono',monospace;font-size:16.5px}
 
 <!-- Escena 4: portal -->
 <section class="escena" id="s4">
-  <div class="portal-top">
-    <svg class="logo"><use href="#dxl0"/></svg>
-    <nav><span class="act">Bloques</span><span>Fuentes</span><span>Conocimiento</span><span>Configuración</span></nav>
-    <div class="yo">GN</div>
+ <div id="portal">
+  <aside class="lat">
+    <div class="marca-emp"><svg viewBox="0 0 140 117"><use href="#dxl4"/></svg><b>Contoso</b></div>
+    <div class="item act"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="10" height="10" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><path d="M3 11V4a1 1 0 0 1 1-1h6v8M13 21h7a1 1 0 0 0 1-1v-6h-8"/></svg>Bloques</div>
+    <div class="sec">Fijados</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><path d="M12 17v5M9 10.76V6h6v4.76l2 3.24H7z"/><path d="M8 2h8"/></svg>Ventas por cliente …</div>
+    <div class="sec">Editores</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg>Conectar mi IA</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>Conocimiento</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Guías</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg>Papelera</div>
+    <div class="sec">Administración</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Usuarios y grupos</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Fuentes de datos</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>Correo</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg>Marca y perfil</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Auditoría</div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg>Estadísticas</div>
+    <div class="usuario"><div class="av">GN</div><div><b>Gonzalo Neira</b><small>Admin</small></div><svg class="ico cam" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+  </aside>
+  <div class="pcab"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="10" height="10" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><path d="M3 11V4a1 1 0 0 1 1-1h6v8M13 21h7a1 1 0 0 0 1-1v-6h-8"/></svg><b>Bloques</b>
+    <div class="nuevo-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nuevo bloque</div></div>
+  <div class="pbar"><div class="pbuscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Buscar...</div>
+    <div class="pactivos">Activos <svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div></div>
+  <div class="plista" id="plista"></div>
+  <div class="pcarp">
+    <div class="t">Carpetas <svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v5M9.5 13.5h5"/></svg></div>
+    <div class="raiz"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><rect x="15" y="17" width="6" height="5" rx="1"/><path d="M6 9v10h9M6 12h9"/></svg>Carpetas<svg class="ico" viewBox="0 0 24 24" style="margin-left:auto"><path d="m18 15-6-6-6 6"/></svg></div>
+    <ul><li>Cantesur<span>2</span><i></i></li><li>Comercial<span></span><i></i></li><li>Contabilidad<span>2</span><i></i></li><li>datx<span>2</span><i></i></li><li>Finanzas<span>2</span><i></i></li><li>La Esquina restaura…<span>2</span><i></i></li><li>Pedidos y despacho<span>2</span><i></i></li><li>Personal<span>1</span><i></i></li></ul>
   </div>
-  <div class="portal-cab">
-    <div><h1>Bloques</h1><p>Tableros, informes y herramientas de tu empresa</p></div>
-    <div class="buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Buscar bloques…</div>
-  </div>
-  <div id="tarjetas"></div>
-  <div class="expansor" id="expansor"></div>
+ </div>
+ <div class="expansor" id="expansor"></div>
 </section>
 
 <!-- Escena 5: bloque -->
@@ -237,7 +284,6 @@ td.n{font-family:'JetBrains Mono',monospace;font-size:16.5px}
       <table><thead><tr><th>Categoría</th><th class="n">Venta neta</th><th class="n">Variación</th></tr></thead><tbody id="cats"></tbody></table>
     </div>
   </div>
-  <div class="toast" id="toast"><div class="ok">✓</div><div>Descargado: <b>ventas-region-categoria-2008.xlsx</b><small>Con los filtros aplicados: Ejercicio 2008 · Todas las regiones</small></div></div>
 </section>
 
 <!-- Escena 6 -->
@@ -268,6 +314,18 @@ const clase = v => v>0.0005?'sube':(v<-0.0005?'baja':'igual');
 const flecha = v => v>0.0005?'▲':(v<-0.0005?'▼':'■');
 function show(el,o,dy=0,sc=1){el.style.opacity=o;el.style.transform=`translateY(${dy}px) scale(${sc})`;}
 
+// ---------- línea de tiempo (segundos) ----------
+const T = {
+  fin1: 4.6,                       // escena 1
+  chat0: 4.4, escribe0: 5.6, escribe1: 12.4, enviar: 13.1,
+  pasos: [[14.3,15.1],[15.3,16.1],[16.3,17.1]], final: 17.4, chat1: 19.4,
+  portal0: 19.1, tarjeta: 20.4, clic: 23.6, expande0: 23.85, expande1: 24.6,
+  bloque0: 24.5, selClic: 28.4, opClic: 30.2, cambio0: 30.5, cambio1: 31.7,
+  tip0: 34.0, tip1: 38.0, bloque1: 41.2,
+  cierre0: 41.0, DUR: 49
+};
+window.DURACION = T.DUR;
+
 // ---------- datos reales (Contoso · dbo.FactSales, por ejercicio) ----------
 const TOT = {2007:{v:4561940955.02,m:2595033986.21,u:16984310},2008:{v:4111233534.68,m:2337884695.06,u:16511811},2009:{v:3740483119.18,m:2115842325.83,u:19824333}};
 const REG = [['Norteamérica',{2007:2875499132.11,2008:2397299780.89,2009:2014506603.43}],
@@ -282,38 +340,34 @@ const CAT = [['Electrodomésticos',{2007:1375117996.81,2008:1426891288.45,2009:1
              ['Juegos y juguetes',{2007:42429666.08,2008:41929029.20,2009:65337761.59}],
              ['Música, películas y audiolibros',{2007:74975760.83,2008:53303972.44,2009:37524972.71}]];
 
-// ---------- construcción estática ----------
-const PROMPT = 'Armame un bloque en datx con la venta neta del año por región y por categoría de producto, comparada con el año anterior. Que tenga un filtro de año y que se pueda exportar a Excel.';
-// tiempos de cada letra (ritmo humano, determinista)
-const T_ESC0 = 6.4, T_ESC1 = 16.6;
-const tLetra = (()=>{let acc=[],s=0;for(let i=0;i<PROMPT.length;i++){const c=PROMPT[i];let d=1+0.45*Math.sin(i*1.7)+0.3*Math.sin(i*0.37);if(c===' ')d*=1.25;if(c==='.'||c===',')d*=2.6;s+=d;acc.push(s);}return acc.map(x=>T_ESC0+(T_ESC1-T_ESC0)*x/s);})();
+// ---------- prompt ----------
+const PROMPT = 'Armame un bloque en datx con la venta neta del año por región y por categoría de producto, comparada con el año anterior, con un filtro de año.';
+const tLetra = (()=>{let acc=[],s=0;for(let i=0;i<PROMPT.length;i++){const c=PROMPT[i];let d=1+0.45*Math.sin(i*1.7)+0.3*Math.sin(i*0.37);if(c===' ')d*=1.25;if(c==='.'||c===',')d*=2.6;s+=d;acc.push(s);}return acc.map(x=>T.escribe0+(T.escribe1-T.escribe0)*x/s);})();
 
-const ICO = {
-  grafico:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
-  recibo:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/>',
-  calendario:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
-  usuarios:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-  dinero:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
-  tendencia:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
-  caja:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>',
-  check:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'
-};
-const TARJ = [
-  ['Ventas por región y categoría','Ver la venta neta del ejercicio elegido por región, país y categoría de producto, y cómo está frente al ejercicio anterior','grafico',true],
-  ['Estado de resultados','Ver el estado de resultados por ejercicio, con los grandes rubros agrupados o desplegados y márgenes sobre ventas','recibo'],
-  ['Gastos de marketing','Cargar los gastos de marketing y ver cuánto se gasta por mes en el ejercicio, por moneda y por canal','dinero'],
-  ['Agenda comercial','Registrar visitas, llamadas y cotizaciones con clientes y prospectos, y ver el estado de la cartera','calendario'],
-  ['Presupuesto económico','Armar el presupuesto del ejercicio partiendo del real del año anterior, con supuestos de inflación y crecimiento','tendencia'],
-  ['Seguimiento comercial','Seguir la gestión comercial: actividad, cobertura de la cartera, clientes recuperados y nuevos','usuarios'],
-  ['Pedidos de ventas','Cargar los pedidos con uno o varios artículos y seguir cuándo depósito los arma y despacha','caja'],
-  ['Cierre contable','Seguir el avance del cierre contable mensual por capítulo del balance, con responsables y demoras','check'],
+// ---------- portal: carpetas y tarjetas (como en datx) ----------
+const PIN = '<svg class="ico" viewBox="0 0 24 24"><path d="M12 17v5M9 10.76V6h6v4.76l2 3.24H7z"/><path d="M8 2h8"/></svg>';
+const USR = '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+const RELOJ = '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const CARP = '<svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+const tarjeta = (tit,desc,id='',nuevo=false) => `<div class="ptarj" ${id?`id="${id}"`:''}>${nuevo?'<span class="etq-nuevo">Nuevo</span>':''}<span class="kebab"></span><h4>${tit}</h4><p>${desc}</p>
+  <div class="pie">${PIN}<span class="estado ${nuevo?'borr':''}">${nuevo?'Borrador':'Publicado'}</span><span class="der">${USR}Gonzalo Neira ${RELOJ}</span></div></div>`;
+const SECS = [
+  ['Sin carpeta','2',[['Ventas por región y categoría','Ver la venta neta del ejercicio elegido por región y categoría de producto, y cómo está frente al ejercicio anterior','tNueva',true],
+                    ['Ventas por cliente y producto','Ver qué se vendió, a qué clientes y en qué meses, cruzando el Excel de ventas con el catálogo de productos']],'secNueva'],
+  ['Cantesur','2',[['Seguimiento comercial','Que la dirección siga la gestión del comercial: actividad, cobertura de la cartera, clientes recuperados y nuevos, y comente sus acciones'],
+                  ['Agenda comercial','Que el comercial registre las visitas, llamadas y cotizaciones que hace o planifica con clientes y prospectos, y vea su agenda y el estado de su cartera']]],
+  ['Contabilidad','2',[['Cierre contable · Control de gestión','Que control de gestión siga el avance del cierre contable mensual de contabilidad: avance global y por capítulo del balance (Activo, Pasivo, Patrimonio neto y resultados), con el detalle por cuenta'],
+                      ['Cierre contable · Contabilidad','Que contabilidad registre el avance del cierre contable mensual: cada cuenta del balance con su responsable, su tarea de cierre y su estado (Pendiente, En proceso, Terminado) con fecha y hora']]],
+  ['datx','2',[['Manual de marca datX','Consultar el manual de marca de datX: logo, versiones, ícono, área de protección, usos incorrectos, colores y tipografía'],
+              ['Mejoras de datx','Seguir los problemas y mejoras de la plataforma datx: propuesta, comentarios y si ya están hechos']]],
+  ['Finanzas','2',[['Presupuesto económico','Armar el presupuesto económico de un ejercicio (noviembre a octubre) partiendo del estado de resultados real del ejercicio anterior: supuestos generales de inflación y crecimiento'],
+                  ['Estado de resultados','Ver el estado de resultados por ejercicio (noviembre a octubre), con los grandes rubros agrupados o desplegados por concepto, márgenes sobre ventas y comparación con el ejercicio anterior']]],
 ];
-const CW=400, CH=220, GAP=28, X0=118, Y0=300;
-const slot = i => [X0+(i%4)*(CW+GAP), Y0+Math.floor(i/4)*(CH+GAP+10)];
-$('tarjetas').innerHTML = TARJ.map((c,i)=>`<div class="tarjeta" id="t${i}">${c[3]?'<div class="nuevo" id="badge">Nuevo</div>':''}
-  <div class="fila"><div class="mosaico"><svg class="ico" viewBox="0 0 24 24">${ICO[c[2]]}</svg></div><h3>${c[0]}</h3></div>
-  <p>${c[1]}</p><div class="pie"><span class="est-pub">${c[3]?'Recién creado':'Publicado'}</span><span>· ${c[3]?'hace unos segundos':'Contoso'}</span></div></div>`).join('');
+$('plista').innerHTML = SECS.map(s=>`<div class="psec" ${s[3]?`id="${s[3]}"`:''}><div class="psec-cab">${CARP}${s[0]}<span class="cuenta">${s[1]}</span></div>
+  <div class="pfila">${s[2].map(c=>tarjeta(c[0],c[1],c[2],c[3])).join('')}</div></div>`).join('');
+const ALTO_SEC = 28+10+162+30;
 
+// ---------- bloque: estructura ----------
 $('regiones').innerHTML = REG.map((r,i)=>`<div class="grupo"><div class="nom">${r[0]}</div>
   <div class="barra-f"><div class="barra act" id="ba${i}"></div><span class="v" id="va${i}"></span></div>
   <div class="barra-f"><div class="barra ant" id="bp${i}"></div><span class="v t" id="vp${i}"></span></div></div>`).join('');
@@ -322,15 +376,15 @@ $('cats').innerHTML = CAT.map((c,i)=>`<tr><td>${c[0]}<div class="mini"><i id="cm
 // ---------- cursor ----------
 const _ult={};
 function centro(id,dx=0,dy=0){const r=$(id).getBoundingClientRect();if(r.width>0)_ult[id]=[r.left+r.width/2,r.top+r.height/2];const c=_ult[id]||[960,540];return [c[0]+dx,c[1]+dy];}
-const CUR = [ // [t, objetivo]
-  [16.4,[1250,640]],[17.6,()=>centro('enviar',4,6)],[19.4,()=>centro('enviar',4,6)],
-  [37.4,[1500,820]],[38.8,[1500,820]],[39.9,()=>centro('t0',30,10)],[41.2,()=>centro('t0',30,10)],
-  [45.0,[1300,700]],[46.4,()=>centro('selEj',40,8)],[47.8,()=>centro('selEj',40,8)],[48.5,()=>centro('op08',20,4)],[49.4,()=>centro('op08',20,4)],
-  [52.0,()=>centro('op08',20,4)],[53.4,()=>barraPunto()],[57.2,()=>barraPunto()],[58.6,()=>centro('exportar',10,8)],[63.5,()=>centro('exportar',10,8)],
-];
-const CLICS = [18.6, 40.6, 46.8, 48.9, 59.0];
-const CUR_VIS = [[16.4,19.6],[37.4,41.3],[45.0,63.8]];
 function barraPunto(){const r=$('ba1').getBoundingClientRect();return [r.right-30, r.top+r.height/2+4];}
+const CUR = [
+  [11.6,[1250,640]],[12.6,()=>centro('enviar',4,6)],[13.7,()=>centro('enviar',4,6)],
+  [21.4,[1300,880]],[22.2,[1300,880]],[23.2,()=>centro('tNueva',40,0)],[24.0,()=>centro('tNueva',40,0)],
+  [26.6,[1300,700]],[28.0,()=>centro('selEj',40,8)],[28.9,()=>centro('selEj',40,8)],[29.6,()=>centro('op08',20,4)],[30.4,()=>centro('op08',20,4)],
+  [32.4,()=>centro('op08',20,4)],[33.8,()=>barraPunto()],[38.2,()=>barraPunto()],[39.6,[1500,760]],
+];
+const CLICS = [T.enviar, T.clic, T.selClic, T.opClic];
+const CUR_VIS = [[11.6,13.9],[21.4,24.1],[26.6,39.8]];
 function resolver(o){return typeof o==='function'?o():o;}
 function posCursor(t){
   if(t<=CUR[0][0]) return resolver(CUR[0][1]);
@@ -340,96 +394,82 @@ function posCursor(t){
 }
 
 // ---------- rótulos ----------
-const ROT = [[6.0,19.4,1,'Pedís lo que necesitás, en tus palabras.'],
-             [20.0,35.0,2,'Usa la definición de tu empresa y tus datos reales.'],
-             [36.6,41.4,3,'Aparece en datx, junto a tus otros bloques.'],
-             [43.0,65.6,4,'Listo para usar y compartir.']];
+const ROT = [[5.4,13.9,1,'Pedís lo que necesitás, en tus palabras.'],
+             [14.2,19.0,2,'Usa la definición de tu empresa y tus datos reales.'],
+             [19.9,24.2,3,'Aparece en datx, junto a tus otros bloques.'],
+             [26.0,40.8,4,'Listo para usar y compartir.']];
 
-// ---------- pasos del asistente ----------
-const PASOS = [['p1',20.4,22.4],['p2',22.8,24.8],['p3',25.2,28.6],['p4',29.0,31.4],['p5',31.8,33.4]];
+// ---------- eventos de audio ----------
+window.EVENTOS = {
+  teclas: tLetra, clics: CLICS, pops: T.pasos.map(p=>p[1]).concat([T.tarjeta+.3]),
+  transiciones: [T.chat0, T.portal0, T.expande0, T.cierre0], cambio: [T.cambio0], DUR: T.DUR
+};
 
 // ---------- render ----------
 function render(t){
   // Escena 1
-  show($('s1'), 1-ease(prog(t,4.5,5.2)));
+  show($('s1'), 1-ease(prog(t,T.fin1-.6,T.fin1)));
   show($('s1logo'), eout(prog(t,.3,1.4)), 0, .9+.1*eout(prog(t,.3,1.4)));
-  show($('s1frase'), eout(prog(t,1.5,2.4)), 24*(1-eout(prog(t,1.5,2.4))));
+  show($('s1frase'), eout(prog(t,1.4,2.3)), 24*(1-eout(prog(t,1.4,2.3))));
 
-  // Escena 2-3 (chat)
-  const vChat = ventana(t,5.0,35.9,.7);
-  show($('s2'), vChat);
-  $('ventana').style.transform = `translateY(${30*(1-eout(prog(t,5,5.8)))}px) scale(${1-0.04*ease(prog(t,35,35.9))})`;
+  // Escena 2 (chat)
+  show($('s2'), ventana(t,T.chat0,T.chat1,.6));
+  $('ventana').style.transform = `translateY(${30*(1-eout(prog(t,T.chat0,T.chat0+.8)))}px) scale(${1-0.04*ease(prog(t,T.chat1-.9,T.chat1))})`;
   const n = tLetra.filter(x=>x<=t).length;
-  const enviado = t>=18.7;
+  const enviado = t>=T.enviar+.1;
   const txt = enviado ? '' : PROMPT.slice(0,n);
-  const caretOn = (Math.floor(t*2.2)%2===0) || (t>T_ESC0 && t<T_ESC1);
-  $('entrada').innerHTML = (txt? txt : '<span class="ph">Escribí lo que necesitás…</span>') + (t>5.8 && !enviado && caretOn ? '<span class="caret"></span>' : '');
-  $('compositor').classList.toggle('foco', t>5.8 && !enviado);
+  const caretOn = (Math.floor(t*2.2)%2===0) || (t>T.escribe0 && t<T.escribe1);
+  $('entrada').innerHTML = (txt? txt : '<span class="ph">Escribí lo que necesitás…</span>') + (t>T.chat0+.6 && !enviado && caretOn ? '<span class="caret"></span>' : '');
+  $('compositor').classList.toggle('foco', t>T.chat0+.6 && !enviado);
   $('enviar').classList.toggle('listo', n>0 && !enviado);
-  const pres = prog(t,18.55,18.75); $('enviar').style.transform = `scale(${1-0.12*Math.sin(Math.PI*pres)})`;
-  show($('vacio'), 1-ease(prog(t,18.6,19.0)));
+  $('enviar').style.transform = `scale(${1-0.12*Math.sin(Math.PI*prog(t,T.enviar-.1,T.enviar+.1))})`;
+  show($('vacio'), 1-ease(prog(t,T.enviar,T.enviar+.4)));
   $('burbuja').textContent = PROMPT;
-  const kB = eout(prog(t,18.7,19.3));
-  $('burbuja').style.display = t>=18.7 ? '' : 'none';
+  const kB = eout(prog(t,T.enviar+.1,T.enviar+.6));
+  $('burbuja').style.display = enviado ? '' : 'none';
   show($('burbuja'), kB, 40*(1-kB));
-  $('resp').style.display = t>=19.5 ? '' : 'none';
-  show($('r0'), eout(prog(t,19.6,20.1)), 10*(1-eout(prog(t,19.6,20.1))));
-  for(const [id,a,b] of PASOS){
-    const el=$(id); el.style.display = t>=a ? '' : 'none';
-    show(el, eout(prog(t,a,a+.35)), 14*(1-eout(prog(t,a,a+.35))));
+  $('resp').style.display = t>=T.enviar+.6 ? '' : 'none';
+  show($('r0'), eout(prog(t,T.enviar+.7,T.enviar+1.1)), 10*(1-eout(prog(t,T.enviar+.7,T.enviar+1.1))));
+  T.pasos.forEach(([a,b],i)=>{
+    const el=$('p'+(i+1)); el.style.display = t>=a ? '' : 'none';
+    show(el, eout(prog(t,a,a+.3)), 14*(1-eout(prog(t,a,a+.3))));
     const hecho = t>=b;
     el.querySelector('.giro').style.opacity = hecho?0:1;
-    el.querySelector('.giro').style.transform = `rotate(${t*540}deg)`;
+    el.querySelector('.giro').style.transform = `rotate(${t*600}deg)`;
     el.querySelector('.ok').style.opacity = hecho?1:0;
-    el.querySelector('.ok').style.transform = `scale(${hecho?.6+.4*eout(prog(t,b,b+.3)):0})`;
-    el.querySelector('.det').style.opacity = eout(prog(t,b,b+.4));
-  }
-  $('p5txt').innerHTML = t>=33.4 ? 'Bloque <b>“Ventas por región y categoría”</b> guardado en datx' : 'Guardando el bloque en datx';
-  $('sql').style.display = t>=25.6 ? '' : 'none';
-  const kS = eout(prog(t,25.6,26.3)); $('sql').style.opacity=kS; $('sql').style.maxHeight = (150*kS)+'px';
-  $('final').style.display = t>=33.8 ? '' : 'none';
-  show($('final'), eout(prog(t,33.8,34.3)), 10*(1-eout(prog(t,33.8,34.3))));
+    el.querySelector('.ok').style.transform = `scale(${hecho?.6+.4*eout(prog(t,b,b+.25)):0})`;
+    el.querySelector('.det').style.opacity = eout(prog(t,b,b+.35));
+  });
+  $('p3txt').innerHTML = t>=T.pasos[2][1] ? 'Bloque <b>“Ventas por región y categoría”</b> guardado en datx' : 'Armando el bloque';
+  $('final').style.display = t>=T.final ? '' : 'none';
+  show($('final'), eout(prog(t,T.final,T.final+.4)), 10*(1-eout(prog(t,T.final,T.final+.4))));
 
   // Escena 4 (portal)
-  show($('s4'), t>=35.4 && t<42.6 ? eout(prog(t,35.4,36.2)) : 0);
-  const kMov = ease(prog(t,36.7,37.5));
-  TARJ.forEach((c,i)=>{
-    const el=$('t'+i);
-    if(i===0){
-      const [x,y]=slot(0); const k=eout(prog(t,37.2,38.0));
-      const hov = ease(prog(t,39.7,40.1)), clic = Math.sin(Math.PI*prog(t,40.55,40.8));
-      el.style.left=x+'px'; el.style.top=y+'px'; el.style.opacity=k;
-      el.style.transform=`translateY(${(1-k)*30-6*hov}px) scale(${(0.9+0.1*k)*(1+0.02*hov)*(1-0.02*clic)})`;
-      el.style.borderColor = hov>0 ? `rgba(32,212,154,${hov})` : '';
-      const pulso = t>38 && t<39.7 ? .5+.5*Math.sin((t-38)*6) : 0;
-      el.style.boxShadow = `0 0 0 ${4*Math.max(hov,pulso*k)}px rgba(32,212,154,.35), 0 ${12+14*hov}px ${28+16*hov}px -14px rgba(8,46,47,${.25+.15*hov})`;
-      $('badge').style.transform = `scale(${eout(prog(t,37.7,38.1))})`;
-    } else {
-      const [x0,y0]=slot(i-1), [x1,y1]=slot(i);
-      if(i===7){ // la última sale del encuadre visible
-        el.style.left=lerp(x0,x1,kMov)+'px'; el.style.top=lerp(y0,y1,kMov)+'px'; el.style.opacity=1-kMov*.0;
-      } else { el.style.left=lerp(x0,x1,kMov)+'px'; el.style.top=lerp(y0,y1,kMov)+'px'; }
-      el.style.opacity = i===7 ? 1 : 1;
-    }
-  });
-  // expansión de la tarjeta al bloque
-  const kE = ease(prog(t,40.9,41.7));
+  show($('s4'), t>=T.portal0 && t<T.expande1+.6 ? eout(prog(t,T.portal0,T.portal0+.7)) : 0);
+  const kSec = ease(prog(t,T.tarjeta,T.tarjeta+.8));
+  const sec=$('secNueva'); sec.style.height=(ALTO_SEC*kSec)+'px'; sec.style.opacity=eout(prog(t,T.tarjeta+.3,T.tarjeta+1.0));
+  const tn=$('tNueva');
+  const hov = ease(prog(t,T.clic-.7,T.clic-.35)), clic = Math.sin(Math.PI*prog(t,T.clic-.05,T.clic+.2));
+  const pulso = t>T.tarjeta+1 && t<T.clic-.7 ? .5+.5*Math.sin((t-T.tarjeta-1)*6) : 0;
+  tn.style.transform=`translateY(${-3*hov}px) scale(${1-0.015*clic})`;
+  tn.style.borderColor = `rgba(32,212,154,${Math.max(hov,pulso)})`;
+  tn.style.background = hov>0 ? '#fff' : '';
+  tn.style.boxShadow = `0 0 0 ${3*Math.max(hov,pulso)}px rgba(32,212,154,.3), 0 ${8*hov}px ${20*hov}px -10px rgba(8,46,47,.3)`;
   const ex=$('expansor');
-  if(t>=40.9){const [x,y]=slot(0);
-    ex.style.left=lerp(x,0,kE)+'px'; ex.style.top=lerp(y,0,kE)+'px'; ex.style.width=lerp(CW,1920,kE)+'px'; ex.style.height=lerp(CH,1080,kE)+'px';
-    ex.style.borderRadius=lerp(20,0,kE)+'px'; ex.style.opacity=Math.min(1,prog(t,40.9,41.15));
+  if(t>=T.expande0){const r=tn.getBoundingClientRect(); if(r.width>0) _ult.tn=r; const R=_ult.tn;
+    const k=ease(prog(t,T.expande0,T.expande1));
+    ex.style.left=lerp(R.left,0,k)+'px'; ex.style.top=lerp(R.top,0,k)+'px'; ex.style.width=lerp(R.width,1920,k)+'px'; ex.style.height=lerp(R.height,1080,k)+'px';
+    ex.style.borderRadius=lerp(14,0,k)+'px'; ex.style.opacity=Math.min(1,prog(t,T.expande0,T.expande0+.2));
   } else ex.style.opacity=0;
 
   // Escena 5 (bloque)
-  show($('s5'), t>=41.6 && t<67 ? Math.min(eout(prog(t,41.6,42.1)), 1) : 0);
-  const pasoE = (a)=>{const k=eout(prog(t,a,a+.5));return [k,18*(1-k)];};
-  [['bcab',42.0],['bfil',42.2],['bkpis',42.4],['bfila',42.7]].forEach(([id,a])=>{const [k,dy]=pasoE(a);show($(id),k,dy);});
-  const kA = ease(prog(t,49.3,50.5));          // 2009 -> 2008
-  const kIn = eout(prog(t,42.5,44.0));         // conteo inicial
+  show($('s5'), t>=T.bloque0 && t<T.cierre0+1 ? eout(prog(t,T.bloque0,T.bloque0+.5)) : 0);
+  [['bcab',.4],['bfil',.6],['bkpis',.8],['bfila',1.1]].forEach(([id,d])=>{const a=T.bloque0+d;const k=eout(prog(t,a,a+.5));show($(id),k,18*(1-k));});
+  const kA = ease(prog(t,T.cambio0,T.cambio1));
+  const kIn = eout(prog(t,T.bloque0+.9,T.bloque0+2.4));
   const ej = kA>=.5?2008:2009;
-  const V = (o)=>lerp(o[2009],o[2008],kA);
-  const VA = (o)=>lerp(o[2008],o[2007],kA);
-  const tv=V({2009:TOT[2009].v,2008:TOT[2008].v}), ta=VA({2008:TOT[2008].v,2007:TOT[2007].v});
+  const V = o=>lerp(o[2009],o[2008],kA), VA = o=>lerp(o[2008],o[2007],kA);
+  const tv=lerp(TOT[2009].v,TOT[2008].v,kA), ta=lerp(TOT[2008].v,TOT[2007].v,kA);
   $('kVenta').textContent = '$ '+nf1(tv*kIn/1e6)+' M';
   const dv=tv/ta-1; $('kVentaC').innerHTML = `<span class="${clase(dv)}">${flecha(dv)} ${pct(dv)}</span> vs ${ej-1} ($ ${nf1(ta/1e6)} M)`;
   const mp=lerp(TOT[2009].m/TOT[2009].v,TOT[2008].m/TOT[2008].v,kA), mpa=lerp(TOT[2008].m/TOT[2008].v,TOT[2007].m/TOT[2007].v,kA);
@@ -439,60 +479,49 @@ function render(t){
   $('kUni').textContent = nf1(uv*kIn/1e6)+' M';
   const du=uv/ua-1; $('kUniC').innerHTML = `<span class="${clase(du)}">${flecha(du)} ${pct(du)}</span> vs ${ej-1}`;
   $('legAct').textContent='Ejercicio '+ej; $('legAnt').textContent='Ejercicio '+(ej-1); $('catSub').textContent='vs. '+(ej-1);
-  // barras
   const maxR = lerp(Math.max(...REG.map(r=>Math.max(r[1][2009],r[1][2008]))), Math.max(...REG.map(r=>Math.max(r[1][2008],r[1][2007]))), kA);
-  const anchoMax = 600;
   REG.forEach((r,i)=>{
-    const kb = eout(prog(t,43.0+i*.15,44.2+i*.15));
+    const kb = eout(prog(t,T.bloque0+1.4+i*.15,T.bloque0+2.6+i*.15));
     const a=V(r[1]), p=VA(r[1]);
-    $('ba'+i).style.width=(anchoMax*a/maxR*kb)+'px'; $('bp'+i).style.width=(anchoMax*p/maxR*kb)+'px';
+    $('ba'+i).style.width=(600*a/maxR*kb)+'px'; $('bp'+i).style.width=(600*p/maxR*kb)+'px';
     $('va'+i).textContent='$ '+nf1(a/1e6)+' M'; $('vp'+i).textContent='$ '+nf1(p/1e6)+' M';
     $('va'+i).style.opacity=$('vp'+i).style.opacity=kb;
   });
-  // tooltip Asia
-  const kT = ventana(t,53.5,57.6,.3);
+  const kT = ventana(t,T.tip0,T.tip1,.3);
   const tip=$('tip'); tip.style.opacity=kT;
   if(kT>0){const card=$('cardReg').getBoundingClientRect(), b=$('ba1').getBoundingClientRect();
     const a=REG[1][1][2008], p=REG[1][1][2007], d=a/p-1;
     tip.innerHTML=`<b>Asia · Ejercicio 2008</b><br>$ ${nf1(a/1e6)} M &nbsp;<span style="color:#4ade80;font-weight:700">▲ ${pct(d)}</span> vs 2007`;
-    tip.style.left=(b.right-card.left-30-20)+'px'; tip.style.top=(b.top-card.top-92)+'px';
+    tip.style.left=(b.right-card.left-50)+'px'; tip.style.top=(b.top-card.top-92)+'px';
     tip.style.transform=`translateY(${8*(1-kT)}px)`;
     $('ba1').style.filter=`brightness(${1+.12*kT})`;
   } else $('ba1').style.filter='';
-  // categorías
   const maxC = lerp(Math.max(...CAT.map(c=>c[1][2009])), Math.max(...CAT.map(c=>c[1][2008])), kA);
   CAT.forEach((c,i)=>{
-    const kc=eout(prog(t,43.0+i*.08,44.0+i*.08));
+    const kc=eout(prog(t,T.bloque0+1.4+i*.08,T.bloque0+2.4+i*.08));
     const a=V(c[1]), p=VA(c[1]), d=a/p-1;
     $('cv'+i).textContent='$ '+nf1(a*kc/1e6)+' M';
     $('cp'+i).innerHTML=`<span class="${clase(d)}">${flecha(d)} ${pct(d)}</span>`; $('cp'+i).style.opacity=kc;
     $('cm'+i).style.width=(100*a/maxC*kc)+'%';
   });
-  // selector de ejercicio
-  const abierto = t>=46.9 && t<49.0;
+  const abierto = t>=T.selClic+.1 && t<T.opClic;
   $('menuEj').style.display = abierto ? '' : 'none';
-  if(abierto){ const k=eout(prog(t,46.9,47.15)); $('menuEj').style.opacity=k; $('menuEj').style.transform=`translateY(${-8*(1-k)}px)`; }
-  $('selEj').classList.toggle('foco', t>=46.9 && t<49.6);
-  $('selEj').textContent = t>=49.0 ? 'Ejercicio 2008' : 'Ejercicio 2009';
-  $('op08').classList.toggle('hov', t>=48.2);
-  $('op09').classList.toggle('hov', t>=47.2 && t<48.2);
-  // exportar
-  const kX = Math.sin(Math.PI*prog(t,58.95,59.2));
-  $('exportar').style.transform=`scale(${1-0.05*kX})`;
-  const kTo = ventana(t,59.5,64.2,.4);
-  $('toast').style.opacity=kTo; $('toast').style.transform=`translateY(${20*(1-kTo)}px)`;
+  if(abierto){ const k=eout(prog(t,T.selClic+.1,T.selClic+.35)); $('menuEj').style.opacity=k; $('menuEj').style.transform=`translateY(${-8*(1-k)}px)`; }
+  $('selEj').classList.toggle('foco', t>=T.selClic+.1 && t<T.opClic+.6);
+  $('selEj').textContent = t>=T.opClic ? 'Ejercicio 2008' : 'Ejercicio 2009';
+  $('op08').classList.toggle('hov', t>=T.opClic-.8);
+  $('op09').classList.toggle('hov', t>=T.selClic+.4 && t<T.opClic-.8);
 
   // Escena 6
-  const v6 = t>=66 ? eout(prog(t,66,66.8)) : 0;
-  show($('s6'), v6);
-  show($('s6logo'), eout(prog(t,66.4,67.5)), 0, .9+.1*eout(prog(t,66.4,67.5)));
-  show($('s6frase'), eout(prog(t,67.6,68.5)), 20*(1-eout(prog(t,67.6,68.5))));
-  show($('s6url'), eout(prog(t,68.6,69.4)), 14*(1-eout(prog(t,68.6,69.4))));
+  show($('s6'), t>=T.cierre0 ? eout(prog(t,T.cierre0,T.cierre0+.8)) : 0);
+  show($('s6logo'), eout(prog(t,T.cierre0+.4,T.cierre0+1.5)), 0, .9+.1*eout(prog(t,T.cierre0+.4,T.cierre0+1.5)));
+  show($('s6frase'), eout(prog(t,T.cierre0+1.6,T.cierre0+2.5)), 20*(1-eout(prog(t,T.cierre0+1.6,T.cierre0+2.5))));
+  show($('s6url'), eout(prog(t,T.cierre0+2.6,T.cierre0+3.4)), 14*(1-eout(prog(t,T.cierre0+2.6,T.cierre0+3.4))));
 
   // rótulos
   let r=null; for(const x of ROT) if(t>=x[0]-.01 && t<x[1]) r=x;
   const rot=$('rotulo');
-  if(r){ const k=ventana(t,r[0],r[1],.45); rot.style.opacity=k; rot.style.transform=`translateX(-50%) translateY(${16*(1-k)}px)`; $('rotNum').textContent=r[2]; $('rotTxt').textContent=r[3]; }
+  if(r){ const k=ventana(t,r[0],r[1],.4); rot.style.opacity=k; rot.style.transform=`translateX(-50%) translateY(${16*(1-k)}px)`; $('rotNum').textContent=r[2]; $('rotTxt').textContent=r[3]; }
   else rot.style.opacity=0;
 
   // cursor
@@ -505,10 +534,8 @@ function render(t){
     if(ko>0){onda.style.opacity=1-ko; const s=1+2.6*eout(ko); onda.style.transform=`translate(${x-10}px,${y-10}px) scale(${s})`;} else onda.style.opacity=0;
   } else $('onda').style.opacity=0;
 
-  // fundido final
-  $('fundido').style.opacity = prog(t,73.8,75);
+  $('fundido').style.opacity = prog(t,T.DUR-1.2,T.DUR);
 }
-window.DURACION = 75;
 window.render = render;
 render(parseFloat(new URLSearchParams(location.search).get('t')||'0'));
 </script>
