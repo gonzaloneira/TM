@@ -1,6 +1,9 @@
 import React from 'react';
 import {Interactive, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 
+/** En los videos con pantallas de anticipo, los rótulos de cada paso no se muestran. */
+export const OcultarRotulos = React.createContext(false);
+
 const RotuloInner: React.FC<{
   readonly numero: string;
   readonly children: React.ReactNode;
@@ -14,7 +17,8 @@ const RotuloInner: React.FC<{
   const kIn = spring({frame: frame - entra * fps, fps, config: {damping: 200}});
   const kOut = sale === undefined ? 0 : spring({frame: frame - sale * fps, fps, config: {damping: 200}});
   const k = kIn - kOut;
-  if (k <= 0.001) return null;
+  const ocultar = React.useContext(OcultarRotulos);
+  if (ocultar || k <= 0.001) return null;
   return (
     <div className={'rot-v' + (clase ? ' ' + clase : '')} style={{opacity: k, translate: `${-40 * (1 - kIn) + 40 * kOut}px 0`, ...style}}>
       <div className="num" style={{scale: String(0.6 + 0.4 * kIn)}}>{numero}</div>

@@ -2,7 +2,7 @@ import React from 'react';
 import {Easing, Interactive, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 
 /** Palabras que entran una tras otra con un resorte. */
-const Palabras: React.FC<{texto: string; destacarDesde?: number; desde: number; cada?: number}> = ({texto, destacarDesde = 999, desde, cada = 0.07}) => {
+export const Palabras: React.FC<{texto: string; destacarDesde?: number; desde: number; cada?: number}> = ({texto, destacarDesde = 999, desde, cada = 0.07}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (

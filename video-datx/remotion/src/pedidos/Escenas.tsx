@@ -22,7 +22,7 @@ const Sfx: React.FC<{nombre: string; s: number; archivo: string; volumen?: numbe
 
 /* ---------- Escena: el pedido a la IA ---------- */
 
-const GUION: GuionChat = {
+export const GUION_FLUJO: GuionChat = {
   prompt: PROMPT_FLUJO,
   escribe: [1.2, 11.2],
   envia: 13.2,
@@ -36,7 +36,7 @@ const GUION: GuionChat = {
   cursor: [11.6, 12.6, 13.8],
 };
 
-const ChatFlujoInner: React.FC = () => {
+export const ChatFlujoEscena: React.FC<{guion: GuionChat}> = ({guion}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -46,7 +46,7 @@ const ChatFlujoInner: React.FC = () => {
       <Rotulo name="Paso 1" numero="1" entra={0.3} sale={13.6}>Pedí el flujo con <em>tus palabras</em></Rotulo>
       <Rotulo name="Paso 2" numero="2" entra={13.9}>La IA arma <em>los dos bloques</em></Rotulo>
       <Pantalla zoom={zoom} foco={[fx, fy]}>
-        <ChatUI t={t} guion={GUION} />
+        <ChatUI t={t} guion={guion} />
       </Pantalla>
       <Sfx nombre="Tecleo" s={1.2} archivo="tecleo-pedidos.wav" volumen={0.9} />
       <Sfx nombre="Clic enviar" s={13.2} archivo="clic.wav" />
@@ -56,6 +56,8 @@ const ChatFlujoInner: React.FC = () => {
     </>
   );
 };
+
+const ChatFlujoInner: React.FC = () => <ChatFlujoEscena guion={GUION_FLUJO} />;
 
 /** Escena: se pide el flujo en el chat de datx. */
 export const ChatFlujo = Interactive.create({Component: ChatFlujoInner, layout: 'absolute-fill', schema: {...Interactive.backgroundSchema}});

@@ -9,7 +9,9 @@
     "typecheck": "tsc",
     "masterizar": "ffmpeg -y -v error -i out/render.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart ../datx-de-prompt-a-bloque.mp4",
     "render-pedidos": "remotion render src/index.ts PedidosDeposito out/pedidos.mp4 && npm run masterizar-pedidos",
-    "masterizar-pedidos": "ffmpeg -y -v error -i out/pedidos.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart ../datx-pedidos-deposito.mp4"
+    "masterizar-pedidos": "ffmpeg -y -v error -i out/pedidos.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart ../datx-pedidos-deposito.mp4",
+    "render-anticipos": "remotion render src/index.ts DatxAnticipos out/anticipos.mp4 && ffmpeg -y -v error -i out/anticipos.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart ../datx-de-prompt-a-bloque-anticipos.mp4",
+    "render-pedidos-anticipos": "remotion render src/index.ts PedidosAnticipos out/pedidos-anticipos.mp4 && ffmpeg -y -v error -i out/pedidos-anticipos.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart ../datx-pedidos-deposito-anticipos.mp4"
   },
   "keywords": [],
   "author": "",

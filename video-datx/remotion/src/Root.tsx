@@ -11,6 +11,7 @@ import {VideoPedidos} from './pedidos/Video';
 import {ChatFlujo, Flujo} from './pedidos/Escenas';
 import {DURACION_FLUJO, ESCENAS_FLUJO} from './pedidos/guion';
 import {CierreFlujo} from './escenas/Marca';
+import {DatxAnticipos, DURACION_1, DURACION_2, PedidosAnticipos} from './anticipos/Videos';
 
 loadFont({family: 'Figtree', url: staticFile('Figtree.woff2'), weight: '400 800'});
 loadFont({family: 'JetBrains Mono', url: staticFile('JetBrainsMono.woff2'), weight: '500'});
@@ -32,6 +33,10 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="ChatFlujo" component={ChatFlujo} durationInFrames={ESCENAS_FLUJO.chat} fps={30} width={1920} height={1080} defaultProps={{style: {backgroundColor: FONDO}}} />
       <Composition id="Flujo" component={Flujo} durationInFrames={ESCENAS_FLUJO.flujo} fps={30} width={1920} height={1080} defaultProps={{style: {backgroundColor: FONDO, overflow: 'hidden'}}} />
       <Composition id="CierreFlujo" component={CierreFlujo} durationInFrames={ESCENAS_FLUJO.cierre} fps={30} width={1920} height={1080} defaultProps={{style: {backgroundColor: FONDO, flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}} />
+    </Folder>
+    <Folder name="Con-anticipos">
+      <Composition id="DatxAnticipos" component={DatxAnticipos} durationInFrames={DURACION_1} fps={30} width={1920} height={1080} />
+      <Composition id="PedidosAnticipos" component={PedidosAnticipos} durationInFrames={DURACION_2} fps={30} width={1920} height={1080} />
     </Folder>
   </>
 );

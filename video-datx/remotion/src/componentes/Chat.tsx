@@ -11,7 +11,7 @@ export type GuionChat = {
   envia: number;
   intro: string;
   pasos: PasoChat[];
-  final: [number, string];
+  final?: [number, string];
   /** Cursor que va al botón de enviar: [aparece, llega, se va]. */
   cursor: [number, number, number];
 };
@@ -56,7 +56,7 @@ export const ChatUI: React.FC<{t: number; guion: GuionChat}> = ({t, guion}) => {
         </div>
         <div className="conv">
           {enviado && <div className="burbuja" style={{opacity: kB, translate: `0 ${40 * (1 - kB)}px`}}>{prompt}</div>}
-          {t >= envia + 0.6 && (
+          {t >= envia + 0.6 && (intro || pasos.length > 0) && (
             <div className="resp">
               <div className="avatar">IA</div>
               <div className="resp-cuerpo">
@@ -75,7 +75,7 @@ export const ChatUI: React.FC<{t: number; guion: GuionChat}> = ({t, guion}) => {
                     </div>
                   );
                 })}
-                {t >= final[0] && <div className="final" style={aparece(t, final[0], 10)}>{final[1]}</div>}
+                {final && t >= final[0] && <div className="final" style={aparece(t, final[0], 10)}>{final[1]}</div>}
               </div>
             </div>
           )}

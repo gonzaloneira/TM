@@ -1,6 +1,6 @@
 """Genera el audio del video: música electrónica alegre y efectos de sonido.
 
-Uso: python3 audio.py <carpeta_salida>
+Uso: python3 audio.py <carpeta_salida> [--anticipos]
 Escribe musica.wav, tecleo.wav, clic.wav, pop.wav, aire.wav y campana.wav.
 Todo se sintetiza aquí (sin muestras externas): no hay derechos de terceros.
 Los tiempos coinciden con las escenas de remotion/src (TransitionSeries).
@@ -31,6 +31,10 @@ PD_MELODIA = 19.8      # la melodía entra con el celular
 PD_ESCRIBE = (0.0, 10.0)
 PD_PROMPT = ('Armame dos bloques: uno para que ventas cargue pedidos desde el celular y otro para que '
              'depósito los arme y despache. Que ventas vea el estado de cada uno.')
+
+# --- versiones con pantallas de anticipo (remotion/src/anticipos/Videos.tsx) ---
+AN1 = dict(DUR=50.6, INTRO_FIN=3.6, CIERRE=44.0, MELODIA=26.4)
+AN2 = dict(DUR=82.1, INTRO_FIN=3.6, CIERRE=76.0, MELODIA=27.0)
 
 
 def guardar(ruta, x, pico=0.9):
@@ -248,9 +252,17 @@ def campana():
     return out
 
 
+def anticipos(d):
+    guardar(os.path.join(d, 'musica-anticipos.wav'), musica(**AN1), 0.8)
+    guardar(os.path.join(d, 'musica-pedidos-anticipos.wav'), musica(**AN2), 0.8)
+
+
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else '.'
     os.makedirs(d, exist_ok=True)
+    if '--anticipos' in sys.argv:
+        anticipos(d)
+        sys.exit()
     guardar(os.path.join(d, 'musica.wav'), musica(), 0.8)
     guardar(os.path.join(d, 'tecleo.wav'), tecleo(), 0.35)
     guardar(os.path.join(d, 'clic.wav'), clic(), 0.5)
@@ -261,3 +273,4 @@ if __name__ == '__main__':
     guardar(os.path.join(d, 'musica-pedidos.wav'), musica(DUR=PD_DUR, INTRO_FIN=PD_INTRO_FIN, CIERRE=PD_CIERRE, MELODIA=PD_MELODIA), 0.8)
     guardar(os.path.join(d, 'tecleo-pedidos.wav'), tecleo(PD_PROMPT, *PD_ESCRIBE), 0.35)
     guardar(os.path.join(d, 'tecleo-corto.wav'), tecleo('abcdefghijklmnopq', 0.0, 1.3), 0.3)
+    anticipos(d)

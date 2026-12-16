@@ -7,7 +7,7 @@ import {Rotulo} from '../componentes/Rotulo';
 import {PROMPT} from '../datos';
 import {camara} from '../tiempo';
 
-const GUION: GuionChat = {
+export const GUION: GuionChat = {
   prompt: PROMPT,
   escribe: [1.6, 11.6],
   envia: 13.6,
@@ -21,7 +21,7 @@ const GUION: GuionChat = {
   cursor: [12.0, 13.0, 14.3],
 };
 
-const PedidoInner: React.FC = () => {
+export const PedidoEscena: React.FC<{guion: GuionChat}> = ({guion}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -33,7 +33,7 @@ const PedidoInner: React.FC = () => {
       <Rotulo name="Paso 1" numero="1" entra={0.5} sale={14.1}>Pedilo con <em>tus palabras</em></Rotulo>
       <Rotulo name="Paso 2" numero="2" entra={14.4}>La IA usa <em>tus datos reales</em></Rotulo>
       <Pantalla zoom={zoom} foco={[fx, fy]}>
-        <ChatUI t={t} guion={GUION} />
+        <ChatUI t={t} guion={guion} />
       </Pantalla>
       <Sequence name="Tecleo" from={Math.round(1.6 * fps)} layout="none"><Audio src={staticFile('audio/tecleo.wav')} volume={0.9} /></Sequence>
       <Sequence name="Clic enviar" from={Math.round(13.6 * fps)} layout="none"><Audio src={staticFile('audio/clic.wav')} /></Sequence>
@@ -43,6 +43,8 @@ const PedidoInner: React.FC = () => {
     </>
   );
 };
+
+const PedidoInner: React.FC = () => <PedidoEscena guion={GUION} />;
 
 /** Escena: el prompt y la IA trabajando. */
 export const Pedido = Interactive.create({Component: PedidoInner, layout: 'absolute-fill', schema: {...Interactive.backgroundSchema}});

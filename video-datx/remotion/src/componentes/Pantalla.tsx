@@ -1,4 +1,5 @@
 import React from 'react';
+import {OcultarRotulos} from './Rotulo';
 
 /** Ventana donde se ve la interfaz (1920×1080) con una cámara que acerca y sigue un foco. */
 export const VENTANA = {x: 160, y: 176, w: 1600, h: 900};
@@ -10,6 +11,8 @@ export const Pantalla: React.FC<{
   children: React.ReactNode;
   style?: React.CSSProperties;
 }> = ({zoom, foco, children, style}) => {
+  // Sin rótulo arriba, la ventana queda centrada en el cuadro.
+  const sinRotulo = React.useContext(OcultarRotulos);
   const s = BASE * zoom;
   const tx = Math.min(0, Math.max(VENTANA.w - 1920 * s, VENTANA.w / 2 - foco[0] * s));
   const ty = Math.min(0, Math.max(VENTANA.h - 1080 * s, VENTANA.h / 2 - foco[1] * s));
@@ -18,7 +21,7 @@ export const Pantalla: React.FC<{
       style={{
         position: 'absolute',
         left: VENTANA.x,
-        top: VENTANA.y,
+        top: sinRotulo ? (1080 - VENTANA.h) / 2 : VENTANA.y,
         width: VENTANA.w,
         height: VENTANA.h,
         borderRadius: 22,

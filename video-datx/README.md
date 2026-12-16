@@ -32,3 +32,16 @@ Remotion tiene licencia gratuita para personas y empresas de hasta 3 empleados; 
 ```bash
 cd remotion && npm run audio && npm run render-pedidos
 ```
+
+## Versiones con pantallas de anticipo
+
+Los mismos dos videos, pero antes de cada acción aparece una pantalla con letra grande que cuenta lo que va a mostrar la escena siguiente ("Pedíselo a tu IA con tus palabras", "La IA arma tu bloque y te lo sube a datx", …). No están los pasos de la IA procesando: después del pedido se ve la pantalla de bloques de datx, el aviso de subida y el bloque nuevo que aparece en su carpeta.
+
+- `datx-de-prompt-a-bloque-anticipos.mp4` (composición `DatxAnticipos`, ~50 s)
+- `datx-pedidos-deposito-anticipos.mp4` (composición `PedidosAnticipos`, ~82 s)
+
+El orden de los tramos y los textos de cada pantalla están en `remotion/src/anticipos/Videos.tsx`.
+
+```bash
+cd remotion && python3 ../audio.py public/audio --anticipos && npm run render-anticipos && npm run render-pedidos-anticipos
+```
