@@ -24,9 +24,9 @@ PROMPT = ('Armame un bloque en datx con la venta neta del año por región y por
           'comparada con el año anterior, con un filtro de año.')
 
 # --- segundo video (pedidos y depósito) ---
-PD_DUR = 43.2
+PD_DUR = 58.2
 PD_INTRO_FIN = 1.4     # empieza el chat
-PD_CIERRE = 37.2       # empieza el cierre
+PD_CIERRE = 52.2       # empieza el cierre
 PD_MELODIA = 12.8      # la melodía entra con el celular
 PD_ESCRIBE = (0.0, 4.4)
 PD_PROMPT = ('Armame dos bloques: uno para que ventas cargue pedidos desde el celular y otro para que '
@@ -260,4 +260,4 @@ if __name__ == '__main__':
     # Segundo video: flujo de pedidos entre ventas y depósito (tiempos de pedidos/tiempo.ts)
     guardar(os.path.join(d, 'musica-pedidos.wav'), musica(DUR=PD_DUR, INTRO_FIN=PD_INTRO_FIN, CIERRE=PD_CIERRE, MELODIA=PD_MELODIA), 0.8)
     guardar(os.path.join(d, 'tecleo-pedidos.wav'), tecleo(PD_PROMPT, *PD_ESCRIBE), 0.35)
-    guardar(os.path.join(d, 'tecleo-corto.wav'), tecleo('abcdefghijklmn', 0.0, 0.9), 0.3)
+    guardar(os.path.join(d, 'tecleo-corto.wav'), tecleo('abcdefghijklmnopq', 0.0, 1.3), 0.3)

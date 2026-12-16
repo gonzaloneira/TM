@@ -8,7 +8,7 @@ import {Rotulo} from '../componentes/Rotulo';
 import {camara, eout, einout, lerp, p} from '../tiempo';
 import {Celular} from './Celular';
 import {BOTON_ARMADO, BOTON_DESPACHAR, CAMPO_REMITO, COL, Deposito, enPC} from './Deposito';
-import {DEPOSITO, NUEVO, PROMPT_FLUJO, TF, VENTAS} from './guion';
+import {DEPOSITO, LENTO, NUEVO, PROMPT_FLUJO, TF, VENTAS} from './guion';
 import './pedidos.css';
 
 const Sfx: React.FC<{nombre: string; s: number; archivo: string; volumen?: number}> = ({nombre, s, archivo, volumen = 1}) => {
@@ -94,7 +94,7 @@ const Quien: React.FC<{x: number; y: number; av: string; color: string; nombre: 
 const FlujoInner: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
+  const t = frame / fps / LENTO;
   const [zoom, fx, fy] = camara(t, TOMAS);
   const [cl, ca, cs] = poseCel(t);
   const kEntra = p(t, TF.entra, TF.entra + 0.8, eout);
@@ -133,27 +133,27 @@ const FlujoInner: React.FC = () => {
           ruta={[[12.9, [1300, 760]], [13.7, BOTON_ARMADO], [14.1, BOTON_ARMADO], [14.9, [BOTON_ARMADO[0] + 580, BOTON_ARMADO[1]]], [16.9, [BOTON_ARMADO[0] + 580, BOTON_ARMADO[1]]], [17.45, CAMPO_REMITO], [18.8, CAMPO_REMITO], [19.15, BOTON_DESPACHAR], [20.0, BOTON_DESPACHAR]]}
         />
       </div>
-      <Rotulo name="Paso 3" numero="3" entra={0.4} sale={8.7} style={{top: 400, left: 170, width: 820, whiteSpace: 'normal', lineHeight: 1.1}}>
+      <Rotulo name="Paso 3" numero="3" entra={0.4 * LENTO} sale={8.7 * LENTO} style={{top: 400, left: 170, width: 820, whiteSpace: 'normal', lineHeight: 1.1}}>
         <span>Ventas lo carga <em>desde el celular</em></span>
       </Rotulo>
-      <Rotulo name="Paso 4" numero="4" entra={9.6} sale={12.9} clase="pd-pill">Depósito lo ve <em>al instante</em></Rotulo>
-      <Rotulo name="Paso 5" numero="5" entra={13.2} sale={22.1} clase="pd-pill">Cada paso, <em>a la vista de los dos</em></Rotulo>
-      <Rotulo name="Paso 6" numero="✓" entra={22.5} clase="pd-pill">Sin llamadas <em>ni planillas</em></Rotulo>
+      <Rotulo name="Paso 4" numero="4" entra={9.6 * LENTO} sale={12.9 * LENTO} clase="pd-pill">Depósito lo ve <em>al instante</em></Rotulo>
+      <Rotulo name="Paso 5" numero="5" entra={13.2 * LENTO} sale={22.1 * LENTO} clase="pd-pill">Cada paso, <em>a la vista de los dos</em></Rotulo>
+      <Rotulo name="Paso 6" numero="✓" entra={22.5 * LENTO} clase="pd-pill">Sin llamadas <em>ni planillas</em></Rotulo>
 
       {[TF.cliente[0], TF.art1[0], TF.cant1[0], TF.agregar, TF.art2[0], TF.cant2[0], TF.obs[0], TF.guardar, TF.todos].map((s, i) => (
-        <Sfx key={i} nombre={'Toque ' + (i + 1)} s={s} archivo="clic.wav" volumen={0.55} />
+        <Sfx key={i} nombre={'Toque ' + (i + 1)} s={(s) * LENTO} archivo="clic.wav" volumen={0.55} />
       ))}
       {[TF.cliente[1], TF.art1[1], TF.art2[1], TF.obs[1], TF.remito[1]].map((s, i) => (
-        <Sfx key={i} nombre={'Teclas ' + (i + 1)} s={s} archivo="tecleo-corto.wav" volumen={0.7} />
+        <Sfx key={i} nombre={'Teclas ' + (i + 1)} s={(s) * LENTO} archivo="tecleo-corto.wav" volumen={0.7} />
       ))}
-      <Sfx nombre="Aviso cargado" s={TF.avisoTel[0]} archivo="pop.wav" volumen={0.8} />
-      <Sfx nombre="Vuela" s={TF.vuela[0] - 0.2} archivo="aire.wav" volumen={0.7} />
-      <Sfx nombre="Llega" s={TF.vuela[1]} archivo="pop.wav" volumen={0.9} />
-      <Sfx nombre="Clic armado" s={TF.armado} archivo="clic.wav" />
-      <Sfx nombre="Celu armado" s={TF.telArmado} archivo="pop.wav" volumen={0.9} />
-      <Sfx nombre="Clic remito" s={TF.remito[0]} archivo="clic.wav" volumen={0.8} />
-      <Sfx nombre="Clic despachar" s={TF.despacha} archivo="clic.wav" />
-      <Sfx nombre="Celu despachado" s={TF.telDespachado} archivo="campana.wav" volumen={0.9} />
+      <Sfx nombre="Aviso cargado" s={(TF.avisoTel[0]) * LENTO} archivo="pop.wav" volumen={0.8} />
+      <Sfx nombre="Vuela" s={(TF.vuela[0] - 0.2) * LENTO} archivo="aire.wav" volumen={0.7} />
+      <Sfx nombre="Llega" s={(TF.vuela[1]) * LENTO} archivo="pop.wav" volumen={0.9} />
+      <Sfx nombre="Clic armado" s={(TF.armado) * LENTO} archivo="clic.wav" />
+      <Sfx nombre="Celu armado" s={(TF.telArmado) * LENTO} archivo="pop.wav" volumen={0.9} />
+      <Sfx nombre="Clic remito" s={(TF.remito[0]) * LENTO} archivo="clic.wav" volumen={0.8} />
+      <Sfx nombre="Clic despachar" s={(TF.despacha) * LENTO} archivo="clic.wav" />
+      <Sfx nombre="Celu despachado" s={(TF.telDespachado) * LENTO} archivo="campana.wav" volumen={0.9} />
     </>
   );
 };
