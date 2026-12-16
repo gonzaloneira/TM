@@ -52,14 +52,14 @@ const AperturaInner: React.FC = () => {
 /** Escena: apertura. */
 export const Apertura = Interactive.create({Component: AperturaInner, layout: 'absolute-fill', schema: {...Interactive.backgroundSchema}});
 
-const CierreInner: React.FC = () => {
+const CierreInner: React.FC<{lema?: string; destacarDesde?: number; tam?: number; ancho?: number}> = ({lema = 'Tus datos, en bloques.', destacarDesde = 2, tam = 120, ancho = 1600}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
     <>
       <Logo desde={0.5} ancho={520} />
-      <Interactive.Div name="Lema" style={{fontSize: 120, fontWeight: 800, letterSpacing: '-0.03em', color: '#ECF4F3', marginTop: 50}}>
-        <Palabras texto="Tus datos, en bloques." destacarDesde={2} desde={1.2} cada={0.1} />
+      <Interactive.Div name="Lema" style={{fontSize: tam, fontWeight: 800, letterSpacing: '-0.03em', color: '#ECF4F3', marginTop: 50, textAlign: 'center', lineHeight: 1.1, maxWidth: ancho}}>
+        <Palabras texto={lema} destacarDesde={destacarDesde} desde={1.2} cada={0.1} />
       </Interactive.Div>
       <Interactive.Div
         name="Sitio"
@@ -77,3 +77,11 @@ const CierreInner: React.FC = () => {
 
 /** Escena: cierre. */
 export const Cierre = Interactive.create({Component: CierreInner, layout: 'absolute-fill', schema: {...Interactive.backgroundSchema}});
+
+/** Cierre del video de pedidos y depósito. */
+const CierreFlujoInner: React.FC = () => <CierreInner lema="Un pedido, dos áreas, cero llamadas." destacarDesde={4} tam={104} ancho={1100} />;
+export const CierreFlujo = Interactive.create({Component: CierreFlujoInner, layout: 'absolute-fill', schema: {...Interactive.backgroundSchema}});
+
+/** Apertura corta: solo el logo. */
+const SoloLogoInner: React.FC = () => <Logo desde={0.1} ancho={420} />;
+export const SoloLogo = Interactive.create({Component: SoloLogoInner, layout: 'absolute-fill', schema: {...Interactive.backgroundSchema}});

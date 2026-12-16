@@ -7,7 +7,9 @@
     "render": "remotion render src/index.ts DatxDemo out/render.mp4 && npm run masterizar",
     "audio": "python3 ../audio.py public/audio",
     "typecheck": "tsc",
-    "masterizar": "ffmpeg -y -v error -i out/render.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart ../datx-de-prompt-a-bloque.mp4"
+    "masterizar": "ffmpeg -y -v error -i out/render.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart ../datx-de-prompt-a-bloque.mp4",
+    "render-pedidos": "remotion render src/index.ts PedidosDeposito out/pedidos.mp4 && npm run masterizar-pedidos",
+    "masterizar-pedidos": "ffmpeg -y -v error -i out/pedidos.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart ../datx-pedidos-deposito.mp4"
   },
   "keywords": [],
   "author": "",

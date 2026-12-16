@@ -23,6 +23,15 @@ ESCRIBE0, ESCRIBE1 = 0.0, 5.8  # duración del tecleo (el archivo se ubica en la
 PROMPT = ('Armame un bloque en datx con la venta neta del año por región y por categoría de producto, '
           'comparada con el año anterior, con un filtro de año.')
 
+# --- segundo video (pedidos y depósito) ---
+PD_DUR = 43.2
+PD_INTRO_FIN = 1.4     # empieza el chat
+PD_CIERRE = 37.2       # empieza el cierre
+PD_MELODIA = 12.8      # la melodía entra con el celular
+PD_ESCRIBE = (0.0, 4.4)
+PD_PROMPT = ('Armame dos bloques: uno para que ventas cargue pedidos desde el celular y otro para que '
+             'depósito los arme y despache. Que ventas vea el estado de cada uno.')
+
 
 def guardar(ruta, x, pico=0.9):
     x = np.asarray(x, dtype=float)
@@ -81,7 +90,7 @@ def env_adsr(n, a=0.005, d=0.1, s=0.6, r=0.05):
     return e
 
 
-def musica():
+def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=23.2):
     n = int(DUR * SR)
     L = np.zeros(n)
     R = np.zeros(n)
@@ -135,7 +144,7 @@ def musica():
                 mezclar(L, s, t + i * beat / 2, 0.16)
                 mezclar(R, s, t + i * beat / 2, 0.16)
         # melodía tipo campana (desde la escena del bloque)
-        if 23.2 - 2 * compas <= t < CIERRE + 2 * compas:
+        if MELODIA - 2 * compas <= t < CIERRE + 2 * compas:
             for pos, m in melodia[k % 4]:
                 dn = int(0.7 * SR)
                 ta = np.arange(dn) / SR
@@ -183,7 +192,7 @@ def musica():
     return np.stack([L * env, R * env], axis=1)
 
 
-def tecleo():
+def tecleo(PROMPT=PROMPT, ESCRIBE0=ESCRIBE0, ESCRIBE1=ESCRIBE1):
     tiempos = []
     s = 0.0
     for i, c in enumerate(PROMPT):
@@ -248,3 +257,7 @@ if __name__ == '__main__':
     guardar(os.path.join(d, 'pop.wav'), pop(), 0.4)
     guardar(os.path.join(d, 'aire.wav'), aire(), 0.3)
     guardar(os.path.join(d, 'campana.wav'), campana(), 0.35)
+    # Segundo video: flujo de pedidos entre ventas y depósito (tiempos de pedidos/tiempo.ts)
+    guardar(os.path.join(d, 'musica-pedidos.wav'), musica(DUR=PD_DUR, INTRO_FIN=PD_INTRO_FIN, CIERRE=PD_CIERRE, MELODIA=PD_MELODIA), 0.8)
+    guardar(os.path.join(d, 'tecleo-pedidos.wav'), tecleo(PD_PROMPT, *PD_ESCRIBE), 0.35)
+    guardar(os.path.join(d, 'tecleo-corto.wav'), tecleo('abcdefghijklmn', 0.0, 0.9), 0.3)

@@ -7,6 +7,10 @@ import {Pedido} from './escenas/Pedido';
 import {Portal} from './escenas/Portal';
 import {Bloque} from './escenas/Bloque';
 import {DURACION_CUADROS} from './tiempo';
+import {VideoPedidos} from './pedidos/Video';
+import {ChatFlujo, Flujo} from './pedidos/Escenas';
+import {DURACION_FLUJO, ESCENAS_FLUJO} from './pedidos/guion';
+import {CierreFlujo} from './escenas/Marca';
 
 loadFont({family: 'Figtree', url: staticFile('Figtree.woff2'), weight: '400 800'});
 loadFont({family: 'JetBrains Mono', url: staticFile('JetBrainsMono.woff2'), weight: '500'});
@@ -22,6 +26,12 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Portal" component={Portal} durationInFrames={195} fps={30} width={1920} height={1080} defaultProps={{style: {backgroundColor: FONDO}}} />
       <Composition id="Bloque" component={Bloque} durationInFrames={510} fps={30} width={1920} height={1080} defaultProps={{style: {backgroundColor: FONDO}}} />
       <Composition id="Cierre" component={Cierre} durationInFrames={195} fps={30} width={1920} height={1080} defaultProps={{style: {backgroundColor: FONDO, flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}} />
+    </Folder>
+    <Composition id="PedidosDeposito" component={VideoPedidos} durationInFrames={DURACION_FLUJO} fps={30} width={1920} height={1080} />
+    <Folder name="Escenas-Pedidos">
+      <Composition id="ChatFlujo" component={ChatFlujo} durationInFrames={ESCENAS_FLUJO.chat} fps={30} width={1920} height={1080} defaultProps={{style: {backgroundColor: FONDO}}} />
+      <Composition id="Flujo" component={Flujo} durationInFrames={ESCENAS_FLUJO.flujo} fps={30} width={1920} height={1080} defaultProps={{style: {backgroundColor: FONDO, overflow: 'hidden'}}} />
+      <Composition id="CierreFlujo" component={CierreFlujo} durationInFrames={ESCENAS_FLUJO.cierre} fps={30} width={1920} height={1080} defaultProps={{style: {backgroundColor: FONDO, flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}} />
     </Folder>
   </>
 );

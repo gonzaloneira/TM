@@ -7,7 +7,8 @@ const RotuloInner: React.FC<{
   readonly entra: number;
   readonly sale?: number;
   readonly style?: React.CSSProperties;
-}> = ({numero, children, entra, sale, style}) => {
+  readonly clase?: string;
+}> = ({numero, children, entra, sale, style, clase}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const kIn = spring({frame: frame - entra * fps, fps, config: {damping: 200}});
@@ -15,7 +16,7 @@ const RotuloInner: React.FC<{
   const k = kIn - kOut;
   if (k <= 0.001) return null;
   return (
-    <div className="rot-v" style={{opacity: k, translate: `${-40 * (1 - kIn) + 40 * kOut}px 0`, ...style}}>
+    <div className={'rot-v' + (clase ? ' ' + clase : '')} style={{opacity: k, translate: `${-40 * (1 - kIn) + 40 * kOut}px 0`, ...style}}>
       <div className="num" style={{scale: String(0.6 + 0.4 * kIn)}}>{numero}</div>
       <span>{children}</span>
     </div>
