@@ -1,49 +1,79 @@
 import React from 'react';
-import {AbsoluteFill, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {T, eout, einout, p, useT} from '../tiempo';
+import {Easing, Interactive, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 
-const LogoAnimado: React.FC<{retraso: number}> = ({retraso}) => {
+/** Palabras que entran una tras otra con un resorte. */
+const Palabras: React.FC<{texto: string; destacarDesde?: number; desde: number; cada?: number}> = ({texto, destacarDesde = 999, desde, cada = 0.07}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = spring({frame: frame - retraso * fps, fps, config: {damping: 14, mass: 0.8}});
   return (
-    <svg className="logo" style={{opacity: Math.min(1, s * 1.4), transform: `scale(${0.85 + 0.15 * s})`}}>
+    <>
+      {texto.split(' ').map((w, i) => {
+        const k = spring({frame: frame - (desde + i * cada) * fps, fps, config: {damping: 200}});
+        return (
+          <span key={i} className="palabra" style={{opacity: k, translate: `0 ${40 * (1 - k)}px`}}>
+            {i >= destacarDesde ? <em>{w}</em> : w}
+          </span>
+        );
+      })}
+    </>
+  );
+};
+
+const Logo: React.FC<{desde: number; ancho: number}> = ({desde, ancho}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const k = spring({frame: frame - desde * fps, fps, config: {damping: 14, mass: 0.8}});
+  return (
+    <svg style={{width: ancho, height: ancho * 0.35, opacity: Math.min(1, k * 1.4), scale: String(0.85 + 0.15 * k)}}>
       <use href="#dxl0" />
     </svg>
   );
 };
 
-/** Escena 1: apertura. */
-export const Apertura: React.FC = () => {
-  const t = useT(0);
-  const kF = p(t, 1.4, 2.3, eout);
+const AperturaInner: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
   return (
-    <AbsoluteFill className="escena marca" style={{opacity: 1 - p(t, T.fin1 - 0.6, T.fin1, einout)}}>
-      <LogoAnimado retraso={0.3} />
-      <div className="frase" style={{opacity: kF, transform: `translateY(${24 * (1 - kF)}px)`}}>
-        ¿Y si pudieras pedir un tablero
-        <br />
-        como se lo pedís <em>a un compañero</em>?
-      </div>
-    </AbsoluteFill>
+    <>
+      <Logo desde={0.2} ancho={300} />
+      <Interactive.Div
+        name="Pregunta"
+        style={{
+          fontSize: 104, fontWeight: 800, lineHeight: 1.08, letterSpacing: '-0.03em', color: '#ECF4F3', textAlign: 'center', maxWidth: 1500, marginTop: 40,
+          scale: interpolate(frame, [0, 4 * fps], [1, 1.04], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.16, 1, 0.3, 1), output: 'perceptual-scale'}),
+        }}
+      >
+        <Palabras texto="¿Y si pidieras un tablero como se lo pedís a un compañero?" destacarDesde={9} desde={0.7} />
+      </Interactive.Div>
+    </>
   );
 };
 
-/** Escena 6: cierre (la <Sequence> empieza en T.cierre0). */
-export const Cierre: React.FC = () => {
-  const t = useT(T.cierre0);
-  const c = T.cierre0;
-  const kF = p(t, c + 1.6, c + 2.5, eout);
-  const kU = p(t, c + 2.6, c + 3.4, eout);
+/** Escena: apertura. */
+export const Apertura = Interactive.create({Component: AperturaInner, layout: 'absolute-fill', schema: {...Interactive.backgroundSchema}});
+
+const CierreInner: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
   return (
-    <AbsoluteFill className="escena marca" style={{opacity: p(t, c, c + 0.8, eout)}}>
-      <LogoAnimado retraso={0.4} />
-      <div className="frase" style={{opacity: kF, transform: `translateY(${20 * (1 - kF)}px)`}}>
-        Tus datos, <em>en bloques</em>.
-      </div>
-      <div className="url" style={{opacity: kU, transform: `translateY(${14 * (1 - kU)}px)`}}>
+    <>
+      <Logo desde={0.5} ancho={520} />
+      <Interactive.Div name="Lema" style={{fontSize: 120, fontWeight: 800, letterSpacing: '-0.03em', color: '#ECF4F3', marginTop: 50}}>
+        <Palabras texto="Tus datos, en bloques." destacarDesde={2} desde={1.2} cada={0.1} />
+      </Interactive.Div>
+      <Interactive.Div
+        name="Sitio"
+        style={{
+          fontSize: 56, fontWeight: 600, color: '#A8EADF', marginTop: 30,
+          opacity: interpolate(frame, [2.2 * fps, 2.9 * fps], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.16, 1, 0.3, 1)}),
+          translate: interpolate(frame, [2.2 * fps, 2.9 * fps], ['0px 20px', '0px 0px'], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.16, 1, 0.3, 1)}),
+        }}
+      >
         datx.com.ar
-      </div>
-    </AbsoluteFill>
+      </Interactive.Div>
+    </>
   );
 };
+
+/** Escena: cierre. */
+export const Cierre = Interactive.create({Component: CierreInner, layout: 'absolute-fill', schema: {...Interactive.backgroundSchema}});

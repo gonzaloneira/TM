@@ -3,7 +3,7 @@
 Uso: python3 audio.py <carpeta_salida>
 Escribe musica.wav, tecleo.wav, clic.wav, pop.wav, aire.wav y campana.wav.
 Todo se sintetiza aquí (sin muestras externas): no hay derechos de terceros.
-Los tiempos coinciden con remotion/src/tiempo.ts.
+Los tiempos coinciden con las escenas de remotion/src (TransitionSeries).
 """
 import math
 import os
@@ -13,13 +13,13 @@ import wave
 import numpy as np
 
 SR = 44100
-DUR = 49.0
+DUR = 46.1
 rng = np.random.default_rng(11)
 
 # --- tiempos del video (segundos), igual que en tiempo.ts ---
-INTRO_FIN = 4.4      # entra la base rítmica
-CIERRE = 41.0        # se va la batería
-ESCRIBE0, ESCRIBE1 = 5.6, 12.4
+INTRO_FIN = 3.4      # entra la base rítmica (empieza la escena del pedido)
+CIERRE = 39.6        # se va la batería (empieza el cierre)
+ESCRIBE0, ESCRIBE1 = 0.0, 5.8  # duración del tecleo (el archivo se ubica en la escena)
 PROMPT = ('Armame un bloque en datx con la venta neta del año por región y por categoría de producto, '
           'comparada con el año anterior, con un filtro de año.')
 
@@ -135,7 +135,7 @@ def musica():
                 mezclar(L, s, t + i * beat / 2, 0.16)
                 mezclar(R, s, t + i * beat / 2, 0.16)
         # melodía tipo campana (desde la escena del bloque)
-        if 24.0 <= t < CIERRE + 2 * compas:
+        if 23.2 - 2 * compas <= t < CIERRE + 2 * compas:
             for pos, m in melodia[k % 4]:
                 dn = int(0.7 * SR)
                 ta = np.arange(dn) / SR

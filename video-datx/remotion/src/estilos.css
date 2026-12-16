@@ -163,3 +163,19 @@ td.n{font-family:'JetBrains Mono',monospace;font-size:16.5px}
 .pcarp li i{width:14px;height:4px;background:radial-gradient(circle,#3c5552 1.5px,transparent 1.7px) 0 0/4.7px 4px repeat-x}
 .expansor{position:absolute;background:#eef3f8;border-radius:12px;opacity:0;z-index:8}
 .toast{display:none}
+
+/* ===== v4: escenas con cámara ===== */
+.escena-base{isolation:isolate;overflow:hidden}
+.fondo-oscuro{background:radial-gradient(1100px 700px at 50% 120%,rgba(32,212,154,.18),transparent 70%),radial-gradient(900px 600px at 0% -20%,rgba(19,131,108,.28),transparent 70%),#082121}
+.ui{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.chat-app{background:#F7FAF9;display:flex;flex-direction:column}
+.chat-app .ventana-barra{height:56px}
+.chat-app .chat{padding:30px 300px 40px}
+.chat-app .vacio{top:330px}
+.bloque-app{background:radial-gradient(900px 520px at 0% -10%,rgb(59 130 246/.10),transparent 70%),radial-gradient(900px 520px at 100% -10%,rgb(34 197 94/.10),transparent 70%),#eef3f8;color:#0f172a;padding:34px 60px}
+.portal-app{background:#fff}
+.rot-v{position:absolute;left:240px;top:70px;display:flex;align-items:center;gap:26px;color:#ECF4F3;font-weight:800;letter-spacing:-.02em;font-size:66px;line-height:1;white-space:nowrap}
+.rot-v .num{width:84px;height:84px;border-radius:50%;background:linear-gradient(145deg,#20D49A,#B0D86E);color:#082121;display:grid;place-items:center;font-size:46px;flex:none}
+.rot-v em{font-style:normal;background:linear-gradient(90deg,#20D49A,#B0D86E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.palabra{display:inline-block;margin-right:.26em}
+.palabra em{font-style:normal;background:linear-gradient(90deg,#20D49A,#B0D86E);-webkit-background-clip:text;background-clip:text;color:transparent}

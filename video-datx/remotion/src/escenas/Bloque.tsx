@@ -1,28 +1,36 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {Audio} from '@remotion/media';
+import {Interactive, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Cursor, type Punto} from '../componentes/Cursor';
+import {Pantalla} from '../componentes/Pantalla';
+import {Rotulo} from '../componentes/Rotulo';
 import {CAT, REG, TOT, clase, flecha, millones, nf1, pct, pp} from '../datos';
 import {Ico} from '../iconos';
-import {T, einout, eout, lerp, p, useT, ventana} from '../tiempo';
+import {camara, einout, eout, lerp, p, ventana} from '../tiempo';
 
+// Tiempos de la escena (segundos desde que empieza).
+const ABRE_FILTRO = 4.5;
+const ELIGE_2008 = 6.2;
+const CAMBIO: [number, number] = [6.4, 7.6];
+const TOOLTIP: [number, number] = [9.8, 12.8];
 const ANCHO_BARRA = 600;
+// Puntos de la interfaz (1920×1080)
+const SELECTOR: Punto = [366, 201];
+const OPCION_2008: Punto = [346, 308];
+const BARRA_ASIA: Punto = [254, 711];
 
 const Entra: React.FC<{t: number; a: number; className: string; children: React.ReactNode}> = ({t, a, className, children}) => {
   const k = p(t, a, a + 0.5, eout);
-  return <div className={className} style={{opacity: k, transform: `translateY(${18 * (1 - k)}px)`}}>{children}</div>;
+  return <div className={className} style={{opacity: k, translate: `0 ${18 * (1 - k)}px`}}>{children}</div>;
 };
-
 const Var: React.FC<{v: number; txt: string}> = ({v, txt}) => <span className={clase(v)}>{flecha(v)} {txt}</span>;
 
-/** Escena 5: el bloque funcionando (la <Sequence> empieza en T.bloque0). */
-export const Bloque: React.FC = () => {
-  const t = useT(T.bloque0);
-  const b0 = T.bloque0;
-  const kA = p(t, T.cambio0, T.cambio1, einout); // 2009 → 2008
-  const kIn = p(t, b0 + 0.9, b0 + 2.4, eout); // conteo inicial
+const BloqueUI: React.FC<{t: number}> = ({t}) => {
+  const kA = p(t, CAMBIO[0], CAMBIO[1], einout); // 2009 → 2008
+  const kIn = p(t, 0.7, 2.2, eout); // conteo inicial
   const ej = kA >= 0.5 ? 2008 : 2009;
   const V = (o: Record<number, number>) => lerp(o[2009], o[2008], kA);
   const VA = (o: Record<number, number>) => lerp(o[2008], o[2007], kA);
-
   const tv = lerp(TOT[2009].v, TOT[2008].v, kA);
   const ta = lerp(TOT[2008].v, TOT[2007].v, kA);
   const mp = lerp(TOT[2009].m / TOT[2009].v, TOT[2008].m / TOT[2008].v, kA);
@@ -30,22 +38,16 @@ export const Bloque: React.FC = () => {
   const uv = lerp(TOT[2009].u, TOT[2008].u, kA);
   const ua = lerp(TOT[2008].u, TOT[2007].u, kA);
   const dpp = (mp - mpa) * 100;
-
-  const maxR = lerp(
-    Math.max(...REG.map(([, r]) => Math.max(r[2009], r[2008]))),
-    Math.max(...REG.map(([, r]) => Math.max(r[2008], r[2007]))),
-    kA,
-  );
+  const maxR = lerp(Math.max(...REG.map(([, r]) => Math.max(r[2009], r[2008]))), Math.max(...REG.map(([, r]) => Math.max(r[2008], r[2007]))), kA);
   const maxC = lerp(Math.max(...CAT.map(([, c]) => c[2009])), Math.max(...CAT.map(([, c]) => c[2008])), kA);
-
-  const abierto = t >= T.selClic + 0.1 && t < T.opClic;
-  const kMenu = p(t, T.selClic + 0.1, T.selClic + 0.35, eout);
-  const kT = ventana(t, T.tip0, T.tip1, 0.3);
+  const abierto = t >= ABRE_FILTRO + 0.1 && t < ELIGE_2008;
+  const kMenu = p(t, ABRE_FILTRO + 0.1, ABRE_FILTRO + 0.35, eout);
+  const kT = ventana(t, TOOLTIP[0], TOOLTIP[1], 0.3);
   const anchoAsia = (ANCHO_BARRA * V(REG[1][1])) / maxR;
 
   return (
-    <AbsoluteFill id="s5" className="escena" style={{opacity: p(t, b0, b0 + 0.5, eout)}}>
-      <Entra t={t} a={b0 + 0.4} className="b-cab">
+    <div className="ui bloque-app">
+      <Entra t={t} a={0.2} className="b-cab">
         <div className="b-izq">
           <div className="b-ico"><Ico n="grafico" /></div>
           <div>
@@ -59,15 +61,15 @@ export const Bloque: React.FC = () => {
         </div>
       </Entra>
 
-      <Entra t={t} a={b0 + 0.6} className="tarj b-filtros">
+      <Entra t={t} a={0.4} className="tarj b-filtros">
         <div className="rot"><Ico n="filtro" />Filtros</div>
         <div className="campo">
           <label>Ejercicio</label>
-          <div className={'sel' + (t >= T.selClic + 0.1 && t < T.opClic + 0.6 ? ' foco' : '')}>{t >= T.opClic ? 'Ejercicio 2008' : 'Ejercicio 2009'}</div>
+          <div className={'sel' + (t >= ABRE_FILTRO + 0.1 && t < ELIGE_2008 + 0.6 ? ' foco' : '')}>{t >= ELIGE_2008 ? 'Ejercicio 2008' : 'Ejercicio 2009'}</div>
           {abierto && (
-            <div className="menu" style={{opacity: kMenu, transform: `translateY(${-8 * (1 - kMenu)}px)`}}>
-              <div className={'sel-act' + (t >= T.selClic + 0.4 && t < T.opClic - 0.8 ? ' hov' : '')}>Ejercicio 2009</div>
-              <div className={t >= T.opClic - 0.8 ? 'hov' : ''}>Ejercicio 2008</div>
+            <div className="menu" style={{opacity: kMenu, translate: `0 ${-8 * (1 - kMenu)}px`}}>
+              <div className={'sel-act' + (t >= ABRE_FILTRO + 0.3 && t < ELIGE_2008 - 0.8 ? ' hov' : '')}>Ejercicio 2009</div>
+              <div className={t >= ELIGE_2008 - 0.8 ? 'hov' : ''}>Ejercicio 2008</div>
               <div>Ejercicio 2007</div>
             </div>
           )}
@@ -75,7 +77,7 @@ export const Bloque: React.FC = () => {
         <div className="campo"><label>Región</label><div className="sel">Todas las regiones</div></div>
       </Entra>
 
-      <Entra t={t} a={b0 + 0.8} className="kpis">
+      <Entra t={t} a={0.6} className="kpis">
         <div className="tarj kpi" style={{'--c': '#16a34a'} as React.CSSProperties}>
           <div className="mos"><Ico n="dinero" /></div>
           <div>
@@ -89,9 +91,7 @@ export const Bloque: React.FC = () => {
           <div>
             <div className="et">Margen bruto</div>
             <div className="va">{nf1(mp * 100 * kIn)} %</div>
-            <div className="cmp">
-              {Math.abs(dpp) < 0.05 ? <><span className="igual">■ igual</span> que {ej - 1}</> : <><Var v={dpp} txt={pp(dpp)} /> vs {ej - 1}</>}
-            </div>
+            <div className="cmp">{Math.abs(dpp) < 0.05 ? <><span className="igual">■ igual</span> que {ej - 1}</> : <><Var v={dpp} txt={pp(dpp)} /> vs {ej - 1}</>}</div>
           </div>
         </div>
         <div className="tarj kpi" style={{'--c': '#d97706'} as React.CSSProperties}>
@@ -104,7 +104,7 @@ export const Bloque: React.FC = () => {
         </div>
       </Entra>
 
-      <Entra t={t} a={b0 + 1.1} className="b-fila">
+      <Entra t={t} a={0.9} className="b-fila">
         <div className="tarj" style={{position: 'relative'}}>
           <div className="tit">Venta neta por región</div>
           <div className="leyenda">
@@ -112,25 +112,25 @@ export const Bloque: React.FC = () => {
             <span><i style={{background: '#cbd5e1'}} />Ejercicio {ej - 1}</span>
           </div>
           {REG.map(([nombre, r], i) => {
-            const kb = p(t, b0 + 1.4 + i * 0.15, b0 + 2.6 + i * 0.15, eout);
+            const kb = p(t, 1.2 + i * 0.15, 2.4 + i * 0.15, eout);
             const a = V(r);
             const ant = VA(r);
             return (
               <div key={nombre} className="grupo">
                 <div className="nom">{nombre}</div>
                 <div className="barra-f">
-                  <div className="barra act" style={{width: (ANCHO_BARRA * a / maxR) * kb, filter: i === 1 ? `brightness(${1 + 0.12 * kT})` : undefined}} />
+                  <div className="barra act" style={{width: ((ANCHO_BARRA * a) / maxR) * kb, filter: i === 1 ? `brightness(${1 + 0.12 * kT})` : undefined}} />
                   <span className="v" style={{opacity: kb}}>{millones(a)}</span>
                 </div>
                 <div className="barra-f">
-                  <div className="barra ant" style={{width: (ANCHO_BARRA * ant / maxR) * kb}} />
+                  <div className="barra ant" style={{width: ((ANCHO_BARRA * ant) / maxR) * kb}} />
                   <span className="v t" style={{opacity: kb}}>{millones(ant)}</span>
                 </div>
               </div>
             );
           })}
           {kT > 0 && (
-            <div className="tooltip" style={{left: 27 + anchoAsia - 50, top: 175, opacity: kT, transform: `translateY(${8 * (1 - kT)}px)`}}>
+            <div className="tooltip" style={{left: 27 + anchoAsia - 50, top: 175, opacity: kT, translate: `0 ${8 * (1 - kT)}px`}}>
               <b>Asia · Ejercicio 2008</b>
               <br />
               {millones(REG[1][1][2008])}&nbsp;&nbsp;
@@ -144,12 +144,12 @@ export const Bloque: React.FC = () => {
             <thead><tr><th>Categoría</th><th className="n">Venta neta</th><th className="n">Variación</th></tr></thead>
             <tbody>
               {CAT.map(([nombre, c], i) => {
-                const kc = p(t, b0 + 1.4 + i * 0.08, b0 + 2.4 + i * 0.08, eout);
+                const kc = p(t, 1.2 + i * 0.08, 2.2 + i * 0.08, eout);
                 const a = V(c);
                 const d = a / VA(c) - 1;
                 return (
                   <tr key={nombre}>
-                    <td>{nombre}<div className="mini"><i style={{width: `${(100 * a / maxC) * kc}%`}} /></div></td>
+                    <td>{nombre}<div className="mini"><i style={{width: `${((100 * a) / maxC) * kc}%`}} /></div></td>
                     <td className="n">{millones(a * kc)}</td>
                     <td className="n" style={{opacity: kc}}><Var v={d} txt={pct(d)} /></td>
                   </tr>
@@ -159,6 +159,38 @@ export const Bloque: React.FC = () => {
           </table>
         </div>
       </Entra>
-    </AbsoluteFill>
+      <Cursor
+        t={t}
+        desde={3.4}
+        hasta={12.9}
+        clics={[ABRE_FILTRO, ELIGE_2008]}
+        ruta={[[3.4, [900, 480]], [4.2, SELECTOR], [4.9, SELECTOR], [5.5, OPCION_2008], [8.4, OPCION_2008], [9.5, BARRA_ASIA], [12.9, BARRA_ASIA]]}
+      />
+    </div>
   );
 };
+
+const BloqueInner: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const [zoom, fx, fy] = camara(t, [
+    [0, 1, 960, 540], [2.4, 1, 960, 540], [3.2, 1.45, 660, 300], [7.9, 1.45, 660, 300],
+    [8.8, 1.55, 560, 690], [13.0, 1.55, 560, 690], [13.9, 1, 960, 540],
+  ]);
+  return (
+    <>
+      <Rotulo name="Paso 4" numero="4" entra={0.5} sale={13.0}>Filtrás y <em>ves tus números</em></Rotulo>
+      <Rotulo name="Final" numero="✓" entra={13.3}>Listo para <em>usar y compartir</em></Rotulo>
+      <Pantalla zoom={zoom} foco={[fx, fy]}>
+        <BloqueUI t={t} />
+      </Pantalla>
+      <Sequence name="Clic filtro" from={Math.round(4.5 * fps)} layout="none"><Audio src={staticFile('audio/clic.wav')} /></Sequence>
+      <Sequence name="Clic 2008" from={Math.round(6.2 * fps)} layout="none"><Audio src={staticFile('audio/clic.wav')} /></Sequence>
+      <Sequence name="Datos nuevos" from={Math.round(6.4 * fps)} layout="none"><Audio src={staticFile('audio/campana.wav')} volume={0.8} /></Sequence>
+    </>
+  );
+};
+
+/** Escena: el bloque funcionando con datos reales. */
+export const Bloque = Interactive.create({Component: BloqueInner, layout: 'absolute-fill', schema: {...Interactive.backgroundSchema}});

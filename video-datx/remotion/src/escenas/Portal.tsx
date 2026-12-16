@@ -1,68 +1,72 @@
 import React from 'react';
-import {AbsoluteFill, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Audio} from '@remotion/media';
+import {Interactive, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Cursor, type Punto} from '../componentes/Cursor';
+import {Pantalla} from '../componentes/Pantalla';
+import {Rotulo} from '../componentes/Rotulo';
 import {USUARIO} from '../datos';
 import {Ico} from '../iconos';
-import {T, einout, eout, lerp, p, useT} from '../tiempo';
+import {camara, einout, eout, lerp, p} from '../tiempo';
 
-/** Rectángulo de la tarjeta nueva en pantalla (1920×1080): lo usan el cursor y la expansión. */
-export const TARJETA_NUEVA = {x: 297, y: 188, w: 506, h: 186};
+// Tiempos de la escena (segundos desde que empieza).
+const APARECE = 1.0;
+const CLIC = 4.3;
+const EXPANDE: [number, number] = [4.5, 5.3];
+/** Tarjeta nueva en coordenadas de la interfaz (1920×1080). */
+const TARJETA = {x: 297, y: 188, w: 506, h: 186};
+const CENTRO_TARJETA: Punto = [TARJETA.x + TARJETA.w / 2 + 40, TARJETA.y + TARJETA.h / 2];
 const ALTO_SECCION = 28 + 10 + 162 + 30;
 
 type Tarj = {tit: string; desc: string; nueva?: boolean};
-const SECCIONES: {nombre: string; n: number; tarjetas: Tarj[]; nueva?: boolean}[] = [
-  {nombre: 'Sin carpeta', n: 2, nueva: true, tarjetas: [
+// Todo tiene carpeta. El bloque nuevo queda en "Comercial" (antes vacía).
+const SECCIONES: {nombre: string; tarjetas: Tarj[]; nueva?: boolean}[] = [
+  {nombre: 'Comercial', nueva: true, tarjetas: [
     {tit: 'Ventas por región y categoría', desc: 'Ver la venta neta del ejercicio elegido por región y categoría de producto, y cómo está frente al ejercicio anterior', nueva: true},
-    {tit: 'Ventas por cliente y producto', desc: 'Ver qué se vendió, a qué clientes y en qué meses, cruzando el Excel de ventas con el catálogo de productos'},
   ]},
-  {nombre: 'Cantesur', n: 2, tarjetas: [
-    {tit: 'Seguimiento comercial', desc: 'Que la dirección siga la gestión del comercial: actividad, cobertura de la cartera, clientes recuperados y nuevos, y comente sus acciones'},
-    {tit: 'Agenda comercial', desc: 'Que el comercial registre las visitas, llamadas y cotizaciones que hace o planifica con clientes y prospectos, y vea su agenda y el estado de su cartera'},
-  ]},
-  {nombre: 'Contabilidad', n: 2, tarjetas: [
+  {nombre: 'Contabilidad', tarjetas: [
     {tit: 'Cierre contable · Control de gestión', desc: 'Que control de gestión siga el avance del cierre contable mensual de contabilidad: avance global y por capítulo del balance (Activo, Pasivo, Patrimonio neto y resultados), con el detalle por cuenta'},
     {tit: 'Cierre contable · Contabilidad', desc: 'Que contabilidad registre el avance del cierre contable mensual: cada cuenta del balance con su responsable, su tarea de cierre y su estado (Pendiente, En proceso, Terminado) con fecha y hora'},
   ]},
-  {nombre: 'datx', n: 2, tarjetas: [
-    {tit: 'Manual de marca datX', desc: 'Consultar el manual de marca de datX: logo, versiones, ícono, área de protección, usos incorrectos, colores y tipografía'},
-    {tit: 'Mejoras de datx', desc: 'Seguir los problemas y mejoras de la plataforma datx: propuesta, comentarios y si ya están hechos'},
-  ]},
-  {nombre: 'Finanzas', n: 2, tarjetas: [
+  {nombre: 'Finanzas', tarjetas: [
     {tit: 'Presupuesto económico', desc: 'Armar el presupuesto económico de un ejercicio (noviembre a octubre) partiendo del estado de resultados real del ejercicio anterior: supuestos generales de inflación y crecimiento'},
     {tit: 'Estado de resultados', desc: 'Ver el estado de resultados por ejercicio (noviembre a octubre), con los grandes rubros agrupados o desplegados por concepto, márgenes sobre ventas y comparación con el ejercicio anterior'},
   ]},
+  {nombre: 'RRHH', tarjetas: [
+    {tit: 'Liquidación de sueldos', desc: 'Liquidar el sueldo mensual del personal: horas por horario, ajustes, aumentos, antigüedad, viáticos, SAC y vacaciones, y ver el recibo en vivo'},
+    {tit: 'Novedades del personal', desc: 'Planilla diaria de novedades del personal (francos, guardias, ausencias, viandas), con resumen de ausentismo'},
+  ]},
+  {nombre: 'Impuestos', tarjetas: [
+    {tit: 'Posición de IVA', desc: 'Ver el IVA débito y crédito del mes, las retenciones y percepciones, y el saldo a pagar o a favor'},
+    {tit: 'Vencimientos impositivos', desc: 'Calendario de vencimientos de impuestos nacionales y provinciales, con su responsable y su estado'},
+  ]},
 ];
-const CARPETAS: [string, string][] = [
-  ['Cantesur', '2'], ['Comercial', ''], ['Contabilidad', '2'], ['datx', '2'], ['Finanzas', '2'],
-  ['La Esquina restaura…', '2'], ['Pedidos y despacho', '2'], ['Personal', '1'],
-];
-const MENU: [string, string][] = [
-  ['enchufe', 'Conectar mi IA'], ['conocimiento', 'Conocimiento'], ['libro', 'Guías'], ['papelera', 'Papelera'],
-];
+const MENU: [string, string][] = [['enchufe', 'Conectar mi IA'], ['conocimiento', 'Conocimiento'], ['libro', 'Guías'], ['papelera', 'Papelera']];
 const ADMIN: [string, string][] = [
   ['usuarios', 'Usuarios y grupos'], ['base', 'Fuentes de datos'], ['correo', 'Correo'], ['paleta', 'Marca y perfil'],
   ['auditoria', 'Auditoría'], ['estadisticas', 'Estadísticas'],
 ];
 
 const Tarjeta: React.FC<{d: Tarj; t: number}> = ({d, t}) => {
+  const pie = (
+    <div className="pie">
+      <Ico n="pin" />
+      <span className={'estado' + (d.nueva ? ' borr' : '')}>{d.nueva ? 'Borrador' : 'Publicado'}</span>
+      <span className="der"><Ico n="usuario" />{USUARIO.nombre} <Ico n="reloj" /></span>
+    </div>
+  );
   if (!d.nueva) {
-    return (
-      <div className="ptarj">
-        <span className="kebab" />
-        <h4>{d.tit}</h4>
-        <p>{d.desc}</p>
-        <div className="pie"><Ico n="pin" /><span className="estado">Publicado</span><span className="der"><Ico n="usuario" />{USUARIO.nombre} <Ico n="reloj" /></span></div>
-      </div>
-    );
+    return <div className="ptarj"><span className="kebab" /><h4>{d.tit}</h4><p>{d.desc}</p>{pie}</div>;
   }
-  const hov = p(t, T.clic - 0.7, T.clic - 0.35, einout);
-  const clic = Math.sin(Math.PI * p(t, T.clic - 0.05, T.clic + 0.2));
-  const pulso = t > T.tarjeta + 1 && t < T.clic - 0.7 ? 0.5 + 0.5 * Math.sin((t - T.tarjeta - 1) * 6) : 0;
+  const hov = p(t, CLIC - 0.7, CLIC - 0.35, einout);
+  const clic = Math.sin(Math.PI * p(t, CLIC - 0.05, CLIC + 0.2));
+  const pulso = t > APARECE + 1 && t < CLIC - 0.7 ? 0.5 + 0.5 * Math.sin((t - APARECE - 1) * 6) : 0;
   const brillo = Math.max(hov, pulso);
   return (
     <div
       className="ptarj"
       style={{
-        transform: `translateY(${-3 * hov}px) scale(${1 - 0.015 * clic})`,
+        translate: `0 ${-3 * hov}px`,
+        scale: String(1 - 0.015 * clic),
         borderColor: `rgba(32,212,154,${brillo})`,
         background: hov > 0 ? '#fff' : undefined,
         boxShadow: `0 0 0 ${3 * brillo}px rgba(32,212,154,.3), 0 ${8 * hov}px ${20 * hov}px -10px rgba(8,46,47,.3)`,
@@ -72,23 +76,18 @@ const Tarjeta: React.FC<{d: Tarj; t: number}> = ({d, t}) => {
       <span className="kebab" />
       <h4>{d.tit}</h4>
       <p>{d.desc}</p>
-      <div className="pie"><Ico n="pin" /><span className="estado borr">Borrador</span><span className="der"><Ico n="usuario" />{USUARIO.nombre} <Ico n="reloj" /></span></div>
+      {pie}
     </div>
   );
 };
 
-/** Escena 4: la pantalla de bloques de datx (la <Sequence> empieza en T.portal0). */
-export const Portal: React.FC = () => {
-  const t = useT(T.portal0);
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  // la sección nueva se abre con un resorte suave
-  const kSec = spring({frame: frame - (T.tarjeta - T.portal0) * fps, fps, config: {damping: 18, stiffness: 90}});
-  const kE = p(t, T.expande0, T.expande1, einout);
-  const R = TARJETA_NUEVA;
-
+const PortalUI: React.FC<{t: number; kSec: number}> = ({t, kSec}) => {
+  const kE = p(t, EXPANDE[0], EXPANDE[1], einout);
+  const carpetas: [string, string][] = [
+    ['Comercial', kSec > 0.5 ? '1' : ''], ['Contabilidad', '2'], ['Finanzas', '2'], ['RRHH', '2'], ['Impuestos', '2'],
+  ];
   return (
-    <AbsoluteFill id="s4" className="escena" style={{opacity: p(t, T.portal0, T.portal0 + 0.7, eout)}}>
+    <div className="ui portal-app">
       <div id="portal">
         <aside className="lat">
           <div className="marca-emp"><svg viewBox="0 0 140 117"><use href="#dxl4" /></svg><b>Contoso</b></div>
@@ -112,12 +111,8 @@ export const Portal: React.FC = () => {
         </div>
         <div className="plista">
           {SECCIONES.map((s) => (
-            <div
-              key={s.nombre}
-              className="psec"
-              style={s.nueva ? {height: ALTO_SECCION * Math.min(kSec, 1), opacity: p(t, T.tarjeta + 0.3, T.tarjeta + 1.0, eout)} : undefined}
-            >
-              <div className="psec-cab"><Ico n="carpeta" />{s.nombre}<span className="cuenta">{s.n}</span></div>
+            <div key={s.nombre} className="psec" style={s.nueva ? {height: ALTO_SECCION * Math.min(kSec, 1), opacity: p(t, APARECE + 0.3, APARECE + 1.0, eout)} : undefined}>
+              <div className="psec-cab"><Ico n="carpeta" />{s.nombre}<span className="cuenta">{s.tarjetas.length}</span></div>
               <div className="pfila">{s.tarjetas.map((d) => <Tarjeta key={d.tit} d={d} t={t} />)}</div>
             </div>
           ))}
@@ -125,18 +120,41 @@ export const Portal: React.FC = () => {
         <div className="pcarp">
           <div className="t">Carpetas <Ico n="carpetaMas" /></div>
           <div className="raiz"><Ico n="arbol" />Carpetas<Ico n="arriba" style={{marginLeft: 'auto'}} /></div>
-          <ul>{CARPETAS.map(([n, c]) => <li key={n}>{n}<span>{c}</span><i /></li>)}</ul>
+          <ul>{carpetas.map(([n, c]) => <li key={n}>{n}<span>{c}</span><i /></li>)}</ul>
         </div>
       </div>
-      {t >= T.expande0 && (
+      {t >= EXPANDE[0] && (
         <div
           className="expansor"
           style={{
-            left: lerp(R.x, 0, kE), top: lerp(R.y, 0, kE), width: lerp(R.w, 1920, kE), height: lerp(R.h, 1080, kE),
-            borderRadius: lerp(14, 0, kE), opacity: p(t, T.expande0, T.expande0 + 0.2),
+            left: lerp(TARJETA.x, 0, kE), top: lerp(TARJETA.y, 0, kE), width: lerp(TARJETA.w, 1920, kE), height: lerp(TARJETA.h, 1080, kE),
+            borderRadius: lerp(14, 0, kE), opacity: p(t, EXPANDE[0], EXPANDE[0] + 0.2),
           }}
         />
       )}
-    </AbsoluteFill>
+      <Cursor t={t} desde={2.4} hasta={4.6} clics={[CLIC]} ruta={[[2.4, [1000, 640]], [3.4, CENTRO_TARJETA], [4.6, CENTRO_TARJETA]]} />
+    </div>
   );
 };
+
+const PortalInner: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const kSec = spring({frame: frame - APARECE * fps, fps, config: {damping: 18, stiffness: 90}});
+  const [zoom, fx, fy] = camara(t, [[0, 1, 960, 540], [1.6, 1, 960, 540], [2.4, 1.55, 560, 300], [4.4, 1.55, 560, 300], [5.2, 1, 960, 540]]);
+  return (
+    <>
+      <Rotulo name="Paso 3" numero="3" entra={0.4}>Aparece en datx, <em>en su carpeta</em></Rotulo>
+      <Pantalla zoom={zoom} foco={[fx, fy]}>
+        <PortalUI t={t} kSec={kSec} />
+      </Pantalla>
+      <Sequence name="Tarjeta nueva" from={Math.round(1.3 * fps)} layout="none"><Audio src={staticFile('audio/pop.wav')} volume={0.8} /></Sequence>
+      <Sequence name="Clic tarjeta" from={Math.round(4.3 * fps)} layout="none"><Audio src={staticFile('audio/clic.wav')} /></Sequence>
+      <Sequence name="Abre bloque" from={Math.round(4.4 * fps)} layout="none"><Audio src={staticFile('audio/aire.wav')} volume={0.7} /></Sequence>
+    </>
+  );
+};
+
+/** Escena: la tarjeta del bloque nuevo en la pantalla de bloques de datx. */
+export const Portal = Interactive.create({Component: PortalInner, layout: 'absolute-fill', schema: {...Interactive.backgroundSchema}});
