@@ -1,0 +1,26 @@
+{
+  "name": "datx-video",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts DatxDemo out/render.mp4 && npm run masterizar",
+    "audio": "python3 ../audio.py public/audio",
+    "typecheck": "tsc",
+    "masterizar": "ffmpeg -y -v error -i out/render.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart ../datx-de-prompt-a-bloque.mp4"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

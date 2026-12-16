@@ -1,156 +1,250 @@
-"""Genera la pista de audio del video: música original + efectos sincronizados.
+"""Genera el audio del video: música electrónica alegre y efectos de sonido.
 
-Uso: python3 audio.py eventos.json musica.wav efectos.wav
-Todo se sintetiza aquí (sin muestras externas), así que no hay derechos de terceros.
+Uso: python3 audio.py <carpeta_salida>
+Escribe musica.wav, tecleo.wav, clic.wav, pop.wav, aire.wav y campana.wav.
+Todo se sintetiza aquí (sin muestras externas): no hay derechos de terceros.
+Los tiempos coinciden con remotion/src/tiempo.ts.
 """
-import json
+import math
+import os
 import sys
 import wave
 
 import numpy as np
 
 SR = 44100
-rng = np.random.default_rng(7)
+DUR = 49.0
+rng = np.random.default_rng(11)
+
+# --- tiempos del video (segundos), igual que en tiempo.ts ---
+INTRO_FIN = 4.4      # entra la base rítmica
+CIERRE = 41.0        # se va la batería
+ESCRIBE0, ESCRIBE1 = 5.6, 12.4
+PROMPT = ('Armame un bloque en datx con la venta neta del año por región y por categoría de producto, '
+          'comparada con el año anterior, con un filtro de año.')
 
 
-def guardar(nombre, x):
-    x = np.clip(x, -1, 1)
-    est = (x * 32767).astype(np.int16)
-    if est.ndim == 1:
-        est = np.stack([est, est], axis=1)
-    with wave.open(nombre, 'wb') as w:
+def guardar(ruta, x, pico=0.9):
+    x = np.asarray(x, dtype=float)
+    if x.ndim == 1:
+        x = np.stack([x, x], axis=1)
+    m = np.max(np.abs(x)) or 1
+    x = x / m * pico
+    with wave.open(ruta, 'wb') as w:
         w.setnchannels(2)
         w.setsampwidth(2)
         w.setframerate(SR)
-        w.writeframes(est.tobytes())
+        w.writeframes((x * 32767).astype(np.int16).tobytes())
 
 
-def suavizar(x, n):
-    """Pasa bajos simple (media móvil)."""
-    k = np.ones(n) / n
-    return np.convolve(x, k, mode='same')
-
-
-def nota(f, dur, amp=1.0, ataque=0.01, caida=None, armonicos=(1, .35, .12), detune=0.0):
-    n = int(dur * SR)
-    t = np.arange(n) / SR
-    s = np.zeros(n)
-    for i, a in enumerate(armonicos):
-        s += a * np.sin(2 * np.pi * f * (i + 1) * t)
-        if detune:
-            s += a * np.sin(2 * np.pi * f * (i + 1) * (1 + detune) * t)
-    env = np.minimum(1, t / ataque)
-    if caida:
-        env *= np.exp(-t / caida)
-    rel = int(min(0.08, dur / 3) * SR)
-    env[-rel:] *= np.linspace(1, 0, rel)
-    return amp * s * env
-
-
-def mezclar(dst, src, t0, gan=1.0):
-    i = int(t0 * SR)
-    if i >= len(dst):
-        return
-    j = min(len(dst), i + len(src))
-    dst[i:j] += gan * src[: j - i]
+def pasabajos(x, corte):
+    """Filtro de un polo (suave, sin estridencias)."""
+    a = math.exp(-2 * math.pi * corte / SR)
+    y = np.empty_like(x)
+    acc = 0.0
+    for i, v in enumerate(x):
+        acc = (1 - a) * v + a * acc
+        y[i] = acc
+    return y
 
 
 def hz(midi):
     return 440 * 2 ** ((midi - 69) / 12)
 
 
-def musica(dur):
-    out = np.zeros(int(dur * SR))
-    bpm = 96
+def sierra_suave(f, t, armonicos=10, brillo=1.0):
+    """Sierra de banda limitada, con los armónicos altos atenuados."""
+    s = np.zeros_like(t)
+    for k in range(1, armonicos + 1):
+        if f * k > 9000:
+            break
+        s += np.sin(2 * np.pi * f * k * t) / k * math.exp(-(k - 1) * 0.22 / brillo)
+    return s
+
+
+def mezclar(dst, src, t0, g=1.0):
+    i = int(round(t0 * SR))
+    if i < 0:
+        src = src[-i:]
+        i = 0
+    j = min(len(dst), i + len(src))
+    if j > i:
+        dst[i:j] += g * src[: j - i]
+
+
+def env_adsr(n, a=0.005, d=0.1, s=0.6, r=0.05):
+    t = np.arange(n) / SR
+    e = np.where(t < a, t / a, s + (1 - s) * np.exp(-(t - a) / d))
+    rn = int(r * SR)
+    if rn and rn < n:
+        e[-rn:] *= np.linspace(1, 0, rn)
+    return e
+
+
+def musica():
+    n = int(DUR * SR)
+    L = np.zeros(n)
+    R = np.zeros(n)
+    bpm = 118
     beat = 60 / bpm
     compas = 4 * beat
-    # Progresión: Cmaj9 – Am9 – Fmaj9 – G6/9 (2 compases cada uno)
-    acordes = [
-        (36, [60, 64, 67, 71, 74]),
-        (33, [57, 60, 64, 67, 71]),
-        (29, [57, 60, 64, 65, 69]),
-        (31, [59, 62, 64, 67, 69]),
+    # Fa mayor, progresión alegre: F – C – Dm – Bb (I–V–vi–IV)
+    acordes = [(41, [65, 69, 72, 76]), (36, [64, 67, 72, 74]), (38, [62, 65, 69, 72]), (34, [62, 65, 70, 74])]
+    melodia = [  # (corchea dentro de los 2 compases del acorde, nota midi)
+        [(0, 81), (3, 79), (4, 77), (6, 76), (8, 77), (11, 79), (12, 81)],
+        [(0, 79), (3, 76), (4, 74), (6, 76), (8, 79), (12, 76)],
+        [(0, 77), (3, 76), (4, 74), (6, 72), (8, 74), (11, 76), (12, 77)],
+        [(0, 74), (3, 77), (4, 79), (6, 77), (8, 74), (12, 72)],
     ]
+    duck = np.ones(n)  # "bombeo" del colchón con el bombo
+
     t = 0.0
     k = 0
-    while t < dur:
+    while t < DUR:
         raiz, notas = acordes[k % 4]
         largo = 2 * compas
-        # colchón
+        hay_ritmo = INTRO_FIN - 0.01 <= t < CIERRE
+        # colchón ancho (estéreo por desafinación)
+        nn = int((largo + 0.3) * SR)
+        tt = np.arange(nn) / SR
+        env = np.minimum(1, tt / 0.25) * np.clip((largo + 0.3 - tt) / 0.3, 0, 1)
         for m in notas:
-            mezclar(out, nota(hz(m), largo + .4, .045, ataque=.9, armonicos=(1, .25, .06), detune=.0035), t)
-        # bajo
-        for b in range(2):
-            mezclar(out, nota(hz(raiz + 12), compas, .11, ataque=.02, caida=1.2, armonicos=(1, .2)), t + b * compas)
-        # arpegio (corcheas) desde que aparece el chat
-        if t >= 4.0:
-            patron = [0, 2, 1, 3, 4, 3, 1, 2]
+            f = hz(m)
+            mezclar(L, sierra_suave(f * 0.997, tt, 8, 0.7) * env, t, 0.030)
+            mezclar(R, sierra_suave(f * 1.003, tt, 8, 0.7) * env, t, 0.030)
+        # arpegio brillante en semicorcheas
+        patron = [0, 1, 2, 3, 2, 1, 2, 3]
+        for i in range(int(largo / (beat / 4))):
+            if not hay_ritmo and i % 2:
+                continue
+            m = notas[patron[i % 8]] + 12
+            dn = int(0.16 * SR)
+            ta = np.arange(dn) / SR
+            s = sierra_suave(hz(m), ta, 6, 0.6) * np.exp(-ta * 22)
+            pan = 0.5 + 0.35 * math.sin(i * 0.9)
+            ti = t + i * beat / 4
+            mezclar(L, s, ti, 0.05 * (1 - pan) * 2)
+            mezclar(R, s, ti, 0.05 * pan * 2)
+        # bajo: corcheas rebotando entre la raíz y su octava
+        if hay_ritmo:
             for i in range(16):
-                m = notas[patron[i % 8]] + 12
-                mezclar(out, nota(hz(m), .5, .05, ataque=.004, caida=.18, armonicos=(1, .5, .2, .08)), t + i * beat / 2)
+                m = raiz + (12 if i % 2 else 0) + 12
+                dn = int(beat / 2 * 0.9 * SR)
+                ta = np.arange(dn) / SR
+                s = (np.sin(2 * np.pi * hz(m) * ta) + 0.35 * sierra_suave(hz(m), ta, 5, 0.5)) * env_adsr(dn, 0.004, 0.09, 0.45, 0.02)
+                mezclar(L, s, t + i * beat / 2, 0.16)
+                mezclar(R, s, t + i * beat / 2, 0.16)
+        # melodía tipo campana (desde la escena del bloque)
+        if 24.0 <= t < CIERRE + 2 * compas:
+            for pos, m in melodia[k % 4]:
+                dn = int(0.7 * SR)
+                ta = np.arange(dn) / SR
+                s = (np.sin(2 * np.pi * hz(m) * ta) + 0.25 * np.sin(2 * np.pi * hz(m) * 2 * ta)) * np.exp(-ta * 5)
+                ti = t + pos * beat / 2
+                mezclar(L, s, ti, 0.05)
+                mezclar(R, s, ti + 0.012, 0.05)
         t += largo
         k += 1
 
-    # percusión suave entre el chat y el cierre
-    n_beats = int(dur / beat) + 1
-    bombo_t = np.arange(int(.25 * SR)) / SR
-    bombo = np.sin(2 * np.pi * (48 + 90 * np.exp(-bombo_t * 28)) * bombo_t) * np.exp(-bombo_t * 14)
-    ruido = rng.standard_normal(int(.05 * SR))
-    hat = np.diff(np.concatenate([[0], ruido])) * np.exp(-np.arange(len(ruido)) / SR * 90)
-    for i in range(n_beats):
+    # batería
+    dk = int(0.3 * SR)
+    tk = np.arange(dk) / SR
+    bombo = np.sin(2 * np.pi * np.cumsum(50 + 110 * np.exp(-tk * 35)) / SR) * np.exp(-tk * 9)
+    dc = int(0.18 * SR)
+    palma = pasabajos(rng.standard_normal(dc), 2600) * np.exp(-np.arange(dc) / SR * 22)
+    dh = int(0.04 * SR)
+    hat = np.diff(np.concatenate([[0], rng.standard_normal(dh)])) * np.exp(-np.arange(dh) / SR * 120)
+    hat = pasabajos(hat, 7000)
+    i = 0
+    while i * beat < DUR:
         tb = i * beat
-        if 4.4 <= tb < 40.8:
-            if i % 2 == 0:
-                mezclar(out, bombo, tb, .22)
-            mezclar(out, hat, tb + beat / 2, .035)
+        if INTRO_FIN - 0.01 <= tb < CIERRE:
+            mezclar(L, bombo, tb, 0.42)
+            mezclar(R, bombo, tb, 0.42)
+            a = int(tb * SR)
+            b = min(n, a + int(beat * SR))
+            curva = 1 - 0.55 * np.exp(-np.arange(b - a) / SR * 9)
+            duck[a:b] = np.minimum(duck[a:b], curva)
+            if i % 2 == 1:
+                mezclar(L, palma, tb, 0.10)
+                mezclar(R, palma, tb + 0.006, 0.10)
+            mezclar(L, hat, tb + beat / 2, 0.05)
+            mezclar(R, hat, tb + beat / 2, 0.035)
+        i += 1
 
-    # entrada y salida
-    tt = np.arange(len(out)) / SR
-    env = np.minimum(1, tt / 2.5) * np.clip((dur - tt) / 3.0, 0, 1)
-    out *= env
-    return out / (np.max(np.abs(out)) + 1e-9) * .8
+    # el bombeo se aplica a todo menos al bombo: aproximación sencilla sobre la mezcla
+    L *= 0.55 + 0.45 * duck
+    R *= 0.55 + 0.45 * duck
+    # suavizar agudos y dar entrada/salida
+    L = pasabajos(L, 9000)
+    R = pasabajos(R, 9000)
+    tt = np.arange(n) / SR
+    env = np.minimum(1, tt / 1.5) * np.clip((DUR - tt) / 2.5, 0, 1)
+    return np.stack([L * env, R * env], axis=1)
 
 
-def efectos(ev, dur):
-    out = np.zeros(int(dur * SR))
-    # tecleo: chasquido corto filtrado, con variación
-    for i, t in enumerate(ev['teclas']):
-        n = int(.025 * SR)
-        r = rng.standard_normal(n)
-        s = np.diff(np.concatenate([[0], r])) * np.exp(-np.arange(n) / SR * 260)
-        s = suavizar(s, 3 + (i % 3))
-        mezclar(out, s, t - .01, .10 + .04 * rng.random())
-    # clics de mouse: dos ticks
-    for t in ev['clics']:
-        for d, f, a in ((0, 2400, .35), (.045, 1700, .22)):
-            n = int(.012 * SR)
-            tt = np.arange(n) / SR
-            s = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 500)
-            mezclar(out, s, t + d, a)
-    # confirmaciones (✓) y la tarjeta nueva: "pop" ascendente
-    for t in ev['pops']:
-        n = int(.14 * SR)
-        tt = np.arange(n) / SR
-        f = 660 + 500 * (tt / tt[-1])
-        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 30)
-        mezclar(out, s, t, .22)
-        mezclar(out, nota(1320, .25, .06, ataque=.003, caida=.08), t + .05)
-    # transiciones: barrido de aire
-    for t in ev['transiciones']:
-        n = int(.9 * SR)
-        tt = np.arange(n) / SR
-        s = suavizar(rng.standard_normal(n), 40) * 2.2
-        env = np.sin(np.pi * tt / tt[-1]) ** 2
-        mezclar(out, s * env, t - .35, .18)
-    # cambio de datos: campanita
-    for t in ev['cambio']:
-        for i, m in enumerate((76, 79, 84)):
-            mezclar(out, nota(hz(m), .6, .08, ataque=.003, caida=.25), t + i * .07)
+def tecleo():
+    tiempos = []
+    s = 0.0
+    for i, c in enumerate(PROMPT):
+        d = 1 + 0.45 * math.sin(i * 1.7) + 0.3 * math.sin(i * 0.37)
+        if c == ' ':
+            d *= 1.25
+        if c in '.,':
+            d *= 2.6
+        s += d
+        tiempos.append(s)
+    tiempos = [(ESCRIBE1 - ESCRIBE0) * x / s for x in tiempos]
+    out = np.zeros(int((tiempos[-1] + 0.3) * SR))
+    for i, t in enumerate(tiempos):
+        dn = int(0.03 * SR)
+        r = rng.standard_normal(dn)
+        k = np.diff(np.concatenate([[0], r])) * np.exp(-np.arange(dn) / SR * 240)
+        k = pasabajos(k, 3500 + 800 * (i % 3))
+        mezclar(out, k, t + 0.02, 0.7 + 0.3 * rng.random())
+    return out
+
+
+def clic():
+    out = np.zeros(int(0.1 * SR))
+    for d, f, a in ((0, 2200, 1.0), (0.04, 1500, 0.6)):
+        dn = int(0.012 * SR)
+        tt = np.arange(dn) / SR
+        mezclar(out, np.sin(2 * np.pi * f * tt) * np.exp(-tt * 450), d, a)
+    return out
+
+
+def pop():
+    dn = int(0.3 * SR)
+    tt = np.arange(dn) / SR
+    f = 700 + 500 * np.minimum(1, tt / 0.12)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 26)
+    s += 0.35 * np.sin(2 * np.pi * 1760 * tt) * np.exp(-tt * 14) * (tt > 0.05)
+    return s
+
+
+def aire():
+    dn = int(0.9 * SR)
+    tt = np.arange(dn) / SR
+    s = pasabajos(rng.standard_normal(dn), 1800)
+    return s * np.sin(np.pi * tt / tt[-1]) ** 2
+
+
+def campana():
+    out = np.zeros(int(0.9 * SR))
+    for i, m in enumerate((77, 81, 84)):
+        dn = int(0.7 * SR)
+        tt = np.arange(dn) / SR
+        mezclar(out, np.sin(2 * np.pi * hz(m) * tt) * np.exp(-tt * 6), i * 0.07, 1.0)
     return out
 
 
 if __name__ == '__main__':
-    ev = json.load(open(sys.argv[1]))
-    dur = ev['DUR']
-    guardar(sys.argv[2], musica(dur))
-    guardar(sys.argv[3], efectos(ev, dur) * .9)
+    d = sys.argv[1] if len(sys.argv) > 1 else '.'
+    os.makedirs(d, exist_ok=True)
+    guardar(os.path.join(d, 'musica.wav'), musica(), 0.8)
+    guardar(os.path.join(d, 'tecleo.wav'), tecleo(), 0.35)
+    guardar(os.path.join(d, 'clic.wav'), clic(), 0.5)
+    guardar(os.path.join(d, 'pop.wav'), pop(), 0.4)
+    guardar(os.path.join(d, 'aire.wav'), aire(), 0.3)
+    guardar(os.path.join(d, 'campana.wav'), campana(), 0.35)
