@@ -40,7 +40,7 @@ const ChatFlujoInner: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const [zoom, fx, fy] = camara(t, [[0, 1, 960, 540], [0.5, 1, 960, 540], [1.2, 1.45, 960, 990], [6.4, 1.45, 960, 990], [7.3, 1.12, 960, 330]]);
+  const [zoom, fx, fy] = camara(t, [[0, 1, 960, 540], [0.5, 1, 960, 540], [1.2, 1.45, 960, 940], [6.4, 1.45, 960, 940], [7.3, 1.3, 960, 420]]);
   return (
     <>
       <Rotulo name="Paso 1" numero="1" entra={0.3} sale={6.6}>Pedí el flujo con <em>tus palabras</em></Rotulo>
@@ -75,12 +75,12 @@ const enCel = (t: number, x: number, y: number): [number, number] => {
 
 const TOMAS: [number, number, number, number][] = [
   [0, 1, 960, 540], [0.6, 1, 960, 540],
-  [1.3, 1.4, 1057, 480], [3.6, 1.4, 1057, 500], [4.4, 1.4, 1057, 570], [5.9, 1.4, 1057, 580], [6.6, 1.4, 1057, 680], [7.9, 1.4, 1057, 690],
+  [1.3, 1.9, 1100, 520], [3.6, 1.9, 1100, 545], [4.4, 1.9, 1100, 590], [5.9, 1.9, 1100, 600], [6.6, 1.9, 1100, 700], [7.9, 1.9, 1100, 720],
   [8.8, 1, 960, 540], [12.9, 1, 960, 540],
-  [13.5, 1.3, 1170, 730], [15.0, 1.3, 1170, 730],
-  [15.6, 1.35, 396, 509], [16.9, 1.35, 396, 509],
-  [17.5, 1.3, 1350, 730], [20.0, 1.3, 1350, 730],
-  [20.6, 1.35, 396, 509], [22.0, 1.35, 396, 509],
+  [13.5, 1.75, 985, 790], [14.1, 1.75, 985, 790], [14.9, 1.75, 1565, 790], [15.0, 1.75, 1565, 790],
+  [15.6, 1.8, 396, 560], [16.9, 1.8, 396, 560],
+  [17.5, 1.75, 1565, 790], [20.0, 1.75, 1565, 790],
+  [20.6, 1.8, 396, 580], [22.0, 1.8, 396, 580],
   [22.9, 1, 960, 540],
 ];
 
@@ -133,7 +133,7 @@ const FlujoInner: React.FC = () => {
           ruta={[[12.9, [1300, 760]], [13.7, BOTON_ARMADO], [14.1, BOTON_ARMADO], [14.9, [BOTON_ARMADO[0] + 580, BOTON_ARMADO[1]]], [16.9, [BOTON_ARMADO[0] + 580, BOTON_ARMADO[1]]], [17.45, CAMPO_REMITO], [18.8, CAMPO_REMITO], [19.15, BOTON_DESPACHAR], [20.0, BOTON_DESPACHAR]]}
         />
       </div>
-      <Rotulo name="Paso 3" numero="3" entra={0.4 * LENTO} sale={8.7 * LENTO} style={{top: 400, left: 170, width: 820, whiteSpace: 'normal', lineHeight: 1.1}}>
+      <Rotulo name="Paso 3" numero="3" entra={0.4 * LENTO} sale={8.7 * LENTO} style={{top: 400, left: 150, width: 720, whiteSpace: 'normal', lineHeight: 1.1}}>
         <span>Ventas lo carga <em>desde el celular</em></span>
       </Rotulo>
       <Rotulo name="Paso 4" numero="4" entra={9.6 * LENTO} sale={12.9 * LENTO} clase="pd-pill">Depósito lo ve <em>al instante</em></Rotulo>

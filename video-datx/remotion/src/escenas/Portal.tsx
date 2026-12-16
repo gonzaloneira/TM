@@ -142,7 +142,7 @@ const PortalInner: React.FC = () => {
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const kSec = spring({frame: frame - APARECE * fps, fps, config: {damping: 18, stiffness: 90}});
-  const [zoom, fx, fy] = camara(t, [[0, 1, 960, 540], [1.6, 1, 960, 540], [2.4, 1.55, 560, 300], [4.4, 1.55, 560, 300], [5.2, 1, 960, 540]]);
+  const [zoom, fx, fy] = camara(t, [[0, 1, 960, 540], [1.6, 1, 960, 540], [2.4, 1.95, 600, 300], [4.4, 1.95, 600, 300], [5.2, 1, 960, 540]]);
   return (
     <>
       <Rotulo name="Paso 3" numero="3" entra={0.4}>Aparece en datx, <em>en su carpeta</em></Rotulo>

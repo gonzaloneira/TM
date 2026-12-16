@@ -1,7 +1,7 @@
 import React from 'react';
 
 /** Ventana donde se ve la interfaz (1920×1080) con una cámara que acerca y sigue un foco. */
-export const VENTANA = {x: 240, y: 222, w: 1440, h: 810};
+export const VENTANA = {x: 160, y: 176, w: 1600, h: 900};
 const BASE = VENTANA.w / 1920;
 
 export const Pantalla: React.FC<{
