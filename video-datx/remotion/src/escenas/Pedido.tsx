@@ -21,25 +21,27 @@ export const GUION: GuionChat = {
   cursor: [12.0, 13.0, 14.3],
 };
 
-export const PedidoEscena: React.FC<{guion: GuionChat}> = ({guion}) => {
+export const PedidoEscena: React.FC<{guion: GuionChat; tecleo?: string}> = ({guion, tecleo = 'tecleo.wav'}) => {
+  const [e0] = guion.escribe;
+  const env = guion.envia;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const [zoom, fx, fy] = camara(t, [
-    [0, 1, 960, 540], [1.0, 1, 960, 540], [1.9, 1.45, 960, 860], [13.9, 1.45, 960, 860], [14.9, 1.3, 960, 420],
+    [0, 1, 960, 540], [e0 - 0.6, 1, 960, 540], [e0 + 0.3, 1.45, 960, 860], [env + 0.3, 1.45, 960, 860], [env + 1.3, 1.3, 960, 420],
   ]);
   return (
     <>
-      <Rotulo name="Paso 1" numero="1" entra={0.5} sale={14.1}>Pedilo con <em>tus palabras</em></Rotulo>
-      <Rotulo name="Paso 2" numero="2" entra={14.4}>La IA usa <em>tus datos reales</em></Rotulo>
+      <Rotulo name="Paso 1" numero="1" entra={0.5} sale={env + 0.5}>Pedilo con <em>tus palabras</em></Rotulo>
+      <Rotulo name="Paso 2" numero="2" entra={env + 0.8}>La IA usa <em>tus datos reales</em></Rotulo>
       <Pantalla zoom={zoom} foco={[fx, fy]}>
         <ChatUI t={t} guion={guion} />
       </Pantalla>
-      <Sequence name="Tecleo" from={Math.round(1.6 * fps)} layout="none"><Audio src={staticFile('audio/tecleo.wav')} volume={0.9} /></Sequence>
-      <Sequence name="Clic enviar" from={Math.round(13.6 * fps)} layout="none"><Audio src={staticFile('audio/clic.wav')} /></Sequence>
-      <Sequence name="Paso listo 1" from={Math.round(15.6 * fps)} layout="none"><Audio src={staticFile('audio/pop.wav')} volume={0.8} /></Sequence>
-      <Sequence name="Paso listo 2" from={Math.round(16.6 * fps)} layout="none"><Audio src={staticFile('audio/pop.wav')} volume={0.8} /></Sequence>
-      <Sequence name="Paso listo 3" from={Math.round(17.6 * fps)} layout="none"><Audio src={staticFile('audio/pop.wav')} volume={0.8} /></Sequence>
+      <Sequence name="Tecleo" from={Math.round(e0 * fps)} layout="none"><Audio src={staticFile('audio/' + tecleo)} volume={0.9} /></Sequence>
+      <Sequence name="Clic enviar" from={Math.round(env * fps)} layout="none"><Audio src={staticFile('audio/clic.wav')} /></Sequence>
+      {guion.pasos.map((ps, i) => (
+        <Sequence key={i} name={'Paso listo ' + (i + 1)} from={Math.round(ps.b * fps)} layout="none"><Audio src={staticFile('audio/pop.wav')} volume={0.8} /></Sequence>
+      ))}
     </>
   );
 };

@@ -33,8 +33,10 @@ PD_PROMPT = ('Armame dos bloques: uno para que ventas cargue pedidos desde el ce
              'depósito los arme y despache. Que ventas vea el estado de cada uno.')
 
 # --- versiones con pantallas de anticipo (remotion/src/anticipos/Videos.tsx) ---
-AN1 = dict(DUR=50.6, INTRO_FIN=3.6, CIERRE=44.0, MELODIA=26.4)
-AN2 = dict(DUR=82.1, INTRO_FIN=3.6, CIERRE=76.0, MELODIA=27.0)
+AN1 = dict(DUR=52.0, INTRO_FIN=6.0, CIERRE=45.4, MELODIA=30.4)
+AN2 = dict(DUR=91.7, INTRO_FIN=6.0, CIERRE=85.6, MELODIA=34.4)
+PROMPT_SIN_FILTRO = ('Armame un bloque en datx con la venta neta del año por región y por categoría de producto, '
+                     'comparada con el año anterior.')
 
 
 def guardar(ruta, x, pico=0.9):
@@ -255,6 +257,7 @@ def campana():
 def anticipos(d):
     guardar(os.path.join(d, 'musica-anticipos.wav'), musica(**AN1), 0.8)
     guardar(os.path.join(d, 'musica-pedidos-anticipos.wav'), musica(**AN2), 0.8)
+    guardar(os.path.join(d, 'tecleo-sin-filtro.wav'), tecleo(PROMPT_SIN_FILTRO, 0.0, 8.4), 0.35)
 
 
 if __name__ == '__main__':

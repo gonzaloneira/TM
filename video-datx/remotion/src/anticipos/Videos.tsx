@@ -5,28 +5,28 @@ import {PortalEscena, type Tarj} from '../escenas/Portal';
 import {Bloque} from '../escenas/Bloque';
 import {ChatFlujoEscena, Flujo, GUION_FLUJO} from '../pedidos/Escenas';
 import {LENTO, PORTAL} from '../pedidos/guion';
+import {PROMPT_SIN_FILTRO} from '../datos';
 import {CENTRADO, duracionTotal, LineaDeTiempo, type Tramo} from './Linea';
 
 const s = (seg: number) => Math.round(seg * 30);
 
 /* ---------- Video 1 con anticipos: de un prompt a un bloque ---------- */
 
-/** Sin los pasos de la IA procesando: termina cuando se envía el pedido. */
-const GUION_SOLO_PEDIDO = {...GUION, intro: '', pasos: [], final: undefined};
-
-const bloque = () => <Bloque name="Bloque" style={{background: 'transparent'}} />;
+/** Pedido sin el filtro y sin los pasos de la IA procesando: termina cuando se envía. */
+const ENVIA_1 = 12.0;
+const GUION_SOLO_PEDIDO = {
+  ...GUION, prompt: PROMPT_SIN_FILTRO, escribe: [1.6, 10.0] as [number, number], envia: ENVIA_1,
+  cursor: [ENVIA_1 - 1.6, ENVIA_1 - 0.6, ENVIA_1 + 0.7] as [number, number, number], intro: '', pasos: [], final: undefined,
+};
 
 export const TRAMOS_1: Tramo[] = [
   {tipo: 'escena', nombre: 'Logo', dur: 60, render: () => <SoloLogo name="Logo" style={CENTRADO} />},
   {tipo: 'anticipo', numero: '1', texto: 'Pedíselo a tu IA con tus palabras', destacarDesde: 4},
-  {tipo: 'escena', nombre: 'Pedido', dur: s(15.3), render: () => <PedidoEscena guion={GUION_SOLO_PEDIDO} />},
+  {tipo: 'escena', nombre: 'Pedido', dur: s(ENVIA_1 + 2.0), render: () => <PedidoEscena guion={GUION_SOLO_PEDIDO} tecleo="tecleo-sin-filtro.wav" />},
   {tipo: 'anticipo', numero: '2', texto: 'La IA arma tu bloque y te lo sube a datx', destacarDesde: 5},
-  {tipo: 'escena', nombre: 'Portal', dur: s(6.5), render: () => <PortalEscena subida={1} />},
-  {tipo: 'escena', nombre: 'Bloque: se abre', dur: s(2.7), render: bloque},
-  {tipo: 'anticipo', numero: '3', texto: 'Elegís otro año y todo se actualiza', destacarDesde: 4},
-  {tipo: 'escena', nombre: 'Bloque: filtro', desde: s(2.7), dur: s(5.6), render: bloque},
-  {tipo: 'anticipo', numero: '4', texto: 'Pasás el mouse y ves el detalle', destacarDesde: 4},
-  {tipo: 'escena', nombre: 'Bloque: detalle', desde: s(8.3), dur: s(6.7), render: bloque},
+  {tipo: 'escena', nombre: 'Portal', dur: s(6.4), render: () => <PortalEscena subida={1} />},
+  // La tarjeta se expande a pantalla completa: corte directo al bloque abierto, que se usa sin más pausas.
+  {tipo: 'escena', nombre: 'Bloque', dur: s(15.0), pegado: true, render: () => <Bloque name="Bloque" style={{background: 'transparent'}} />},
   {tipo: 'escena', nombre: 'Cierre', dur: 195, render: () => <Cierre name="Cierre" style={CENTRADO} />},
 ];
 export const DURACION_1 = duracionTotal(TRAMOS_1);
@@ -49,9 +49,9 @@ const tramoFlujo = (nombre: string, a: number, b: number): Tramo => ({tipo: 'esc
 
 export const TRAMOS_2: Tramo[] = [
   {tipo: 'escena', nombre: 'Logo', dur: 60, render: () => <SoloLogo name="Logo" style={CENTRADO} />},
-  {tipo: 'anticipo', numero: '1', texto: 'Pedile el flujo a tu IA con tus palabras', destacarDesde: 5},
-  {tipo: 'escena', nombre: 'Chat', dur: s(14.8), render: () => <ChatFlujoEscena guion={GUION_FLUJO_SOLO_PEDIDO} />},
-  {tipo: 'anticipo', numero: '2', texto: 'La IA arma los dos bloques y te los sube a datx', destacarDesde: 6},
+  {tipo: 'anticipo', numero: '1', texto: 'Pedíselo a tu IA con tus palabras', destacarDesde: 4},
+  {tipo: 'escena', nombre: 'Chat', dur: s(15.0), render: () => <ChatFlujoEscena guion={GUION_FLUJO_SOLO_PEDIDO} />},
+  {tipo: 'anticipo', numero: '2', texto: 'La IA arma tus bloques y te los sube a datx', destacarDesde: 5},
   {
     tipo: 'escena', nombre: 'Portal', dur: s(5.4),
     render: () => (
@@ -62,16 +62,12 @@ export const TRAMOS_2: Tramo[] = [
       />
     ),
   },
-  {tipo: 'anticipo', numero: '3', texto: 'Ventas lo abre desde el celular', destacarDesde: 3},
-  tramoFlujo('Flujo: abre el bloque', -PORTAL, 0.7),
-  {tipo: 'anticipo', numero: '4', texto: 'Carga el pedido en segundos', destacarDesde: 3},
-  tramoFlujo('Flujo: carga el pedido', 0.7, 8.6),
-  {tipo: 'anticipo', numero: '5', texto: 'Depósito lo ve al instante', destacarDesde: 3},
-  tramoFlujo('Flujo: llega a depósito', 8.6, 12.85),
-  {tipo: 'anticipo', numero: '6', texto: 'Lo marca armado y ventas lo ve en el celular', destacarDesde: 4},
-  tramoFlujo('Flujo: armado', 12.85, 16.95),
-  {tipo: 'anticipo', numero: '7', texto: 'Lo despacha y ventas se entera al momento', destacarDesde: 3},
-  tramoFlujo('Flujo: despacho', 16.95, 24.0),
+  {tipo: 'anticipo', numero: '3', texto: 'Cada área usa su bloque, desde donde esté', destacarDesde: 5},
+  tramoFlujo('Flujo: ventas carga', -PORTAL, 8.85),
+  {tipo: 'anticipo', numero: '4', texto: 'Tus bloques interactúan entre sí', destacarDesde: 2},
+  tramoFlujo('Flujo: llega a depósito', 8.85, 12.85),
+  {tipo: 'anticipo', numero: '5', texto: 'Lo que hace uno, el otro lo ve al instante', destacarDesde: 6},
+  tramoFlujo('Flujo: armado y despacho', 12.85, 24.0),
   {tipo: 'escena', nombre: 'Cierre', dur: 180, render: () => <CierreFlujo name="Cierre" style={CENTRADO} />},
 ];
 export const DURACION_2 = duracionTotal(TRAMOS_2);
