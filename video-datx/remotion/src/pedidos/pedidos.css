@@ -118,3 +118,40 @@
 /* rótulo con fondo (sobre la interfaz) */
 .rot-v.pd-pill{background:rgba(8,33,33,.94);padding:12px 36px 12px 12px;border-radius:999px;box-shadow:0 20px 50px -16px rgba(0,0,0,.7);font-size:52px;top:56px;left:60px}
 .rot-v.pd-pill .num{width:72px;height:72px;font-size:40px}
+
+/* --- celular: barra del navegador y lista de bloques de datx (como el portal en el celular) --- */
+.pdm-estado{height:42px;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 34px;font-size:15px;font-weight:700;background:#f3f5f5;color:#1d2b2a}
+.pdm-estado .sen{display:flex;gap:4px;align-items:center}
+.pdm-estado .sen i{display:block;width:3.5px;border-radius:1px;background:#1d2b2a}
+.pdm-estado .bat{width:24px;height:12px;border:1.5px solid #1d2b2a;border-radius:4px;padding:1.5px}
+.pdm-estado .bat b{display:block;height:100%;width:75%;background:#1d2b2a;border-radius:1.5px}
+.pdm-nav{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 28px;background:#f3f5f5;border-bottom:1px solid #dfe5e4;color:#0f2524}
+.pdm-nav b{display:block;font-size:16px;font-weight:500;white-space:nowrap}
+.pdm-nav small{display:block;font-size:12.5px;color:#3c5552;margin-top:2px}
+.pdm-nav .keb,.pdm-tarj .keb{width:4px;height:16px;background:radial-gradient(circle,#0f2524 1.8px,transparent 2px) 0 0/4px 6px repeat-y}
+.pdm-portal{position:absolute;inset:0;background:#fff;color:#0f2524;font-family:Figtree,sans-serif}
+.pdm-cab{height:56px;display:flex;align-items:center;gap:12px;padding:0 14px 0 18px;border-bottom:1px solid #e3eae9}
+.pdm-cab .ham{width:16px;height:12px;border-top:2px solid #0f2524;border-bottom:2px solid #0f2524;position:relative}
+.pdm-cab .ham::after{content:'';position:absolute;left:0;right:0;top:3px;border-top:2px solid #0f2524}
+.pdm-cab svg{font-size:20px;color:#3c5552}
+.pdm-cab b{font-size:16px;font-weight:800}
+.pdm-cab .nuevo{margin-left:auto;display:flex;align-items:center;gap:6px;background:#f59e0b;color:#2b1700;font-weight:600;font-size:14px;padding:7px 13px;border-radius:12px;box-shadow:0 4px 10px -3px rgba(245,158,11,.6)}
+.pdm-cab .nuevo svg{font-size:15px;color:#2b1700}
+.pdm-bus{display:flex;gap:7px;padding:8px 14px;border-bottom:1px solid #e3eae9}
+.pdm-bus span{height:30px;border:1px solid #c9d5d3;border-radius:10px;display:flex;align-items:center;gap:7px;padding:0 10px;font-size:14px}
+.pdm-bus .in{flex:1;color:#8a9e9b}
+.pdm-bus .in svg{font-size:16px;color:#5f7471}
+.pdm-bus .pdm-sel{width:110px;justify-content:space-between}
+.pdm-bus .pdm-sel svg{font-size:15px;color:#3c5552}
+.pdm-lista{padding:10px 14px}
+.pdm-carp{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;height:26px;margin-bottom:8px}
+.pdm-carp svg{font-size:17px;color:#3c5552}
+.pdm-carp .cta{min-width:20px;height:20px;border-radius:50%;border:1px solid #c9d5d3;background:#eef3f2;font-size:11px;display:grid;place-items:center;font-weight:600}
+.pdm-tarj{position:relative;border:1px solid #dbe4e2;border-radius:16px;background:#f8fafa;padding:14px 15px 12px;margin-bottom:12px}
+.pdm-tarj .keb{position:absolute;right:14px;top:16px}
+.pdm-tarj h4{font-size:15.5px;font-weight:600;margin-right:16px;line-height:1.25}
+.pdm-tarj p{font-size:12.6px;line-height:1.45;color:#5a6f6c;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pdm-tarj .pie{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:12px;color:#8a9e9b}
+.pdm-tarj .pie svg{font-size:14px;color:#8a9e9b}
+.pdm-tarj .pie .der{margin-left:auto;display:flex;align-items:center;gap:5px}
+.pdm-tarj .estado{font-size:11px;font-weight:600;padding:2px 7px;border-radius:7px;border:1px solid #9be3c4;background:#ecfbf4;color:#0f8f5f}

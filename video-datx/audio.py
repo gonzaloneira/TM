@@ -24,9 +24,9 @@ PROMPT = ('Armame un bloque en datx con la venta neta del año por región y por
           'comparada con el año anterior, con un filtro de año.')
 
 # --- segundo video (pedidos y depósito) ---
-PD_DUR = 65.2
+PD_DUR = 70.0
 PD_INTRO_FIN = 1.4     # empieza el chat
-PD_CIERRE = 59.2       # empieza el cierre
+PD_CIERRE = 64.0       # empieza el cierre
 PD_MELODIA = 19.8      # la melodía entra con el celular
 PD_ESCRIBE = (0.0, 10.0)
 PD_PROMPT = ('Armame dos bloques: uno para que ventas cargue pedidos desde el celular y otro para que '

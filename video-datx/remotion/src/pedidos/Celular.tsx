@@ -1,7 +1,8 @@
 import React from 'react';
 import {Ico} from '../iconos';
 import {eout, einout, p, ventana} from '../tiempo';
-import {NUEVO, PREVIO_ARMADO, PREVIO_ARMAR, TF, VENTAS, DEPOSITO} from './guion';
+import {USUARIO} from '../datos';
+import {NUEVO, PREVIO_ARMADO, PREVIO_ARMAR, TF, TOQUE_TARJETA, VENTAS, DEPOSITO} from './guion';
 
 type Tramo = readonly [number, number, number];
 
@@ -10,6 +11,7 @@ const escrito = (t: number, [, a, b]: Tramo, texto: string) => texto.slice(0, Ma
 
 /** Puntos de toque, en coordenadas de la pantalla del celular (372×802). */
 export const TOQUES: [number, number, number][] = [
+  [TOQUE_TARJETA, 186, 300],
   [TF.cliente[0], 186, 325],
   [TF.art1[0], 130, 399],
   [TF.cant1[0], 300, 399],
@@ -125,47 +127,95 @@ const Lista: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+/** Lista de bloques de datx en el celular (como en el portal real). */
+const TARJETAS_PORTAL: [string, string][] = [
+  ['Vendedor: Pedidos de ventas', 'Cargar los pedidos que recibe ventas, con uno o varios artículos, y seguir cuándo depósito los arma y los despacha'],
+  ['Depósito: armado y despacho', 'Ver los pedidos que carga ventas, con todos sus artículos, marcarlos como armados y despacharlos'],
+];
+const Portal: React.FC<{t: number}> = ({t}) => {
+  const kT = p(t, TOQUE_TARJETA - 0.1, TOQUE_TARJETA + 0.15, eout) * (1 - p(t, TOQUE_TARJETA + 0.6, TOQUE_TARJETA + 0.9));
+  return (
+    <div className="pdm-portal">
+      <div className="pdm-cab">
+        <span className="ham" /><Ico n="bloques" /><b>Bloques</b>
+        <span className="nuevo"><Ico n="mas" />Nuevo bloque</span>
+      </div>
+      <div className="pdm-bus">
+        <span className="in"><Ico n="buscar" />Buscar…</span>
+        <span className="pdm-sel">Activos<Ico n="abajo" /></span>
+      </div>
+      <div className="pdm-lista">
+        <div className="pdm-carp"><Ico n="carpeta" />Comercial<span className="cta">2</span></div>
+        {TARJETAS_PORTAL.map(([tit, desc], i) => (
+          <div key={tit} className="pdm-tarj" style={i === 0 ? {scale: String(1 - 0.03 * kT), borderColor: `rgba(22,163,74,${kT})`, boxShadow: `0 0 0 ${3 * kT}px rgba(34,197,94,${0.35 * kT})`} : undefined}>
+            <span className="keb" />
+            <h4>{tit}</h4>
+            <p>{desc}</p>
+            <div className="pie"><Ico n="pin" /><span className="estado">Publicado</span><span className="der"><Ico n="usuario" />{USUARIO.nombre}<Ico n="reloj" /></span></div>
+          </div>
+        ))}
+        <div className="pdm-carp" style={{marginTop: 20}}><Ico n="carpeta" />Contabilidad<span className="cta">2</span></div>
+        <div className="pdm-tarj">
+          <span className="keb" />
+          <h4>Cierre contable · Control de gestión</h4>
+          <p>Que control de gestión siga el avance del cierre contable mensual de contabilidad: avance global y por capítulo del balance</p>
+          <div className="pie"><Ico n="pin" /><span className="estado">Publicado</span><span className="der"><Ico n="usuario" />{USUARIO.nombre}<Ico n="reloj" /></span></div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 /** Celular de ventas con el bloque "Vendedor: Pedidos de ventas" (vista móvil). */
 export const Celular: React.FC<{t: number}> = ({t}) => {
   const lista = t >= TF.todos + 0.15;
   const kL = p(t, TF.todos + 0.15, TF.todos + 0.55, eout);
   const kAviso = ventana(t, TF.avisoTel[0], TF.avisoTel[1], 0.3);
+  const kB = p(t, TOQUE_TARJETA + 0.35, TOQUE_TARJETA + 0.9, einout); // portal → bloque
   return (
     <div className="pd-pant">
       <div className="pd-isla" />
-      <div className="pd-estado">
+      <div className="pdm-estado">
         <span>10:4{t < TF.guardar ? 1 : 2}</span>
         <span className="sen">
           <i style={{height: 5}} /><i style={{height: 8}} /><i style={{height: 11}} /><i style={{height: 14}} />
           <span className="bat" style={{marginLeft: 6}}><b /></span>
         </span>
       </div>
-      <div className="pd-app">
-        <span className="ham" />
-        <svg><use href="#dxl4" /></svg>
-        <b>Contoso</b>
-        <span className="av">{VENTAS.iniciales}</span>
+      <div className="pdm-nav">
+        <div>
+          <b>{kB < 0.5 ? 'Bloques' : 'Vendedor: Pedidos de ventas'}</b>
+          <small>datx.com.ar</small>
+        </div>
+        <span className="keb" />
       </div>
-      <div className="pd-cuerpo">
-        <div className="pd-cab">
-          <div className="ic"><Ico n="carrito" /></div>
-          <div>
-            <h1>Pedidos de ventas</h1>
-            <small>Depósito los arma y los despacha</small>
+      {kB < 1 && (
+        <div style={{position: 'absolute', inset: '100px 0 0 0', translate: `${-120 * kB}px 0`, opacity: 1 - kB}}>
+          <Portal t={t} />
+        </div>
+      )}
+      {kB > 0 && (
+        <div className="pd-cuerpo" style={{translate: `${372 * (1 - kB)}px 0`}}>
+          <div className="pd-cab">
+            <div className="ic"><Ico n="carrito" /></div>
+            <div>
+              <h1>Pedidos de ventas</h1>
+              <small>Depósito los arma y los despacha</small>
+            </div>
           </div>
+          <div className="pd-pest">
+            <span className={lista ? '' : 'act'}>+ Cargar pedido</span>
+            <span className={lista ? 'act' : ''}><Ico n="lista" />Todos</span>
+            <span><Ico n="portapapeles" />Por armar</span>
+            <span><Ico n="caja" />Por despachar</span>
+          </div>
+          {lista ? (
+            <div style={{opacity: kL, translate: `${30 * (1 - kL)}px 0`}}><Lista t={t} /></div>
+          ) : (
+            <Formulario t={t} />
+          )}
         </div>
-        <div className="pd-pest">
-          <span className={lista ? '' : 'act'}>+ Cargar pedido</span>
-          <span className={lista ? 'act' : ''}><Ico n="lista" />Todos</span>
-          <span><Ico n="portapapeles" />Por armar</span>
-          <span><Ico n="caja" />Por despachar</span>
-        </div>
-        {lista ? (
-          <div style={{opacity: kL, translate: `${30 * (1 - kL)}px 0`}}><Lista t={t} /></div>
-        ) : (
-          <Formulario t={t} />
-        )}
-      </div>
+      )}
       {kAviso > 0 && (
         <div className="pd-aviso" style={{opacity: kAviso, translate: `0 ${30 * (1 - kAviso)}px`}}>
           <span className="ok">✓</span>
