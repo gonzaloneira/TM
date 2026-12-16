@@ -13,22 +13,22 @@ import wave
 import numpy as np
 
 SR = 44100
-DUR = 46.1
+DUR = 51.7
 rng = np.random.default_rng(11)
 
 # --- tiempos del video (segundos), igual que en tiempo.ts ---
 INTRO_FIN = 3.4      # entra la base rítmica (empieza la escena del pedido)
-CIERRE = 39.6        # se va la batería (empieza el cierre)
-ESCRIBE0, ESCRIBE1 = 0.0, 5.8  # duración del tecleo (el archivo se ubica en la escena)
+CIERRE = 45.2        # se va la batería (empieza el cierre)
+ESCRIBE0, ESCRIBE1 = 0.0, 10.0  # duración del tecleo (el archivo se ubica en la escena)
 PROMPT = ('Armame un bloque en datx con la venta neta del año por región y por categoría de producto, '
           'comparada con el año anterior, con un filtro de año.')
 
 # --- segundo video (pedidos y depósito) ---
-PD_DUR = 58.2
+PD_DUR = 65.2
 PD_INTRO_FIN = 1.4     # empieza el chat
-PD_CIERRE = 52.2       # empieza el cierre
-PD_MELODIA = 12.8      # la melodía entra con el celular
-PD_ESCRIBE = (0.0, 4.4)
+PD_CIERRE = 59.2       # empieza el cierre
+PD_MELODIA = 19.8      # la melodía entra con el celular
+PD_ESCRIBE = (0.0, 10.0)
 PD_PROMPT = ('Armame dos bloques: uno para que ventas cargue pedidos desde el celular y otro para que '
              'depósito los arme y despache. Que ventas vea el estado de cada uno.')
 
@@ -90,7 +90,7 @@ def env_adsr(n, a=0.005, d=0.1, s=0.6, r=0.05):
     return e
 
 
-def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=23.2):
+def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8):
     n = int(DUR * SR)
     L = np.zeros(n)
     R = np.zeros(n)

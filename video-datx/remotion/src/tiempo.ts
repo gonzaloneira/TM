@@ -3,7 +3,7 @@ import {Easing, interpolate} from 'remotion';
 export const FPS = 30;
 
 /** Duración de cada escena y de cada transición, en cuadros (a 30 fps). */
-export const ESCENAS = {apertura: 120, pedido: 435, portal: 195, bloque: 510, cierre: 195};
+export const ESCENAS = {apertura: 120, pedido: 603, portal: 195, bloque: 510, cierre: 195};
 export const TRANSICION = 18;
 export const DURACION_CUADROS =
   Object.values(ESCENAS).reduce((a, b) => a + b, 0) - 4 * TRANSICION;

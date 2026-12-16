@@ -22,7 +22,7 @@ export const PREVIO_ARMAR = {n: 1047, cliente: 'Casa Ruiz', lineas: [[2, 'Impres
 export const PREVIO_ARMADO = {n: 1046, cliente: 'Hogar Plus', lineas: [[3, 'Smart TV 50″ 4K']] as Linea[], cargado: '09:58', armado: '10:20'};
 
 /** Duraciones en cuadros (30 fps). */
-export const ESCENAS_FLUJO = {logo: 60, chat: 360, flujo: 1200, cierre: 180};
+export const ESCENAS_FLUJO = {logo: 60, chat: 570, flujo: 1200, cierre: 180};
 export const TRANS_FLUJO = 18;
 export const DURACION_FLUJO = Object.values(ESCENAS_FLUJO).reduce((a, b) => a + b, 0) - 3 * TRANS_FLUJO;
 

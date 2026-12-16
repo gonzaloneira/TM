@@ -90,7 +90,7 @@ export const ChatUI: React.FC<{t: number; guion: GuionChat}> = ({t, guion}) => {
           </div>
         </div>
       </div>
-      <Cursor t={t} desde={cursor[0]} hasta={cursor[2]} clics={[envia]} ruta={[[cursor[0], [1300, 760]], [cursor[1], BOTON_ENVIAR], [cursor[2], BOTON_ENVIAR]]} />
+      <Cursor t={t} desde={cursor[0]} hasta={cursor[2]} clics={[envia]} ruta={[[cursor[0], [1760, 720]], [cursor[1], BOTON_ENVIAR], [cursor[2], BOTON_ENVIAR]]} />
     </div>
   );
 };

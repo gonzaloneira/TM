@@ -24,35 +24,35 @@ const Sfx: React.FC<{nombre: string; s: number; archivo: string; volumen?: numbe
 
 const GUION: GuionChat = {
   prompt: PROMPT_FLUJO,
-  escribe: [1.2, 5.6],
-  envia: 6.2,
+  escribe: [1.2, 11.2],
+  envia: 13.2,
   intro: 'Dale, armo el flujo entre ventas y depósito.',
   pasos: [
-    {a: 7.2, b: 7.9, txt: <>Creando la tabla de pedidos en tu <b>base propia</b></>, det: 'pedidos · artículos · estados'},
-    {a: 8.0, b: 8.7, txt: <>Armando el bloque de ventas</>, txtFin: <>Bloque <b>“Vendedor: Pedidos de ventas”</b> guardado en <b>Comercial</b></>, det: 'carga desde el celular'},
-    {a: 8.8, b: 9.5, txt: <>Armando el bloque de depósito</>, txtFin: <>Bloque <b>“Depósito: armado y despacho”</b> guardado en <b>Comercial</b></>, det: 'armar · despachar'},
+    {a: 14.2, b: 14.9, txt: <>Creando la tabla de pedidos en tu <b>base propia</b></>, det: 'pedidos · artículos · estados'},
+    {a: 15, b: 15.7, txt: <>Armando el bloque de ventas</>, txtFin: <>Bloque <b>“Vendedor: Pedidos de ventas”</b> guardado en <b>Comercial</b></>, det: 'carga desde el celular'},
+    {a: 15.8, b: 16.5, txt: <>Armando el bloque de depósito</>, txtFin: <>Bloque <b>“Depósito: armado y despacho”</b> guardado en <b>Comercial</b></>, det: 'armar · despachar'},
   ],
-  final: [9.8, 'Listo. Los dos bloques ya están en datx y comparten los mismos pedidos.'],
-  cursor: [5.0, 5.8, 6.8],
+  final: [16.8, 'Listo. Los dos bloques ya están en datx y comparten los mismos pedidos.'],
+  cursor: [11.6, 12.6, 13.8],
 };
 
 const ChatFlujoInner: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const [zoom, fx, fy] = camara(t, [[0, 1, 960, 540], [0.5, 1, 960, 540], [1.2, 1.45, 960, 940], [6.4, 1.45, 960, 940], [7.3, 1.3, 960, 420]]);
+  const [zoom, fx, fy] = camara(t, [[0, 1, 960, 540], [0.5, 1, 960, 540], [1.2, 1.45, 960, 860], [13.4, 1.45, 960, 860], [14.3, 1.3, 960, 420]]);
   return (
     <>
-      <Rotulo name="Paso 1" numero="1" entra={0.3} sale={6.6}>Pedí el flujo con <em>tus palabras</em></Rotulo>
-      <Rotulo name="Paso 2" numero="2" entra={6.9}>La IA arma <em>los dos bloques</em></Rotulo>
+      <Rotulo name="Paso 1" numero="1" entra={0.3} sale={13.6}>Pedí el flujo con <em>tus palabras</em></Rotulo>
+      <Rotulo name="Paso 2" numero="2" entra={13.9}>La IA arma <em>los dos bloques</em></Rotulo>
       <Pantalla zoom={zoom} foco={[fx, fy]}>
         <ChatUI t={t} guion={GUION} />
       </Pantalla>
       <Sfx nombre="Tecleo" s={1.2} archivo="tecleo-pedidos.wav" volumen={0.9} />
-      <Sfx nombre="Clic enviar" s={6.2} archivo="clic.wav" />
-      <Sfx nombre="Paso listo 1" s={7.9} archivo="pop.wav" volumen={0.8} />
-      <Sfx nombre="Paso listo 2" s={8.7} archivo="pop.wav" volumen={0.8} />
-      <Sfx nombre="Paso listo 3" s={9.5} archivo="pop.wav" volumen={0.8} />
+      <Sfx nombre="Clic enviar" s={13.2} archivo="clic.wav" />
+      <Sfx nombre="Paso listo 1" s={14.9} archivo="pop.wav" volumen={0.8} />
+      <Sfx nombre="Paso listo 2" s={15.7} archivo="pop.wav" volumen={0.8} />
+      <Sfx nombre="Paso listo 3" s={16.5} archivo="pop.wav" volumen={0.8} />
     </>
   );
 };

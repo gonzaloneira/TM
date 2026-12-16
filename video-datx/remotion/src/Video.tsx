@@ -39,7 +39,7 @@ export const DatxVideo: React.FC = () => {
           presentation={slide({direction: 'from-bottom'})}
           timing={springTiming({config: {damping: 200}, durationInFrames: 18})}
         />
-        <TransitionSeries.Sequence name="Pedido" durationInFrames={435}>
+        <TransitionSeries.Sequence name="Pedido" durationInFrames={603}>
           <Pedido name="Pedido" style={{background: FONDO, isolation: 'isolate'}} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
@@ -64,8 +64,8 @@ export const DatxVideo: React.FC = () => {
       </Track>
       <Track name="Transiciones">
         <Audio name="Aire 1" src={staticFile('audio/aire.wav')} from={Math.round(3.1 * fps)} volume={0.6} />
-        <Audio name="Aire 2" src={staticFile('audio/aire.wav')} from={Math.round(17.0 * fps)} volume={0.6} />
-        <Audio name="Aire 3" src={staticFile('audio/aire.wav')} from={Math.round(39.3 * fps)} volume={0.6} />
+        <Audio name="Aire 2" src={staticFile('audio/aire.wav')} from={Math.round(22.6 * fps)} volume={0.6} />
+        <Audio name="Aire 3" src={staticFile('audio/aire.wav')} from={Math.round(44.9 * fps)} volume={0.6} />
       </Track>
     </AbsoluteFill>
   );
