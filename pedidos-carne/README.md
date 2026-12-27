@@ -64,7 +64,14 @@ Los pedidos y audios se guardan en `datos/`. Git ignora esa carpeta y `pruebas/p
 4. `reglas.py` compara eso con el mensaje y el catálogo, y avisa si hay una cantidad que no aparece, un producto omitido o desconocido, o una unidad que no corresponde.
 5. El pedido queda pendiente hasta que alguien lo confirma.
 
-Si Gemma transcribe mal un audio, las reglas comparan contra la transcripción equivocada y pueden no avisar. Por eso el audio original se escucha desde el pedido.
+Si Gemma transcribe mal un audio, las reglas comparan contra la transcripción equivocada y no lo detectan. Por eso todo pedido por audio lleva un aviso para escucharlo antes de confirmar.
+
+## Primera medición
+
+Con Gemma 4 E4B real, Ollama 0.40.26, 4 núcleos Xeon de 2,1 GHz, 15 GB de RAM y sin placa de video:
+
+- **Texto:** 12 de 12 ejemplos inventados, 14 s promedio y 28,5 s máximo.
+- **Audio:** 0 de 3 pedidos correctos con una voz sintética robótica, unos 50 s cada uno. En uno cambió "dos cajas" por "5" sin que las reglas lo notaran. Esa voz no representa a una persona: falta medir con notas de voz reales antes de decidir si Gemma alcanza para audio o conviene sumar Whisper.
 
 ## Pruebas del código
 

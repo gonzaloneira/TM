@@ -119,7 +119,8 @@ def test_audio_se_convierte_a_wav_y_se_interpreta(cliente):
     pid = cliente.post("/api/pedidos", files={"audio": ("nota.wav", tono())}).json()["id"]
     p = esperar(cliente, pid)
     assert p["estado"] == "pendiente" and p["mensaje"] == ollama_falso.TRANSCRIPCION
-    assert not p["avisos"] and not any(i["avisos"] for i in p["items"])
+    assert len(p["avisos"]) == 1 and "escuchalo" in p["avisos"][0]
+    assert not any(i["avisos"] for i in p["items"])
     ruta, cuerpo = ollama_falso.Manejador.recibido[0]
     assert ruta == "/v1/audio/transcriptions" and b"RIFF" in cuerpo and b"gemma4:e4b" in cuerpo
     assert cliente.get(f"/api/pedidos/{pid}/audio").status_code == 200

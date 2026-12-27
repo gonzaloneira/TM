@@ -39,6 +39,9 @@ def procesar(pedido):
     seg_texto = time.monotonic() - inicio
     # "Mañana" se calcula desde el día en que llegó el mensaje.
     r = reglas.verificar(mensaje, respuesta, datetime.fromisoformat(pedido["recibido"]).date())
+    if pedido["audio"]:
+        # Las reglas comparan contra la transcripción: si Gemma oyó "5" en vez de "2", no lo detectan.
+        r["avisos"].insert(0, "Pedido por audio: escuchalo y controlá las cantidades antes de confirmar.")
     with base.conexion() as con:
         base.guardar_items(con, pedido["id"], r["items"])
         con.execute("UPDATE pedidos SET estado='pendiente', entrega=?, observaciones=?, avisos=?, seg_texto=? WHERE id=?",
