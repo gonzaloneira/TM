@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedidos de carne</title>
+<style>
+:root { --fondo:#f4f2ef; --panel:#fff; --texto:#231f1c; --suave:#6a625b; --borde:#d9d3cc; --marca:#9b1c1f; --aviso:#7a4b00; --aviso-f:#fff3d6; --ok:#1f6b3a; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.45 system-ui,sans-serif }
+main { max-width:760px; margin:auto; padding:16px }
+h1 { font-size:1.4rem; margin:4px 0 16px } h2 { font-size:1.1rem; margin:28px 0 12px }
+.panel { background:var(--panel); border:1px solid var(--borde); border-radius:10px; padding:16px; margin-bottom:12px }
+label { display:block; font-size:.9rem; color:var(--suave); margin-bottom:12px }
+input,textarea,select { width:100%; font:inherit; color:var(--texto); background:#fff; padding:10px; border:1px solid #948b82; border-radius:7px; min-height:44px }
+button { font:inherit; font-weight:600; min-height:44px; padding:8px 16px; border-radius:7px; border:1px solid var(--marca); background:var(--marca); color:#fff; cursor:pointer }
+button.sec { background:#fff; color:var(--marca) } button:disabled { opacity:.5 }
+:focus-visible { outline:3px solid #2b6cb0; outline-offset:2px }
+.cab { display:flex; justify-content:space-between; gap:8px; align-items:baseline } .cab b { overflow-wrap:anywhere }
+.estado { font-size:.85rem; font-weight:600; white-space:nowrap; color:var(--suave) }
+.estado.pendiente { color:var(--aviso) } .estado.confirmado { color:var(--ok) } .estado.error { color:var(--marca) }
+.meta { font-size:.85rem; color:var(--suave) }
+.mensaje { margin:10px 0; padding:10px 12px; background:var(--fondo); border-radius:7px; white-space:pre-wrap; overflow-wrap:anywhere }
+audio { width:100%; margin-top:10px }
+.avisos { margin:8px 0; padding:8px 12px 8px 28px; background:var(--aviso-f); color:var(--aviso); border-radius:7px; font-size:.9rem }
+.item { border-top:1px solid var(--borde); padding:12px 0 }
+.campos { display:grid; grid-template-columns:1fr 1fr; gap:8px } .campos .ancho { grid-column:1/-1 }
+.campos label,.item label { margin:0 }
+.acciones { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px }
+.tabla { overflow-x:auto } table { border-collapse:collapse; width:100%; margin-top:8px } th,td { text-align:left; padding:6px 8px 6px 0; border-top:1px solid var(--borde) } th { font-size:.85rem; color:var(--suave) } .num { text-align:right; font-variant-numeric:tabular-nums }
+#problema,.falla { color:var(--marca); font-weight:600 }
+@media (min-width:560px) { .campos { grid-template-columns:2fr 1fr 1fr } .campos .ancho { grid-column:auto } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pedidos de carne</h1>
+  <p id="problema" role="status" hidden></p>
+  <form id="nuevo" class="panel">
+    <label>Cliente <input name="cliente" maxlength="100" autocomplete="off"></label>
+    <label>Mensaje <textarea name="texto" rows="3" maxlength="3000" placeholder="20 kg de vacío y 2 cajas de asado para el jueves"></textarea></label>
+    <label>O un audio <input type="file" name="audio" accept="audio/*,.ogg,.opus,.m4a"></label>
+    <button>Interpretar</button>
+    <p class="falla" role="alert" hidden></p>
+  </form>
+  <h2>Pedidos</h2>
+  <div id="lista"></div>
+</main>
+<script>
+const ESTADOS = { en_cola:'En cola', procesando:'Interpretando', pendiente:'Pendiente de confirmar', confirmado:'Confirmado', descartado:'Descartado', error:'Error' };
+const lista = document.getElementById('lista'), form = document.getElementById('nuevo');
+let catalogo = [];
+
+// Todo texto del cliente entra como texto plano, nunca como HTML.
+function el(tag, props = {}, ...hijos) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...hijos.filter(h => h != null));
+  return e;
+}
+async function pedir(url, opciones) {
+  let r;
+  try { r = await fetch(url, opciones); } catch { throw new Error('No hay conexión con el servidor.'); }
+  const datos = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof datos.detail === 'string' ? datos.detail : 'Revisá los datos: falta completar algún campo.');
+  return datos;
+}
+const avisos = l => l.length ? el('ul', { className:'avisos' }, ...l.map(a => el('li', { textContent:a }))) : null;
+const seg = n => n.toLocaleString('es-AR', { maximumFractionDigits:1 }) + ' s';
+const nombre = c => catalogo.find(p => p.codigo === c)?.nombre ?? c;
+
+function selector(opciones, valor) {
+  const s = el('select', {}, new Option('Elegir', ''), ...opciones.map(([v, t]) => new Option(t, v)));
+  s.value = valor ?? '';
+  return s;
+}
+function filaEditable(i) {
+  const prod = selector(catalogo.map(p => [p.codigo, p.nombre]), i.codigo);
+  const cant = el('input', { type:'number', min:'0', step:'any', inputMode:'decimal', value:i.cantidad ?? '' });
+  const uni = selector([['kg','kg'],['caja','caja'],['unidad','unidad']], i.unidad);
+  const nota = el('input', { value:i.nota, maxLength:300 });
+  const fila = el('div', { className:'item' },
+    i.texto ? el('div', { className:'meta', textContent:`Dijo: «${i.texto}»` }) : null,
+    el('div', { className:'campos' }, el('label', { className:'ancho' }, 'Producto', prod), el('label', {}, 'Cantidad', cant), el('label', {}, 'Unidad', uni)),
+    el('label', {}, 'Nota', nota), avisos(i.avisos),
+    el('div', { className:'acciones' }, el('button', { type:'button', className:'sec', textContent:'Quitar', onclick:() => fila.remove() })));
+  fila.leer = () => ({ texto:i.texto, codigo:prod.value, cantidad:cant.value === '' ? null : Number(cant.value), unidad:uni.value, nota:nota.value });
+  return fila;
+}
+function tarjeta(p) {
+  const falla = el('p', { className:'falla', hidden:true });
+  falla.setAttribute('role', 'alert');
+  const accion = (texto, ruta, cuerpo, sec) => el('button', { type:'button', textContent:texto, className:sec ? 'sec' : '', onclick:async e => {
+    const boton = e.currentTarget; boton.disabled = true; falla.hidden = true;
+    try {
+      await pedir(`/api/pedidos/${p.id}/${ruta}`, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:cuerpo ? JSON.stringify(cuerpo()) : undefined });
+      await refrescar();
+    } catch (err) { falla.textContent = err.message; falla.hidden = false; boton.disabled = false; }
+  }});
+  const tiempos = [p.seg_audio != null ? `audio ${seg(p.seg_audio)}` : null, p.seg_texto != null ? `interpretación ${seg(p.seg_texto)}` : null].filter(Boolean).join(', ');
+  const c = el('article', { className:'panel' },
+    el('div', { className:'cab' }, el('b', { textContent:`${p.id}. ${p.cliente}` }), el('span', { className:'estado ' + p.estado, textContent:ESTADOS[p.estado] })),
+    el('div', { className:'meta', textContent:new Date(p.recibido).toLocaleString('es-AR', { dateStyle:'short', timeStyle:'short' }) + (tiempos ? ` (${tiempos})` : '') }),
+    p.audio ? el('audio', { controls:true, preload:'none', src:`/api/pedidos/${p.id}/audio` }) : null,
+    p.mensaje ? el('div', { className:'mensaje', textContent:p.mensaje }) : null,
+    p.error ? el('p', { className:'falla', textContent:p.error }) : null, avisos(p.avisos),
+    p.observaciones ? el('p', { textContent:'Observaciones: ' + p.observaciones }) : null);
+  if (p.estado === 'pendiente') {
+    const filas = el('div', {}, ...p.items.map(filaEditable));
+    const entrega = el('input', { type:'date', value:p.entrega ?? '' });
+    c.append(filas, el('label', {}, 'Entrega', entrega), falla, el('div', { className:'acciones' },
+      accion('Confirmar', 'confirmar', () => ({ entrega:entrega.value || null, items:[...filas.children].map(f => f.leer()) })),
+      el('button', { type:'button', className:'sec', textContent:'Agregar producto', onclick:() => filas.append(filaEditable({ texto:'', nota:'', avisos:[] })) }),
+      accion('Descartar', 'descartar', null, true)));
+  } else {
+    if (p.items.length) c.append(el('div', { className:'tabla' }, el('table', {},
+      el('tr', {}, el('th', { textContent:'Producto' }), el('th', { className:'num', textContent:'Cantidad' }), el('th', { textContent:'Unidad' }), el('th', { textContent:'Nota' })),
+      ...p.items.map(i => el('tr', {}, el('td', { textContent:i.codigo ? nombre(i.codigo) : i.texto }), el('td', { className:'num', textContent:i.cantidad?.toLocaleString('es-AR') ?? '' }), el('td', { textContent:i.unidad ?? '' }), el('td', { textContent:i.nota }))))));
+    if (p.entrega) c.append(el('p', { textContent:'Entrega: ' + p.entrega.split('-').reverse().join('/') }));
+    if (p.estado === 'error') c.append(falla, el('div', { className:'acciones' }, accion('Reintentar', 'reintentar'), accion('Descartar', 'descartar', null, true)));
+  }
+  return c;
+}
+
+const dibujados = new Map();
+async function refrescar() {
+  const pedidos = await pedir('/api/pedidos');
+  const vigentes = new Set(pedidos.map(p => p.id));
+  for (const [id, d] of dibujados) if (!vigentes.has(id)) { d.nodo.remove(); dibujados.delete(id); }
+  pedidos.forEach((p, pos) => {
+    const firma = JSON.stringify(p), previo = dibujados.get(p.id);
+    // Solo se redibuja lo que cambió, para no borrar una edición en curso.
+    if (previo?.firma === firma) return;
+    const nodo = tarjeta(p);
+    if (previo) previo.nodo.replaceWith(nodo); else lista.insertBefore(nodo, lista.children[pos] ?? null);
+    dibujados.set(p.id, { firma, nodo });
+  });
+}
+async function revisarModelo() {
+  const aviso = document.getElementById('problema');
+  try { const e = await pedir('/api/estado'); aviso.textContent = e.detalle; aviso.hidden = e.ok; }
+  catch (err) { aviso.textContent = err.message; aviso.hidden = false; }
+}
+form.onsubmit = async e => {
+  e.preventDefault();
+  const boton = form.querySelector('button'), falla = form.querySelector('.falla');
+  boton.disabled = true; falla.hidden = true;
+  try { await pedir('/api/pedidos', { method:'POST', body:new FormData(form) }); form.reset(); await refrescar(); }
+  catch (err) { falla.textContent = err.message; falla.hidden = false; }
+  boton.disabled = false;
+};
+(async function ciclo() {
+  try { if (!catalogo.length) catalogo = await pedir('/api/catalogo'); await refrescar(); } catch {}
+  setTimeout(ciclo, 2500);
+})();
+revisarModelo(); setInterval(revisarModelo, 15000);
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {"mensaje": "Hola buen día, mandame 20 kg de vacío y 2 cajas de asado para el jueves", "items": [["VAC", 20, "kg"], ["ASA", 2, "caja"]], "entrega": "2027-01-07"},
+  {"mensaje": "necesito 5 cajas de bife de chorizo y diez kilos de entraña pa mañana", "items": [["BIC", 5, "caja"], ["ENT", 10, "kg"]], "entrega": "2027-01-05"},
+  {"mensaje": "Che me anotas 3 medias reses para el viernes a la mañana?", "items": [["MED", 3, "unidad"]], "entrega": "2027-01-08"},
+  {"mensaje": "15 kg matanbre, 8 kg de tapa de asado y 12 de peceto en kilos", "items": [["MAT", 15, "kg"], ["TAS", 8, "kg"], ["PEC", 12, "kg"]], "entrega": null},
+  {"mensaje": "mandame 10 kilos de nalga, no pará, mejor 15", "items": [["NAL", 15, "kg"]], "entrega": null},
+  {"mensaje": "Hola, a cuánto está el kilo de lomo?", "items": [], "entrega": null},
+  {"mensaje": "quiero roast beef para pasado mañana", "items": [["ROA", null, null]], "entrega": "2027-01-06"},
+  {"mensaje": "treinta y cinco kg de carne picada común y 2,5 kg de colita bien limpia sin grasa", "items": [["PIC", 35, "kg"], ["COL", 2.5, "kg"]], "entrega": null},
+  {"mensaje": "Buenas! 4 lomos enteros y una caja de cuadril. Entregar 15/1", "items": [["LOM", 4, "unidad"], ["CUA", 1, "caja"]], "entrega": "2027-01-15"},
+  {"mensaje": "sumale 6 kg de osobuco y 10 kg de chorizos", "items": [["OSO", 6, "kg"], [null, 10, "kg"]], "entrega": null},
+  {"mensaje": "gracias, llegó todo perfecto", "items": [], "entrega": null},
+  {"mensaje": "bola de lomo 20kg\npaleta 30kg\nojo de bife 2 cajas\npara hoy si se puede", "items": [["BOL", 20, "kg"], ["PAL", 30, "kg"], ["BIA", 2, "caja"]], "entrega": "2027-01-04"}
+]

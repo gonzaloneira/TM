@@ -1,0 +1,20 @@
+[
+  {"codigo": "ASA", "nombre": "Asado", "alias": ["tira de asado", "asado de tira", "costillar", "costillares"], "unidades": ["kg", "caja"]},
+  {"codigo": "VAC", "nombre": "Vacío", "alias": [], "unidades": ["kg", "caja"]},
+  {"codigo": "MAT", "nombre": "Matambre", "alias": ["matambrito"], "unidades": ["kg", "caja", "unidad"]},
+  {"codigo": "ENT", "nombre": "Entraña", "alias": [], "unidades": ["kg", "caja"]},
+  {"codigo": "TAS", "nombre": "Tapa de asado", "alias": [], "unidades": ["kg", "caja", "unidad"]},
+  {"codigo": "LOM", "nombre": "Lomo", "alias": [], "unidades": ["kg", "caja", "unidad"]},
+  {"codigo": "BIA", "nombre": "Bife ancho", "alias": ["ojo de bife"], "unidades": ["kg", "caja"]},
+  {"codigo": "BIC", "nombre": "Bife de chorizo", "alias": ["bife angosto"], "unidades": ["kg", "caja"]},
+  {"codigo": "CUA", "nombre": "Cuadril", "alias": [], "unidades": ["kg", "caja", "unidad"]},
+  {"codigo": "COL", "nombre": "Colita de cuadril", "alias": ["colita"], "unidades": ["kg", "caja", "unidad"]},
+  {"codigo": "NAL", "nombre": "Nalga", "alias": [], "unidades": ["kg", "caja", "unidad"]},
+  {"codigo": "PEC", "nombre": "Peceto", "alias": [], "unidades": ["kg", "caja", "unidad"]},
+  {"codigo": "BOL", "nombre": "Bola de lomo", "alias": [], "unidades": ["kg", "caja", "unidad"]},
+  {"codigo": "ROA", "nombre": "Roast beef", "alias": ["rosbif", "rosbeef", "roastbeef"], "unidades": ["kg", "caja"]},
+  {"codigo": "PAL", "nombre": "Paleta", "alias": [], "unidades": ["kg", "caja", "unidad"]},
+  {"codigo": "OSO", "nombre": "Osobuco", "alias": ["ossobuco"], "unidades": ["kg", "caja"]},
+  {"codigo": "PIC", "nombre": "Carne picada", "alias": ["picada"], "unidades": ["kg"]},
+  {"codigo": "MED", "nombre": "Media res", "alias": ["medias reses", "medias res"], "unidades": ["unidad"]}
+]
