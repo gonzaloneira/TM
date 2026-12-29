@@ -3,6 +3,10 @@
 export const PROMPT_FLUJO =
   'Armame dos bloques: uno para que ventas cargue pedidos desde el celular y otro para que depósito los arme y despache. Que ventas vea el estado de cada uno.';
 
+/** Pedido de la versión con anticipos: habla de aplicaciones. */
+export const PROMPT_APLICACIONES =
+  'Armame dos aplicaciones: una para que ventas cargue pedidos desde el celular y otra para que depósito los arme y despache. Que ventas vea el estado de cada uno.';
+
 export const VENTAS = {nombre: 'Lucía Gómez', corto: 'Lucía', iniciales: 'LG', area: 'Ventas'};
 export const DEPOSITO = {nombre: 'Martín Pérez', corto: 'Martín', iniciales: 'MP', area: 'Depósito'};
 

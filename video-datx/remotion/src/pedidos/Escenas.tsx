@@ -5,7 +5,7 @@ import {ChatUI, type GuionChat} from '../componentes/Chat';
 import {Cursor} from '../componentes/Cursor';
 import {Pantalla} from '../componentes/Pantalla';
 import {Rotulo} from '../componentes/Rotulo';
-import {camara, eout, einout, lerp, p} from '../tiempo';
+import {camara, eout, einout, lerp, p, type Toma} from '../tiempo';
 import {Celular} from './Celular';
 import {BOTON_ARMADO, BOTON_DESPACHAR, CAMPO_REMITO, COL, Deposito, enPC} from './Deposito';
 import {DEPOSITO, LENTO, NUEVO, PORTAL, PROMPT_FLUJO, TF, TOQUE_TARJETA, VENTAS} from './guion';
@@ -36,11 +36,11 @@ export const GUION_FLUJO: GuionChat = {
   cursor: [11.6, 12.6, 13.8],
 };
 
-export const ChatFlujoEscena: React.FC<{guion: GuionChat}> = ({guion}) => {
+export const ChatFlujoEscena: React.FC<{guion: GuionChat; tecleo?: string}> = ({guion, tecleo = 'tecleo-pedidos.wav'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const [zoom, fx, fy] = camara(t, [[0, 1, 960, 540], [0.5, 1, 960, 540], [1.2, 1.45, 960, 860], [13.4, 1.45, 960, 860], [14.3, 1.3, 960, 420]]);
+  const [zoom, fx, fy] = camara(t, [[0, 1, 960, 540], [0.5, 1, 960, 540], [1.2, 1.45, 960, 860], [13.4, 1.45, 960, 860], ...(guion.quieto ? [] : [[14.3, 1.3, 960, 420] as Toma])]);
   return (
     <>
       <Rotulo name="Paso 1" numero="1" entra={0.3} sale={13.6}>Pedí el flujo con <em>tus palabras</em></Rotulo>
@@ -48,11 +48,9 @@ export const ChatFlujoEscena: React.FC<{guion: GuionChat}> = ({guion}) => {
       <Pantalla zoom={zoom} foco={[fx, fy]}>
         <ChatUI t={t} guion={guion} />
       </Pantalla>
-      <Sfx nombre="Tecleo" s={1.2} archivo="tecleo-pedidos.wav" volumen={0.9} />
+      <Sfx nombre="Tecleo" s={1.2} archivo={tecleo} volumen={0.9} />
       <Sfx nombre="Clic enviar" s={13.2} archivo="clic.wav" />
-      <Sfx nombre="Paso listo 1" s={14.9} archivo="pop.wav" volumen={0.8} />
-      <Sfx nombre="Paso listo 2" s={15.7} archivo="pop.wav" volumen={0.8} />
-      <Sfx nombre="Paso listo 3" s={16.5} archivo="pop.wav" volumen={0.8} />
+      {guion.pasos.map((ps, i) => <Sfx key={i} nombre={'Paso listo ' + (i + 1)} s={ps.b} archivo="pop.wav" volumen={0.8} />)}
     </>
   );
 };

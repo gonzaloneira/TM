@@ -14,6 +14,8 @@ export type GuionChat = {
   final?: [number, string];
   /** Cursor que va al botón de enviar: [aparece, llega, se va]. */
   cursor: [number, number, number];
+  /** Al enviar, el pedido y la cámara quedan quietos (la escena termina ahí, sin conversación). */
+  quieto?: boolean;
 };
 
 export const BOTON_ENVIAR: Punto = [1578, 997];
@@ -40,17 +42,17 @@ const aparece = (t: number, a: number, dy = 12): React.CSSProperties => {
 
 /** Chat del asistente de datx: se escribe el pedido, se envía y la IA muestra sus pasos. */
 export const ChatUI: React.FC<{t: number; guion: GuionChat}> = ({t, guion}) => {
-  const {prompt, escribe, envia, intro, pasos, final, cursor} = guion;
+  const {prompt, escribe, envia, intro, pasos, final, cursor, quieto} = guion;
   const letras = React.useMemo(() => tiemposLetras(prompt, escribe), [prompt, escribe]);
   const n = letras.filter((x) => x <= t).length;
-  const enviado = t >= envia + 0.1;
-  const caret = !enviado && (t < escribe[1] || Math.floor(t * 2.2) % 2 === 0);
+  const enviado = !quieto && t >= envia + 0.1;
+  const caret = !enviado && !(quieto && t >= envia) && (t < escribe[1] || Math.floor(t * 2.2) % 2 === 0);
   const kB = p(t, envia + 0.1, envia + 0.6, eout);
   return (
     <div className="ui chat-app">
       <div className="ventana-barra"><i /><i /><i /><span>Asistente · conectado a datx</span></div>
       <div className="chat">
-        <div className="vacio" style={{opacity: 1 - p(t, envia, envia + 0.4, einout)}}>
+        <div className="vacio" style={{opacity: quieto ? 1 : 1 - p(t, envia, envia + 0.4, einout)}}>
           <b>¿Qué bloque armamos hoy?</b>
           <small>Describilo con tus palabras y lo construyo con tus datos.</small>
         </div>

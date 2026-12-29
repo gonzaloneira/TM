@@ -5,7 +5,7 @@ import {ChatUI, type GuionChat} from '../componentes/Chat';
 import {Pantalla} from '../componentes/Pantalla';
 import {Rotulo} from '../componentes/Rotulo';
 import {PROMPT} from '../datos';
-import {camara} from '../tiempo';
+import {camara, type Toma} from '../tiempo';
 
 export const GUION: GuionChat = {
   prompt: PROMPT,
@@ -28,7 +28,8 @@ export const PedidoEscena: React.FC<{guion: GuionChat; tecleo?: string}> = ({gui
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const [zoom, fx, fy] = camara(t, [
-    [0, 1, 960, 540], [e0 - 0.6, 1, 960, 540], [e0 + 0.3, 1.45, 960, 860], [env + 0.3, 1.45, 960, 860], [env + 1.3, 1.3, 960, 420],
+    [0, 1, 960, 540], [e0 - 0.6, 1, 960, 540], [e0 + 0.3, 1.45, 960, 860], [env + 0.3, 1.45, 960, 860],
+    ...(guion.quieto ? [] : [[env + 1.3, 1.3, 960, 420] as Toma]),
   ]);
   return (
     <>
