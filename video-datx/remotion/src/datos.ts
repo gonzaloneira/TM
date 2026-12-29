@@ -29,7 +29,7 @@ export const PROMPT =
 
 /** Pedido sin el filtro (versión con anticipos: el filtro solo se muestra funcionando). */
 export const PROMPT_SIN_FILTRO =
-  'Armame un bloque en datx con la venta neta del año por región y por categoría de producto, comparada con el año anterior.';
+  'Armame un tablero en datx con la venta neta del año por región y por categoría de producto, comparada con el año anterior.';
 
 /** Nombre que se muestra como usuario en datx. */
 export const USUARIO = {nombre: 'Jane Smith', iniciales: 'JS', rol: 'Admin'};
