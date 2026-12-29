@@ -27,7 +27,7 @@ export const TRAMOS_1: Tramo[] = [
   {tipo: 'escena', nombre: 'Logo', dur: 60, render: () => <SoloLogo name="Logo" style={CENTRADO} />},
   {tipo: 'anticipo', numero: '1', texto: 'Pedí el tablero con tus palabras', destacarDesde: 3},
   {tipo: 'escena', nombre: 'Pedido', dur: s(ENVIA_1 + 2.0), render: () => <PedidoEscena guion={GUION_SOLO_PEDIDO} tecleo="tecleo-sin-filtro.wav" />},
-  {tipo: 'anticipo', numero: '2', texto: 'La IA arma tu bloque y te lo sube a datx', destacarDesde: 5},
+  {tipo: 'anticipo', numero: '2', texto: 'La IA arma tu tablero y te lo sube a datx', destacarDesde: 5},
   // El portal se parte en dos: primero aparece el bloque; después del "¡Listo!" se retoma en el mismo encuadre, con el clic.
   {tipo: 'escena', nombre: 'Portal: aparece', dur: s(5.0), render: () => <PortalEscena subida={1} clic={false} tomas={TOMAS_APARECE} />},
   {tipo: 'listo', texto: 'Ya podés usar tu tablero', destacarDesde: 3},
@@ -58,7 +58,7 @@ export const TRAMOS_2: Tramo[] = [
   {tipo: 'escena', nombre: 'Logo', dur: 60, render: () => <SoloLogo name="Logo" style={CENTRADO} />},
   {tipo: 'anticipo', numero: '1', texto: 'Pedí la aplicación con tus palabras', destacarDesde: 3},
   {tipo: 'escena', nombre: 'Chat', dur: s(15.0), render: () => <ChatFlujoEscena guion={GUION_FLUJO_SOLO_PEDIDO} />},
-  {tipo: 'anticipo', numero: '2', texto: 'La IA arma tus bloques y te los sube a datx', destacarDesde: 5},
+  {tipo: 'anticipo', numero: '2', texto: 'La IA arma tu aplicación y te la sube a datx', destacarDesde: 5},
   {
     tipo: 'escena', nombre: 'Portal', dur: s(5.4),
     render: () => (
