@@ -4,7 +4,7 @@ import {AbsoluteFill, Easing, interpolate, Series, staticFile, Sequence, Track, 
 import '../estilos.css';
 import {LOGO_DEFS} from '../logo';
 import {OcultarRotulos} from '../componentes/Rotulo';
-import {Anticipo} from './Anticipo';
+import {Anticipo, Listo} from './Anticipo';
 
 export const FONDO = 'radial-gradient(1100px 700px at 50% 120%, rgba(32,212,154,.18), transparent 70%), radial-gradient(900px 600px at 0% -20%, rgba(19,131,108,.28), transparent 70%), #082121';
 export const CENTRADO: React.CSSProperties = {background: 'transparent', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', isolation: 'isolate'};
@@ -16,9 +16,10 @@ const FUNDIDO = 12;
 /** Un tramo del video: una pantalla de anticipo o un pedazo de una escena (desde el cuadro `desde`). */
 export type Tramo =
   | {tipo: 'anticipo'; numero: string; texto: string; destacarDesde: number}
+  | {tipo: 'listo'; texto: string; destacarDesde: number}
   | {tipo: 'escena'; nombre: string; dur: number; desde?: number; pegado?: boolean; render: () => React.ReactNode};
 
-export const durTramo = (t: Tramo) => (t.tipo === 'anticipo' ? DUR_ANTICIPO : t.dur);
+export const durTramo = (t: Tramo) => (t.tipo === 'escena' ? t.dur : DUR_ANTICIPO);
 export const duracionTotal = (tramos: Tramo[]) => tramos.reduce((a, t) => a + durTramo(t), 0);
 /** Cuadro en que empieza cada tramo. */
 export const inicios = (tramos: Tramo[]) => {
@@ -57,11 +58,15 @@ export const LineaDeTiempo: React.FC<{tramos: Tramo[]; musica: string}> = ({tram
             const sale = !(sig && sig.tipo === 'escena' && sig.pegado);
             const dur = durTramo(tr);
             return (
-              <Series.Sequence key={i} name={tr.tipo === 'anticipo' ? 'Anticipo ' + tr.numero : tr.nombre} durationInFrames={dur}>
-                <Envolvente dur={dur} entra={entra} sale={sale} anticipo={tr.tipo === 'anticipo'}>
-                  {tr.tipo === 'anticipo' ? (
+              <Series.Sequence key={i} name={tr.tipo === 'anticipo' ? 'Anticipo ' + tr.numero : tr.tipo === 'listo' ? 'Listo' : tr.nombre} durationInFrames={dur}>
+                <Envolvente dur={dur} entra={entra} sale={sale} anticipo={tr.tipo !== 'escena'}>
+                  {tr.tipo !== 'escena' ? (
                     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
-                      <Anticipo numero={tr.numero} texto={tr.texto} destacarDesde={tr.destacarDesde} dur={dur} />
+                      {tr.tipo === 'listo' ? (
+                        <Listo texto={tr.texto} destacarDesde={tr.destacarDesde} dur={dur} />
+                      ) : (
+                        <Anticipo numero={tr.numero} texto={tr.texto} destacarDesde={tr.destacarDesde} dur={dur} />
+                      )}
                     </AbsoluteFill>
                   ) : (
                     <AbsoluteFill style={{isolation: 'isolate', overflow: 'hidden'}}>
@@ -79,8 +84,11 @@ export const LineaDeTiempo: React.FC<{tramos: Tramo[]; musica: string}> = ({tram
         </Track>
         <Track name="Transiciones">
           {tramos.map((tr, i) =>
-            tr.tipo === 'anticipo' ? <Audio key={i} name={'Aire ' + tr.numero} src={staticFile('audio/aire.wav')} from={Math.max(0, ini[i] - 8)} volume={0.5} /> : null,
+            tr.tipo !== 'escena' ? <Audio key={i} name={'Aire ' + (tr.tipo === 'listo' ? 'listo' : tr.numero)} src={staticFile('audio/aire.wav')} from={Math.max(0, ini[i] - 8)} volume={0.5} /> : null,
           )}
+        </Track>
+        <Track name="Listo">
+          {tramos.map((tr, i) => (tr.tipo === 'listo' ? <Audio key={i} name="Campana" src={staticFile('audio/campana.wav')} from={ini[i] + 10} volume={0.55} /> : null))}
         </Track>
       </AbsoluteFill>
     </OcultarRotulos.Provider>

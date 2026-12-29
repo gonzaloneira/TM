@@ -37,8 +37,10 @@ cd remotion && npm run audio && npm run render-pedidos
 
 Los mismos dos videos, pero antes de cada momento clave aparece una pantalla con letra grande (4 s) que anticipa la escena siguiente. No están los pasos de la IA procesando: después del pedido se ve la pantalla de bloques de datx, el aviso de subida y el bloque nuevo que aparece en su carpeta. Entre tramos no hay fundido cruzado: cada uno se funde al fondo y entra el siguiente.
 
-- `datx-de-prompt-a-bloque-anticipos.mp4` (composición `DatxAnticipos`, ~52 s): el pedido ya no menciona el filtro; el bloque se abre y se usa (filtro y detalle) sin pantallas en el medio.
-- `datx-pedidos-deposito-anticipos.mp4` (composición `PedidosAnticipos`, ~92 s): frases genéricas sobre cómo trabajan los bloques juntos.
+- `datx-de-prompt-a-bloque-anticipos.mp4` (composición `DatxAnticipos`, ~58 s): el pedido ya no menciona el filtro; el bloque se abre y se usa (filtro y detalle) sin pantallas en el medio.
+- `datx-pedidos-deposito-anticipos.mp4` (composición `PedidosAnticipos`, ~96 s): frases genéricas sobre cómo trabajan los bloques juntos.
+
+En los dos, cuando el bloque ya está en datx y antes de empezar a usarlo, aparece una pantalla de "¡Listo!" ("Ya podés usar tu tablero" / "Ya podés usar tu aplicación").
 
 El orden de los tramos y los textos de cada pantalla están en `remotion/src/anticipos/Videos.tsx`; la duración de las pantallas, en `DUR_ANTICIPO` de `remotion/src/anticipos/Linea.tsx`.
 

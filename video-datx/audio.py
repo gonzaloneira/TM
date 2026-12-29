@@ -33,8 +33,8 @@ PD_PROMPT = ('Armame dos bloques: uno para que ventas cargue pedidos desde el ce
              'depósito los arme y despache. Que ventas vea el estado de cada uno.')
 
 # --- versiones con pantallas de anticipo (remotion/src/anticipos/Videos.tsx) ---
-AN1 = dict(DUR=52.0, INTRO_FIN=6.0, CIERRE=45.4, MELODIA=30.4)
-AN2 = dict(DUR=91.7, INTRO_FIN=6.0, CIERRE=85.6, MELODIA=34.4)
+AN1 = dict(DUR=57.6, INTRO_FIN=6.0, CIERRE=51.0, MELODIA=36.0)
+AN2 = dict(DUR=95.7, INTRO_FIN=6.0, CIERRE=89.6, MELODIA=38.4)
 PROMPT_SIN_FILTRO = ('Armame un bloque en datx con la venta neta del año por región y por categoría de producto, '
                      'comparada con el año anterior.')
 

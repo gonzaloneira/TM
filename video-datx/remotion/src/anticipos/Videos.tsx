@@ -6,6 +6,7 @@ import {Bloque} from '../escenas/Bloque';
 import {ChatFlujoEscena, Flujo, GUION_FLUJO} from '../pedidos/Escenas';
 import {LENTO, PORTAL} from '../pedidos/guion';
 import {PROMPT_SIN_FILTRO} from '../datos';
+import type {Toma} from '../tiempo';
 import {CENTRADO, duracionTotal, LineaDeTiempo, type Tramo} from './Linea';
 
 const s = (seg: number) => Math.round(seg * 30);
@@ -19,12 +20,18 @@ const GUION_SOLO_PEDIDO = {
   cursor: [ENVIA_1 - 1.6, ENVIA_1 - 0.6, ENVIA_1 + 0.7] as [number, number, number], intro: '', pasos: [], final: undefined,
 };
 
+/** Igual que la cámara del portal, pero se queda sobre la tarjeta nueva. */
+const TOMAS_APARECE: Toma[] = [[0, 1, 960, 540], [1.6, 1, 960, 540], [2.4, 1.95, 600, 300]];
+
 export const TRAMOS_1: Tramo[] = [
   {tipo: 'escena', nombre: 'Logo', dur: 60, render: () => <SoloLogo name="Logo" style={CENTRADO} />},
-  {tipo: 'anticipo', numero: '1', texto: 'Pedíselo a tu IA con tus palabras', destacarDesde: 4},
+  {tipo: 'anticipo', numero: '1', texto: 'Pedí el tablero con tus palabras', destacarDesde: 3},
   {tipo: 'escena', nombre: 'Pedido', dur: s(ENVIA_1 + 2.0), render: () => <PedidoEscena guion={GUION_SOLO_PEDIDO} tecleo="tecleo-sin-filtro.wav" />},
   {tipo: 'anticipo', numero: '2', texto: 'La IA arma tu bloque y te lo sube a datx', destacarDesde: 5},
-  {tipo: 'escena', nombre: 'Portal', dur: s(6.4), render: () => <PortalEscena subida={1} />},
+  // El portal se parte en dos: primero aparece el bloque; después del "¡Listo!" se retoma en el mismo encuadre, con el clic.
+  {tipo: 'escena', nombre: 'Portal: aparece', dur: s(5.0), render: () => <PortalEscena subida={1} clic={false} tomas={TOMAS_APARECE} />},
+  {tipo: 'listo', texto: 'Ya podés usar tu tablero', destacarDesde: 3},
+  {tipo: 'escena', nombre: 'Portal: clic', desde: s(3.4), dur: s(3.0), render: () => <PortalEscena subida={1} />},
   // La tarjeta se expande a pantalla completa: corte directo al bloque abierto, que se usa sin más pausas.
   {tipo: 'escena', nombre: 'Bloque', dur: s(15.0), pegado: true, render: () => <Bloque name="Bloque" style={{background: 'transparent'}} />},
   {tipo: 'escena', nombre: 'Cierre', dur: 195, render: () => <Cierre name="Cierre" style={CENTRADO} />},
@@ -49,7 +56,7 @@ const tramoFlujo = (nombre: string, a: number, b: number): Tramo => ({tipo: 'esc
 
 export const TRAMOS_2: Tramo[] = [
   {tipo: 'escena', nombre: 'Logo', dur: 60, render: () => <SoloLogo name="Logo" style={CENTRADO} />},
-  {tipo: 'anticipo', numero: '1', texto: 'Pedíselo a tu IA con tus palabras', destacarDesde: 4},
+  {tipo: 'anticipo', numero: '1', texto: 'Pedí la aplicación con tus palabras', destacarDesde: 3},
   {tipo: 'escena', nombre: 'Chat', dur: s(15.0), render: () => <ChatFlujoEscena guion={GUION_FLUJO_SOLO_PEDIDO} />},
   {tipo: 'anticipo', numero: '2', texto: 'La IA arma tus bloques y te los sube a datx', destacarDesde: 5},
   {
@@ -62,6 +69,7 @@ export const TRAMOS_2: Tramo[] = [
       />
     ),
   },
+  {tipo: 'listo', texto: 'Ya podés usar tu aplicación', destacarDesde: 3},
   {tipo: 'anticipo', numero: '3', texto: 'Cada área usa su bloque, desde donde esté', destacarDesde: 5},
   tramoFlujo('Flujo: ventas carga', -PORTAL, 8.85),
   {tipo: 'anticipo', numero: '4', texto: 'Tus bloques interactúan entre sí', destacarDesde: 2},
