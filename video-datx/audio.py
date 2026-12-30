@@ -98,8 +98,7 @@ def env_adsr(n, a=0.005, d=0.1, s=0.6, r=0.05):
     return e
 
 
-def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8, ORDEN=(0, 1, 2, 3), SUAVE=(0, 0)):
-    """SUAVE: tramo (segundos) con la batería floja; el resto sigue igual, sin cortes."""
+def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8, ORDEN=(0, 1, 2, 3)):
     n = int(DUR * SR)
     L = np.zeros(n)
     R = np.zeros(n)
@@ -177,14 +176,13 @@ def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8, ORDEN=(0, 
     while i * beat < DUR:
         tb = i * beat
         if INTRO_FIN - 0.01 <= tb < CIERRE:
-            suave = SUAVE[0] <= tb < SUAVE[1]
-            mezclar(L, bombo, tb, 0.24 if suave else 0.42)
-            mezclar(R, bombo, tb, 0.24 if suave else 0.42)
+            mezclar(L, bombo, tb, 0.42)
+            mezclar(R, bombo, tb, 0.42)
             a = int(tb * SR)
             b = min(n, a + int(beat * SR))
             curva = 1 - 0.55 * np.exp(-np.arange(b - a) / SR * 9)
             duck[a:b] = np.minimum(duck[a:b], curva)
-            if i % 2 == 1 and not suave:
+            if i % 2 == 1:
                 mezclar(L, palma, tb, 0.10)
                 mezclar(R, palma, tb + 0.006, 0.10)
             mezclar(L, hat, tb + beat / 2, 0.05)
@@ -275,9 +273,29 @@ def error():
 
 
 def presentacion(d):
-    """Video "Todo empezó con una planilla" (79,5 s): una sola pista continua. Cuando se borra la fila (32,7 s) solo afloja la batería, hasta el giro (43,1 s)."""
-    bloque = 8 * 60 / 118
-    m = musica(DUR=79.5, INTRO_FIN=3 * bloque, CIERRE=69.6, MELODIA=51.3, ORDEN=(2, 3, 0, 1), SUAVE=(32.5, 42.7))
+    """Video "Todo empezó con una planilla" (79,5 s): melancólica y sin batería hasta que aparece datx (43,1 s); ahí arranca la música alegre, sin cortes."""
+    giro, total, bloque = 43.1, 79.5, 8 * 60 / 118
+    n = int(total * SR)
+    m = np.zeros((n, 2))
+    # Antes: solo colchón y arpegio en menor. Se recorta el comienzo para que un acorde (Do, que pide Fa) termine justo en el giro.
+    sobra = 11 * bloque - giro
+    orden = (2, 3, 1, 0)
+    a = musica(DUR=60, INTRO_FIN=999, CIERRE=999, MELODIA=999, ORDEN=orden)[int(sobra * SR):int((sobra + giro + 0.3) * SR)] * 1.7
+    # Bajo largo y suave, desde que empiezan a sumarse cosas a la planilla.
+    for k in range(3, 11):
+        tt = np.arange(int(bloque * SR)) / SR
+        nota = np.sin(2 * np.pi * hz((41, 36, 38, 34)[orden[k % 4]] + 12) * tt) * np.minimum(1, tt / 0.4) * np.clip((bloque - tt) / 0.5, 0, 1)
+        for c in (0, 1):
+            mezclar(a[:, c], nota, k * bloque - sobra, 0.10)
+    a[:int(1.5 * SR)] *= np.linspace(0, 1, int(1.5 * SR))[:, None]
+    a[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))[:, None]
+    m[:len(a)] += a
+    # Después: la música de siempre, ya con batería desde el primer golpe (se saltea una vuelta de acordes, que trae el fundido de entrada).
+    vuelta = 4 * bloque
+    b = musica(DUR=total - giro + vuelta, INTRO_FIN=0, CIERRE=69.6 - giro + vuelta, MELODIA=51.3 - giro + vuelta)[int(vuelta * SR):]
+    i = int(giro * SR)
+    b = b[:n - i]
+    m[i:i + len(b)] += b
     guardar(os.path.join(d, 'musica-presentacion.wav'), m, 0.8)
     guardar(os.path.join(d, 'error.wav'), error(), 0.7)
     guardar(os.path.join(d, 'tecleo-celda.wav'), tecleo('123456789', 0.0, 0.8), 0.3)
