@@ -21,12 +21,13 @@ const T = {
 export const DUR_TABLERO = 41.6;
 
 const FRASES: Frase[] = [
-  [0.1, 'Tu estado de resultados,', 'de un vistazo'],
-  [7.0, 'Elegí', 'los meses que querés ver'],
-  [14.4, 'De pesos a dólares', 'con un clic'],
-  [20.6, 'Tocá un importe', 'y se abre su mayor'],
-  [25.8, 'Agrupá, buscá', 'y filtrá como quieras'],
-  [34.4, 'Tocá el número', 'y ves el asiento completo'],
+  // Hablan de lo que se le puede pedir a datx, no de lo que hace el tablero en ese momento.
+  [0.1, 'Pedí la información', 'que querés ver'],
+  [7.0, 'Armá los filtros', 'que necesitás'],
+  [14.4, 'Mirá los números', 'como te resulte mejor'],
+  [20.6, 'Tan simple o tan detallado', 'como quieras'],
+  [25.8, 'Armalo a tu gusto,', 'a tu manera'],
+  [34.4, '¿Mañana necesitás otra cosa?', 'Se la pedís'],
 ];
 
 /** Estado que se ve desde cada momento; el tercer valor es cuánto tarda en aparecer. */
