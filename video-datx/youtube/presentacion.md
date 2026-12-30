@@ -23,3 +23,5 @@ Los datos que aparecen en el video son de ejemplo.
 
 #datx #InteligenciaArtificial #Pymes
 ```
+
+**Etiquetas:** datx, qué es datx, herramientas a medida, aplicaciones internas, tableros, inteligencia artificial para empresas, sin programar, no code, reemplazar planillas, Excel, automatizar procesos, gestión de empresas, software para pymes, pymes
