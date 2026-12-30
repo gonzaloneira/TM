@@ -13,7 +13,7 @@ import {DURACION_FLUJO, ESCENAS_FLUJO} from './pedidos/guion';
 import {CierreFlujo} from './escenas/Marca';
 import {DatxAnticipos, DURACION_1, DURACION_2, PedidosAnticipos} from './anticipos/Videos';
 import {Contabilidad, DUR_CONTABILIDAD} from './contabilidad/Video';
-import {MiniaturaPedidos, MiniaturaTablero} from './anticipos/Miniaturas';
+import {MiniaturaContabilidad, MiniaturaPedidos, MiniaturaTablero} from './anticipos/Miniaturas';
 import {EscenaPlaya, EscenaRenuncia, LaminaEquipo, LaminaPlanilla} from './renuncia/Laminas';
 import {DUR_PRESENTACION, Presentacion} from './presentacion/Video';
 import {Miniatura} from './presentacion/Miniatura';
@@ -43,6 +43,7 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Con-anticipos">
       <Still id="MiniaturaTablero" component={MiniaturaTablero} width={1280} height={720} />
       <Still id="MiniaturaPedidos" component={MiniaturaPedidos} width={1280} height={720} />
+      <Still id="MiniaturaContabilidad" component={MiniaturaContabilidad} width={1280} height={720} />
       <Composition id="DatxAnticipos" component={DatxAnticipos} durationInFrames={DURACION_1} fps={30} width={1920} height={1080} />
       <Composition id="PedidosAnticipos" component={PedidosAnticipos} durationInFrames={DURACION_2} fps={30} width={1920} height={1080} />
     </Folder>

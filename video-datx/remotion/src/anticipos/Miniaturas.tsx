@@ -78,3 +78,40 @@ export const MiniaturaPedidos: React.FC = () => (
     </g>
   </Base>
 );
+
+const VIEJAS = ['010426 000450 410101 749500.00', '010426 000450 410102 1556300.00', '010426 000452 410101 986700.00', '010426 000452 410102 198400.00', '060426 000461 410101 1252800.00'];
+const EERR: [string, string, boolean][] = [['Ventas', '338.215', true], ['Costo de ventas', '(197.984)', false], ['Resultado bruto', '140.231', true]];
+
+/** Sistema contable: el listado viejo atrás y el estado de resultados en datx adelante. */
+export const MiniaturaContabilidad: React.FC = () => (
+  <Base lineas={['Rearmá tu', 'contabilidad']} tam={98}>
+    <g transform="translate(664 50) rotate(-3 280 130)">
+      <rect x={8} y={12} width={556} height={290} fill="#000" opacity={0.35} />
+      <rect width={556} height={290} fill="#C3C1BA" stroke="#F6F5F1" strokeWidth={4} />
+      <rect x={6} y={6} width={544} height={46} fill="#1B2A5E" />
+      <text x={20} y={39} fontSize={28} fontWeight={700} fill="#fff" fontFamily="Liberation Sans, Arial, sans-serif">LISTADO DE MAYORES</text>
+      <path d="M514 18 L536 40 M536 18 L514 40" stroke="#fff" strokeWidth={5} />
+      <rect x={14} y={64} width={528} height={212} fill="#FBFAF4" />
+      <g fontFamily="Liberation Mono, Courier New, monospace" fontSize={27} fontWeight={700} fill="#333">
+        {VIEJAS.map((l, i) => <text key={i} x={24} y={98 + i * 40}>{l}</text>)}
+      </g>
+    </g>
+    <g transform="translate(622 262) rotate(2 300 170)">
+      <rect x={8} y={14} width={610} height={348} rx={22} fill="#000" opacity={0.35} />
+      <rect width={610} height={348} rx={22} fill="#fff" stroke={C.menta} strokeWidth={8} />
+      <path d="M4 26 Q4 4 26 4 H584 Q606 4 606 26 V96 H4 Z" fill="#0F172A" />
+      <text x={32} y={66} fontSize={40} fontWeight={800} letterSpacing="-0.02em" fill="#fff">Resultados</text>
+      <rect x={386} y={22} width={196} height={58} rx={14} fill="#24454A" />
+      <rect x={390} y={26} width={96} height={50} rx={11} fill="#CDEDE4" />
+      <text x={438} y={62} fontSize={31} fontWeight={800} fill="#0F2C2A" textAnchor="middle">ARS</text>
+      <text x={534} y={62} fontSize={31} fontWeight={700} fill="#fff" textAnchor="middle">USD</text>
+      {EERR.map(([n, v, f], i) => (
+        <g key={n} fontSize={42} fontWeight={f ? 800 : 600} letterSpacing="-0.02em">
+          {f && <rect x={18} y={112 + i * 76} width={574} height={68} rx={10} fill="#DDF8EC" />}
+          <text x={34} y={161 + i * 76} fill={C.tinta}>{n}</text>
+          <text x={576} y={161 + i * 76} fill={f ? C.tinta : C.rojo} textAnchor="end">{v}</text>
+        </g>
+      ))}
+    </g>
+  </Base>
+);
