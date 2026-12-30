@@ -1,6 +1,6 @@
 # Video: datx, de un prompt a un bloque
 
-> Canal de YouTube de datx: https://youtube.com/@datx-ok. En descripciones y mensajes va siempre el link del canal, no el de cada video.
+> Canal de YouTube de datx: youtube.com/@datx-ok. En descripciones y mensajes va siempre el link del canal, no el de cada video. Los links van cortos, sin https://: youtube.com/@datx-ok y datx.com.ar.
 
 Video de 49 s (1920×1080, 30 fps) hecho con [Remotion](https://www.remotion.dev).
 

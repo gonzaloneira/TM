@@ -16,8 +16,8 @@ datx es una plataforma donde, usando IA, creás las herramientas que tu empresa 
 
 ¿Qué herramienta le falta a tu empresa? Contanos en los comentarios.
 
-🎥 Mirá cómo funciona en nuestro canal: https://youtube.com/@datx-ok
-🌐 Más información: https://datx.com.ar
+🎥 Mirá cómo funciona en nuestro canal: youtube.com/@datx-ok
+🌐 Más información: datx.com.ar
 
 Los datos que aparecen en el video son de ejemplo.
 
