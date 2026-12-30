@@ -98,7 +98,8 @@ def env_adsr(n, a=0.005, d=0.1, s=0.6, r=0.05):
     return e
 
 
-def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8, ORDEN=(0, 1, 2, 3)):
+def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8, ORDEN=(0, 1, 2, 3), SUAVE=(0, 0)):
+    """SUAVE: tramo (segundos) con la batería floja; el resto sigue igual, sin cortes."""
     n = int(DUR * SR)
     L = np.zeros(n)
     R = np.zeros(n)
@@ -176,13 +177,14 @@ def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8, ORDEN=(0, 
     while i * beat < DUR:
         tb = i * beat
         if INTRO_FIN - 0.01 <= tb < CIERRE:
-            mezclar(L, bombo, tb, 0.42)
-            mezclar(R, bombo, tb, 0.42)
+            suave = SUAVE[0] <= tb < SUAVE[1]
+            mezclar(L, bombo, tb, 0.24 if suave else 0.42)
+            mezclar(R, bombo, tb, 0.24 if suave else 0.42)
             a = int(tb * SR)
             b = min(n, a + int(beat * SR))
             curva = 1 - 0.55 * np.exp(-np.arange(b - a) / SR * 9)
             duck[a:b] = np.minimum(duck[a:b], curva)
-            if i % 2 == 1:
+            if i % 2 == 1 and not suave:
                 mezclar(L, palma, tb, 0.10)
                 mezclar(R, palma, tb + 0.006, 0.10)
             mezclar(L, hat, tb + beat / 2, 0.05)
@@ -273,18 +275,9 @@ def error():
 
 
 def presentacion(d):
-    """Video "Todo empezó con una planilla" (79,5 s): la música se corta cuando se borra la fila (32,7 s) y vuelve con el giro."""
+    """Video "Todo empezó con una planilla" (79,5 s): una sola pista continua. Cuando se borra la fila (32,7 s) solo afloja la batería, hasta el giro (43,1 s)."""
     bloque = 8 * 60 / 118
-    m = np.zeros((int(79.5 * SR), 2))
-    a = musica(DUR=36.0, INTRO_FIN=3 * bloque, CIERRE=99, MELODIA=999, ORDEN=(2, 3, 0, 1))
-    corte = int(32.7 * SR)
-    a = a[:corte]
-    a[-900:] *= np.linspace(1, 0, 900)[:, None]
-    m[:corte] += a
-    t0 = 35.0
-    b = musica(DUR=79.5 - t0, INTRO_FIN=2 * bloque, CIERRE=34.6, MELODIA=4 * bloque + 0.01)
-    i = int(t0 * SR)
-    m[i:i + len(b)] += b[:len(m) - i]
+    m = musica(DUR=79.5, INTRO_FIN=3 * bloque, CIERRE=69.6, MELODIA=51.3, ORDEN=(2, 3, 0, 1), SUAVE=(32.5, 42.7))
     guardar(os.path.join(d, 'musica-presentacion.wav'), m, 0.8)
     guardar(os.path.join(d, 'error.wav'), error(), 0.7)
     guardar(os.path.join(d, 'tecleo-celda.wav'), tecleo('123456789', 0.0, 0.8), 0.3)
