@@ -22,7 +22,7 @@ export const TRAMOS: Tramo[] = [
   {tipo: 'listo', texto: 'Ya podés usar tu tablero', destacarDesde: 3},
   {tipo: 'escena', nombre: 'Rearmado', dur: s(DUR_REARMADO), render: () => <Rearmado />},
   {tipo: 'escena', nombre: 'Tablero', pegado: true, dur: s(DUR_TABLERO), render: () => <Tablero />},
-  {tipo: 'escena', nombre: 'Cierre', dur: 195, render: () => <Cierre name="Cierre" style={CENTRADO} lema="Que el sistema se adapte a vos." destacarDesde={3} tam={104} ancho={1250} />},
+  {tipo: 'escena', nombre: 'Cierre', dur: 195, render: () => <Cierre name="Cierre" style={CENTRADO} lema="Que el sistema se adapte a vos." destacarDesde={3} tam={120} ancho={900} />},
 ];
 export const DUR_CONTABILIDAD = duracionTotal(TRAMOS);
 
