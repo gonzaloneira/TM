@@ -15,7 +15,7 @@ const FUNDIDO = 12;
 
 /** Un tramo del video: una pantalla de anticipo o un pedazo de una escena (desde el cuadro `desde`). */
 export type Tramo =
-  | {tipo: 'anticipo'; numero: string; texto: string; destacarDesde: number}
+  | {tipo: 'anticipo'; numero?: string; texto: string; destacarDesde: number}
   | {tipo: 'listo'; texto: string; destacarDesde: number}
   | {tipo: 'escena'; nombre: string; dur: number; desde?: number; pegado?: boolean; render: () => React.ReactNode};
 
@@ -58,7 +58,7 @@ export const LineaDeTiempo: React.FC<{tramos: Tramo[]; musica: string}> = ({tram
             const sale = !(sig && sig.tipo === 'escena' && sig.pegado);
             const dur = durTramo(tr);
             return (
-              <Series.Sequence key={i} name={tr.tipo === 'anticipo' ? 'Anticipo ' + tr.numero : tr.tipo === 'listo' ? 'Listo' : tr.nombre} durationInFrames={dur}>
+              <Series.Sequence key={i} name={tr.tipo === 'anticipo' ? 'Anticipo ' + (tr.numero ?? '') : tr.tipo === 'listo' ? 'Listo' : tr.nombre} durationInFrames={dur}>
                 <Envolvente dur={dur} entra={entra} sale={sale} anticipo={tr.tipo !== 'escena'}>
                   {tr.tipo !== 'escena' ? (
                     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>

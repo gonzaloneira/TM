@@ -59,3 +59,17 @@ El orden de los tramos y los textos de cada pantalla están en `remotion/src/ant
 ```bash
 cd remotion && python3 ../audio.py public/audio --anticipos && npm run render-anticipos && npm run render-pedidos-anticipos
 ```
+
+## Video: del sistema contable viejo a datx
+
+`datx-sistema-contable.mp4` (~104 s): un sistema contable rústico (mayores y asientos llenos de códigos), el pedido a la IA y el tablero "Estado de Resultados" de datx en uso: meses, pesos/dólares, mayor con filtros y asiento. Está en la composición `Contabilidad` (`remotion/src/contabilidad/`). El tablero es el real: `contabilidad/capturar.js` lo abre con datos de una empresa ficticia (Distribuidora Demo), hace cada clic y guarda las imágenes y las coordenadas que usa el video. El sistema viejo es inventado y muestra los mismos asientos.
+
+```bash
+cd remotion && python3 ../audio.py public/audio --contabilidad && npm run render-contabilidad
+```
+
+Solo si cambia el tablero, antes hay que volver a capturarlo:
+
+```bash
+node contabilidad/capturar.js
+```

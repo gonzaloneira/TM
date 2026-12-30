@@ -290,11 +290,33 @@ def presentacion(d):
     guardar(os.path.join(d, 'tecleo-celda.wav'), tecleo('123456789', 0.0, 0.8), 0.3)
 
 
+def aviso():
+    """Pitido corto de sistema viejo: la opción no está disponible."""
+    dn = int(0.28 * SR)
+    tt = np.arange(dn) / SR
+    return pasabajos(np.sign(np.sin(2 * np.pi * 620 * tt)), 2500) * env_adsr(dn, 0.003, 0.5, 0.8, 0.03)
+
+
+CONTABILIDAD_PROMPT = ('Rearmá mi contabilidad en datx: un tablero con el estado de resultados por mes, en pesos y en dólares. '
+                       'Al tocar un importe quiero ver el mayor y, desde ahí, el asiento.')
+
+
+def contabilidad(d, total, giro, tablero, cierre):
+    """Video del sistema contable: sin batería hasta el giro (tiempos de remotion/src/contabilidad/Video.tsx)."""
+    guardar(os.path.join(d, 'musica-contabilidad.wav'), musica(DUR=total, INTRO_FIN=giro, CIERRE=cierre, MELODIA=tablero, ORDEN=(2, 3, 0, 1)), 0.8)
+    guardar(os.path.join(d, 'tecleo-contabilidad.wav'), tecleo(CONTABILIDAD_PROMPT, 0.0, 9.6), 0.35)
+    guardar(os.path.join(d, 'tecleo-codigos.wav'), tecleo('410101 410102 010426 300426', 0.0, 2.4), 0.3)
+    guardar(os.path.join(d, 'aviso.wav'), aviso(), 0.25)
+
+
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else '.'
     os.makedirs(d, exist_ok=True)
     if '--presentacion' in sys.argv:
         presentacion(d)
+        sys.exit()
+    if '--contabilidad' in sys.argv:
+        contabilidad(d, 103.7, 29.2, 55.6, 97.2)
         sys.exit()
     if '--anticipos' in sys.argv:
         anticipos(d)
@@ -311,3 +333,4 @@ if __name__ == '__main__':
     guardar(os.path.join(d, 'tecleo-corto.wav'), tecleo('abcdefghijklmnopq', 0.0, 1.3), 0.3)
     anticipos(d)
     presentacion(d)
+    contabilidad(d, 103.7, 29.2, 55.6, 97.2)

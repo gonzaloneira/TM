@@ -1,0 +1,470 @@
+/*
+ * datx viewer-runtime: estilos base, con la estética del portal (Nuxt UI).
+ * Marca de la empresa en :root (--dx-primario, --dx-secundario, --dx-fondo-marca, --dx-fuente).
+ * Tema: <html data-tema="claro|oscuro">; usa siempre los tokens (--dx-texto, --dx-borde…), nunca colores fijos.
+ */
+:root {
+  color-scheme: light;
+  --dx-fondo: var(--dx-fondo-marca, #f8fafc);
+  --dx-superficie: #ffffff;
+  --dx-superficie-2: #f8fafc;
+  --dx-borde: #e2e8f0;
+  --dx-borde-fuerte: #cbd5e1;
+  --dx-texto: #0f172a;
+  --dx-texto-titulo: #334155;
+  --dx-texto-suave: #64748b;
+  --dx-texto-tenue: #94a3b8;
+  --dx-exito: #16a34a;
+  --dx-aviso: #d97706;
+  --dx-error: #dc2626;
+  --dx-info: var(--dx-primario, #0f766e);
+  --dx-sombra: 0 10px 15px -3px rgb(15 23 42 / 0.1), 0 4px 6px -4px rgb(15 23 42 / 0.1);
+  --dx-radio: 6px;
+  --dx-radio-tarjeta: 8px;
+}
+
+/* Mismos grises grafito (leve tinte teal) que el tema oscuro del portal. */
+[data-tema='oscuro'] {
+  color-scheme: dark;
+  --dx-fondo: #151b1b;
+  --dx-superficie: #212828;
+  --dx-superficie-2: #2a3232;
+  --dx-borde: #333b3b;
+  --dx-borde-fuerte: #485151;
+  --dx-texto: #f3f6f6;
+  --dx-texto-titulo: #e6ebeb;
+  --dx-texto-suave: #a9b4b4;
+  --dx-texto-tenue: #849090;
+  --dx-exito: #4ade80;
+  --dx-aviso: #fbbf24;
+  --dx-error: #f87171;
+  --dx-sombra: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--dx-fuente, 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif);
+  background: var(--dx-fondo);
+  color: var(--dx-texto);
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 16px;
+}
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.2; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; }
+a { color: var(--dx-primario); }
+
+/* ---------- maquetación ---------- */
+
+.dx-grid { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.dx-col-12 { grid-column: span 12; } .dx-col-8 { grid-column: span 8; } .dx-col-6 { grid-column: span 6; }
+.dx-col-4 { grid-column: span 4; } .dx-col-3 { grid-column: span 3; }
+@media (max-width: 900px) { .dx-col-3, .dx-col-4 { grid-column: span 6; } .dx-col-6, .dx-col-8 { grid-column: span 12; } }
+@media (max-width: 560px) { .dx-grid > * { grid-column: span 12 !important; } body { padding: 10px; } }
+
+.dx-kpis { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 16px; }
+
+.dx-card, .dx-componente {
+  background: var(--dx-superficie);
+  border: 1px solid var(--dx-borde);
+  border-radius: var(--dx-radio-tarjeta);
+  padding: 16px;
+  position: relative;
+  min-width: 0;
+}
+.dx-titulo { font-weight: 600; margin-bottom: 8px; color: var(--dx-texto-titulo); }
+
+/* ---------- KPI, gráficos y tablas ---------- */
+
+.dx-kpi-etiqueta { color: var(--dx-texto-suave); font-size: 0.85rem; }
+.dx-kpi-valor { font-size: 1.9rem; font-weight: 700; color: var(--dx-primario); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.dx-kpi-comparacion { font-size: 0.85rem; margin-top: 4px; color: var(--dx-texto-suave); }
+.dx-kpi-comparacion.dx-sube { color: var(--dx-exito); } .dx-kpi-comparacion.dx-baja { color: var(--dx-error); }
+.dx-kpi-nota { font-size: 0.75rem; color: var(--dx-texto-tenue); margin-top: 6px; }
+
+.dx-chart { width: 100%; min-height: 200px; }
+
+.dx-tabla-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.dx-tabla-cabecera .dx-titulo { margin: 0; }
+.dx-tabla-scroll { overflow-x: auto; }
+.dx-tabla { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.dx-tabla th { text-align: left; font-weight: 600; color: var(--dx-texto-titulo); border-bottom: 1px solid var(--dx-borde-fuerte); padding: 8px; cursor: pointer; white-space: nowrap; user-select: none; }
+.dx-tabla td { border-bottom: 1px solid var(--dx-borde); padding: 8px; }
+.dx-tabla .dx-num { text-align: right; }
+.dx-tabla tbody tr:hover { background: var(--dx-superficie-2); }
+.dx-paginacion { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 8px; color: var(--dx-texto-suave); font-size: 0.8rem; }
+
+/* ---------- estados ---------- */
+
+.dx-cargando::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.15), transparent);
+  background-size: 200% 100%; animation: dx-brillo 1.2s infinite linear; pointer-events: none;
+}
+.dx-componente.dx-cargando:empty { min-height: 96px; }
+@keyframes dx-brillo { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.dx-error-msg {
+  color: var(--dx-error); background: color-mix(in srgb, var(--dx-error) 10%, transparent);
+  border-radius: var(--dx-radio); padding: 8px 10px; font-size: 0.85rem; margin-top: 8px;
+}
+
+/* ---------- controles (datx.ui) ---------- */
+
+.dx-filtros { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; align-items: flex-end; }
+.dx-filtro { min-width: 180px; }
+
+.dx-campo { display: flex; flex-direction: column; gap: 4px; }
+.dx-campo-etiqueta { font-size: 0.8rem; font-weight: 500; color: var(--dx-texto-titulo); }
+
+.dx-input, .dx-form input, .dx-form textarea {
+  font: inherit; font-size: 0.875rem; color: var(--dx-texto); background: var(--dx-superficie);
+  border: 0; box-shadow: inset 0 0 0 1px var(--dx-borde-fuerte); border-radius: var(--dx-radio);
+  padding: 6px 10px; min-height: 32px; width: 100%; transition: box-shadow 0.15s;
+}
+.dx-input::placeholder { color: var(--dx-texto-tenue); }
+.dx-input:focus, .dx-form input:focus, .dx-form textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--dx-primario); }
+textarea.dx-input { min-height: 72px; resize: vertical; }
+.dx-input-fecha + .dx-input, .dx-input-fecha.dx-input { cursor: pointer; padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2394a3b8' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+}
+
+.dx-boton, .dx-form button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: inherit; font-size: 0.875rem; font-weight: 500; line-height: 1.25rem;
+  border: 0; border-radius: var(--dx-radio); padding: 6px 12px; cursor: pointer;
+  color: #fff; background: var(--dx-primario); transition: background 0.15s, opacity 0.15s;
+}
+.dx-boton:hover:not(:disabled) { background: color-mix(in srgb, var(--dx-primario) 88%, #000); }
+.dx-boton:focus-visible { outline: 2px solid var(--dx-primario); outline-offset: 2px; }
+.dx-boton:disabled, .dx-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+.dx-boton-sm { font-size: 0.8rem; padding: 4px 10px; }
+.dx-boton-secundario { color: var(--dx-texto); background: var(--dx-superficie); box-shadow: inset 0 0 0 1px var(--dx-borde-fuerte); }
+.dx-boton-secundario:hover:not(:disabled) { background: var(--dx-superficie-2); }
+.dx-boton-peligro { background: var(--dx-error); }
+.dx-boton-peligro:hover:not(:disabled) { background: color-mix(in srgb, var(--dx-error) 88%, #000); }
+.dx-boton-fantasma { color: var(--dx-texto); background: transparent; }
+.dx-boton-fantasma:hover:not(:disabled) { background: var(--dx-superficie-2); }
+.dx-boton-cargando { position: relative; color: transparent !important; }
+.dx-boton-cargando::after {
+  content: ''; position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-color: #fff #fff transparent transparent; animation: dx-giro 0.7s linear infinite;
+}
+.dx-boton-secundario.dx-boton-cargando::after, .dx-boton-fantasma.dx-boton-cargando::after { border-color: var(--dx-texto-suave) var(--dx-texto-suave) transparent transparent; }
+@keyframes dx-giro { to { transform: rotate(360deg); } }
+
+.dx-badge {
+  display: inline-flex; align-items: center; font-size: 0.75rem; font-weight: 500; border-radius: var(--dx-radio);
+  padding: 2px 8px; color: var(--dx-texto-titulo); background: color-mix(in srgb, var(--dx-texto-suave) 15%, transparent);
+}
+.dx-badge-primario { color: var(--dx-primario); background: color-mix(in srgb, var(--dx-primario) 12%, transparent); }
+.dx-badge-exito { color: var(--dx-exito); background: color-mix(in srgb, var(--dx-exito) 12%, transparent); }
+.dx-badge-aviso { color: var(--dx-aviso); background: color-mix(in srgb, var(--dx-aviso) 12%, transparent); }
+.dx-badge-error { color: var(--dx-error); background: color-mix(in srgb, var(--dx-error) 12%, transparent); }
+
+.dx-alerta { --dx-c: var(--dx-info); border-radius: var(--dx-radio-tarjeta); padding: 10px 12px; font-size: 0.875rem;
+  color: var(--dx-texto); background: color-mix(in srgb, var(--dx-c) 10%, var(--dx-superficie)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dx-c) 25%, transparent); }
+.dx-alerta-titulo { font-weight: 600; color: var(--dx-c); margin-bottom: 2px; }
+.dx-alerta-exito { --dx-c: var(--dx-exito); } .dx-alerta-aviso { --dx-c: var(--dx-aviso); } .dx-alerta-error { --dx-c: var(--dx-error); }
+
+.dx-toasts { position: fixed; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; z-index: 60; max-width: min(360px, calc(100vw - 24px)); }
+.dx-toast { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dx-c) 25%, transparent), var(--dx-sombra); transition: opacity 0.3s, transform 0.3s; }
+.dx-toast-sale { opacity: 0; transform: translateX(16px); }
+
+.dx-modal-fondo { position: fixed; inset: 0; background: rgb(15 23 42 / 0.5); display: flex; align-items: flex-start; justify-content: center; padding: 64px 16px; z-index: 50; }
+.dx-modal { background: var(--dx-superficie); color: var(--dx-texto); border-radius: var(--dx-radio-tarjeta); box-shadow: var(--dx-sombra); width: 100%; max-width: 420px; padding: 16px; }
+.dx-modal-titulo { font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
+.dx-modal-texto { color: var(--dx-texto-suave); font-size: 0.875rem; }
+.dx-modal-pie { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+.dx-menu { position: relative; display: inline-block; }
+.dx-menu-lista {
+  display: none; position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 160px; padding: 4px;
+  background: var(--dx-superficie); border-radius: var(--dx-radio); box-shadow: var(--dx-sombra), inset 0 0 0 1px var(--dx-borde);
+}
+.dx-menu-lista.dx-abierto { display: block; }
+.dx-menu-item { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.85rem; color: var(--dx-texto); background: none; border: 0; border-radius: 4px; padding: 6px 8px; cursor: pointer; }
+.dx-menu-item:hover { background: var(--dx-superficie-2); }
+.dx-menu-separador { height: 1px; margin: 4px 0; background: var(--dx-borde); }
+
+/* Vistas de filtros (botón "Vistas" de datx.filtros) */
+.dx-vistas { margin-left: auto; }
+.dx-vistas-panel { min-width: 260px; max-width: min(340px, calc(100vw - 32px)); max-height: 360px; overflow-y: auto; }
+.dx-vistas-grupo { font-size: 0.75rem; font-weight: 600; color: var(--dx-texto-suave); padding: 6px 8px 2px; }
+.dx-vistas-fila { display: flex; align-items: center; gap: 2px; border-radius: 4px; }
+.dx-vistas-fila:hover { background: var(--dx-superficie-2); }
+.dx-vistas-fila .dx-menu-item { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dx-vistas-fila .dx-menu-item:hover { background: none; }
+.dx-vistas-icono {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0;
+  font: inherit; font-size: 0.85rem; line-height: 1; color: var(--dx-texto-tenue); background: none; border: 0; border-radius: 4px; cursor: pointer;
+}
+button.dx-vistas-icono:hover { color: var(--dx-texto); background: var(--dx-superficie); }
+.dx-vistas-icono.dx-activa { color: var(--dx-primario); }
+span.dx-vistas-icono { cursor: default; }
+.dx-vistas-vacio { padding: 6px 8px; font-size: 0.8rem; color: var(--dx-texto-suave); }
+
+.dx-modal-campos { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.dx-casilla { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--dx-texto); cursor: pointer; }
+.dx-casilla input { width: 16px; height: 16px; margin: 0; accent-color: var(--dx-primario); }
+
+/* Formularios de bloques */
+.dx-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+.dx-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 500; color: var(--dx-texto-titulo); }
+.dx-nota { grid-column: 1 / -1; margin: 0; font-size: 0.8rem; color: var(--dx-texto-suave); }
+
+/* ---------- tom-select (datx.ui.select) ---------- */
+
+.ts-wrapper { min-width: 180px; }
+.ts-wrapper .ts-control, .ts-wrapper.single .ts-control, .ts-wrapper.single.input-active .ts-control {
+  font: inherit; font-size: 0.875rem; color: var(--dx-texto); background: var(--dx-superficie); border: 0;
+  box-shadow: inset 0 0 0 1px var(--dx-borde-fuerte); border-radius: var(--dx-radio); min-height: 32px; padding: 5px 30px 5px 10px;
+}
+.ts-wrapper.focus .ts-control { box-shadow: inset 0 0 0 2px var(--dx-primario); }
+.ts-wrapper .ts-control input { color: var(--dx-texto); font-size: 0.875rem; }
+.ts-wrapper .ts-control input::placeholder { color: var(--dx-texto-tenue); }
+.ts-wrapper.multi .ts-control > .item {
+  background: color-mix(in srgb, var(--dx-primario) 12%, transparent); color: var(--dx-primario); border: 0; border-radius: 4px; padding: 0 6px;
+}
+.ts-wrapper.multi .ts-control > .item .remove { border-left-color: color-mix(in srgb, var(--dx-primario) 30%, transparent); }
+.ts-dropdown {
+  font-size: 0.875rem; color: var(--dx-texto); background: var(--dx-superficie); border: 0; border-radius: var(--dx-radio);
+  box-shadow: var(--dx-sombra), inset 0 0 0 1px var(--dx-borde); margin-top: 4px; padding: 4px;
+}
+.ts-dropdown .option, .ts-dropdown .no-results { border-radius: 4px; padding: 6px 8px; }
+.ts-dropdown .active { background: var(--dx-superficie-2); color: var(--dx-texto); }
+.ts-dropdown .selected { color: var(--dx-primario); font-weight: 500; }
+.ts-dropdown .no-results { color: var(--dx-texto-suave); }
+.ts-wrapper .clear-button { color: var(--dx-texto-tenue); }
+
+/* ---------- Vanilla Calendar Pro (datx.ui.fecha) ---------- */
+/* Sus colores son variables --vc-*: se toman de los tokens del tema, así sigue solo al claro y al oscuro. */
+
+.vc[data-vc-theme] {
+  --vc-bg: var(--dx-superficie);
+  --vc-color: var(--dx-texto);
+  --vc-header-color: var(--dx-texto);
+  --vc-title-color: var(--dx-texto);
+  --vc-title-color-hover: var(--dx-primario);
+  --vc-title-color-disabled: var(--dx-texto-tenue);
+  --vc-collapse-color: var(--dx-texto-suave);
+  --vc-week-day-color: var(--dx-texto-suave);
+  --vc-week-day-color-hover: var(--dx-texto);
+  --vc-week-day-off-color: var(--dx-texto-suave);
+  --vc-week-day-off-color-hover: var(--dx-texto);
+  --vc-week-number-color: var(--dx-texto-tenue);
+  --vc-week-number-color-hover: var(--dx-texto);
+  --vc-week-numbers-title-color: var(--dx-texto-tenue);
+  --vc-months-years-bg: var(--dx-superficie);
+  --vc-months-years-bg-hover: var(--dx-superficie-2);
+  --vc-months-years-bg-selected: var(--dx-primario);
+  --vc-months-years-color: var(--dx-texto);
+  --vc-months-years-color-selected: #fff;
+  --vc-months-years-color-disabled: var(--dx-texto-tenue);
+  --vc-date-color: var(--dx-texto);
+  --vc-date-bg: transparent;
+  --vc-date-bg-hover: var(--dx-superficie-2);
+  --vc-date-hover-bg: var(--dx-superficie-2);
+  --vc-date-hover-edge-bg: color-mix(in srgb, var(--dx-primario) 22%, transparent);
+  --vc-date-outside-color: var(--dx-texto-tenue);
+  --vc-date-disabled-color: var(--dx-borde-fuerte);
+  --vc-date-today-bg: transparent;
+  --vc-date-today-color: var(--dx-primario);
+  --vc-date-today-outside-color: var(--dx-texto-tenue);
+  --vc-date-selected-bg: var(--dx-primario);
+  --vc-date-selected-color: #fff;
+  --vc-date-selected-outside-bg: color-mix(in srgb, var(--dx-primario) 45%, transparent);
+  --vc-date-selected-outside-color: #fff;
+  --vc-date-range-middle-bg: color-mix(in srgb, var(--dx-primario) 16%, transparent);
+  --vc-date-range-middle-color: var(--dx-texto);
+  --vc-date-range-middle-outside-bg: color-mix(in srgb, var(--dx-primario) 8%, transparent);
+  --vc-date-range-middle-outside-color: var(--dx-texto-suave);
+  --vc-date-range-tooltip-bg: var(--dx-superficie);
+  --vc-date-range-tooltip-color: var(--dx-texto);
+  --vc-date-popup-bg: var(--dx-superficie);
+  --vc-date-popup-color: var(--dx-texto);
+  --vc-focus-outline-color: var(--dx-primario);
+  --vc-time-border-color: var(--dx-borde);
+  --vc-time-input-bg: var(--dx-superficie);
+  --vc-time-input-bg-hover: var(--dx-superficie-2);
+  --vc-time-input-color: var(--dx-texto);
+  --vc-time-keeping-color: var(--dx-texto-suave);
+  --vc-time-separator-color: var(--dx-texto-suave);
+  --vc-time-range-bg: var(--dx-borde);
+  --vc-time-range-track-color: var(--dx-borde);
+  --vc-time-range-thumb-bg: var(--dx-primario);
+  --vc-time-range-thumb-border: var(--dx-superficie);
+  --vc-time-range-thumb-border-hover: var(--dx-superficie);
+  font-family: inherit;
+  border: 0;
+  border-radius: var(--dx-radio-tarjeta);
+  box-shadow: var(--dx-sombra), inset 0 0 0 1px var(--dx-borde);
+}
+.vc[data-vc-theme] .vc-date[data-vc-date-today] .vc-date__btn { font-weight: 700; }
+
+/* ---------- Tabulator (datx.tablaAvanzada) ---------- */
+/*
+ * Estética de la tabla del portal (Nuxt UI): sin rejilla ni fondos grises, solo líneas horizontales tenues,
+ * encabezado limpio, orden y filtros discretos. Pisa el tema por defecto de Tabulator (tabulator.min.css),
+ * por eso algunas reglas llevan !important (las del tema también lo usan).
+ */
+
+.dx-tabulator.tabulator {
+  font-size: 0.875rem; color: var(--dx-texto); background: transparent; border: 0; border-radius: 0;
+}
+.dx-tabulator.tabulator .tabulator-tableholder,
+.dx-tabulator.tabulator .tabulator-tableholder .tabulator-table { background: transparent; color: var(--dx-texto); }
+
+/* Encabezado */
+.dx-tabulator.tabulator .tabulator-header {
+  color: var(--dx-texto-titulo); background: var(--dx-superficie); border-bottom: 1px solid var(--dx-borde-fuerte); font-weight: 600;
+}
+.dx-tabulator.tabulator .tabulator-header .tabulator-col {
+  background: var(--dx-superficie); border-right: 0; vertical-align: bottom;
+}
+.dx-tabulator.tabulator .tabulator-header .tabulator-col .tabulator-col-content { padding: 10px 12px 8px; }
+.dx-tabulator.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title { font-size: 0.8125rem; font-weight: 600; }
+.dx-tabulator.tabulator .tabulator-header .tabulator-col.tabulator-sortable .tabulator-col-title { padding-right: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .dx-tabulator.tabulator .tabulator-header .tabulator-col.tabulator-sortable.tabulator-col-sorter-element:hover {
+    background: var(--dx-superficie-2);
+  }
+}
+
+/* Orden: la flecha solo se ve en la columna ordenada y, en el resto, al pasar el ratón */
+.dx-tabulator.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-sorter { right: 10px; }
+.dx-tabulator.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-sorter .tabulator-arrow {
+  border-left-width: 4px !important; border-right-width: 4px !important;
+}
+.dx-tabulator.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow {
+  border-bottom: 5px solid var(--dx-texto-tenue) !important; opacity: 0; transition: opacity 0.15s;
+}
+.dx-tabulator.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none]:hover .tabulator-col-content .tabulator-col-sorter .tabulator-arrow { opacity: 1; }
+.dx-tabulator.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=ascending] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow {
+  border-bottom: 5px solid var(--dx-primario) !important;
+}
+.dx-tabulator.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=descending] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow {
+  border-top: 5px solid var(--dx-primario) !important;
+}
+.dx-tabulator.tabulator .tabulator-header .tabulator-col[aria-sort=ascending] .tabulator-col-title,
+.dx-tabulator.tabulator .tabulator-header .tabulator-col[aria-sort=descending] .tabulator-col-title { color: var(--dx-texto); }
+
+/* Filtro por columna: campo sin borde que se marca al pasar el ratón o al escribir */
+.dx-tabulator.tabulator .tabulator-header .tabulator-col .tabulator-header-filter { margin-top: 6px; text-align: left; }
+.dx-tabulator.tabulator .tabulator-header .tabulator-col .tabulator-header-filter input {
+  width: 100%; font: inherit; font-size: 0.8rem; font-weight: 400; color: var(--dx-texto);
+  background: var(--dx-superficie-2); border: 0; border-radius: 4px; padding: 4px 8px; outline: none;
+  box-shadow: inset 0 0 0 1px transparent; transition: box-shadow 0.15s, background 0.15s;
+}
+.dx-tabulator.tabulator .tabulator-header .tabulator-col .tabulator-header-filter input::placeholder { color: var(--dx-texto-tenue); }
+.dx-tabulator.tabulator .tabulator-header .tabulator-col .tabulator-header-filter input:hover { box-shadow: inset 0 0 0 1px var(--dx-borde-fuerte); }
+.dx-tabulator.tabulator .tabulator-header .tabulator-col .tabulator-header-filter input:focus {
+  background: var(--dx-superficie); box-shadow: inset 0 0 0 2px var(--dx-primario);
+}
+.dx-tabulator.tabulator .tabulator-header .tabulator-col .tabulator-header-filter input:not(:placeholder-shown) {
+  background: color-mix(in srgb, var(--dx-primario) 8%, var(--dx-superficie));
+}
+
+/* Filas y celdas */
+.dx-tabulator .tabulator-row,
+.dx-tabulator .tabulator-row.tabulator-row-even { color: var(--dx-texto); background: var(--dx-superficie); border-bottom: 1px solid var(--dx-borde); }
+@media (hover: hover) and (pointer: fine) {
+  .dx-tabulator .tabulator-row.tabulator-selectable:hover { background: var(--dx-superficie-2); cursor: default; }
+}
+.dx-tabulator .tabulator-row .tabulator-cell { padding: 9px 12px; border-right: 0; font-variant-numeric: tabular-nums; }
+.dx-tabulator .tabulator-row .tabulator-cell.tabulator-editing {
+  padding: 0; border: 0; box-shadow: inset 0 0 0 2px var(--dx-primario); border-radius: 4px; background: var(--dx-superficie);
+}
+.dx-tabulator .tabulator-row .tabulator-cell.tabulator-editing input { padding: 9px 12px !important; color: var(--dx-texto); font: inherit; }
+.dx-tabulator .tabulator-row .tabulator-cell.tabulator-validation-fail { border: 0; box-shadow: inset 0 0 0 2px var(--dx-error); }
+
+/* Columnas fijas: una línea fina en lugar del borde doble */
+.dx-tabulator.tabulator .tabulator-header .tabulator-frozen.tabulator-frozen-left,
+.dx-tabulator .tabulator-row .tabulator-cell.tabulator-frozen.tabulator-frozen-left { border-right: 1px solid var(--dx-borde); }
+.dx-tabulator.tabulator .tabulator-header .tabulator-frozen.tabulator-frozen-right,
+.dx-tabulator .tabulator-row .tabulator-cell.tabulator-frozen.tabulator-frozen-right { border-left: 1px solid var(--dx-borde); }
+
+/* Grupos */
+.dx-tabulator .tabulator-row.tabulator-group {
+  color: var(--dx-texto-titulo); background: var(--dx-superficie-2); border-top: 0; border-right: 0; border-bottom: 1px solid var(--dx-borde);
+  padding: 8px 12px; font-weight: 600; font-size: 0.8125rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dx-tabulator .tabulator-row.tabulator-group:hover { background: color-mix(in srgb, var(--dx-texto) 6%, var(--dx-superficie-2)); }
+}
+.dx-tabulator .tabulator-row.tabulator-group .tabulator-arrow { margin-right: 10px; border-left-color: var(--dx-texto-suave); border-top-width: 4px; border-bottom-width: 4px; border-left-width: 5px; }
+.dx-tabulator .tabulator-row.tabulator-group.tabulator-group-visible .tabulator-arrow {
+  border-top: 5px solid var(--dx-texto-suave); border-left-width: 4px; border-right-width: 4px; border-left-color: transparent;
+}
+.dx-tabulator .tabulator-row.tabulator-group span { margin-left: 6px; color: var(--dx-texto-suave); font-weight: 400; }
+
+/* Totales */
+.dx-tabulator.tabulator .tabulator-tableholder .tabulator-table .tabulator-row.tabulator-calcs,
+.dx-tabulator.tabulator .tabulator-header .tabulator-calcs-holder,
+.dx-tabulator.tabulator .tabulator-header .tabulator-calcs-holder .tabulator-row,
+.dx-tabulator.tabulator .tabulator-footer .tabulator-calcs-holder,
+.dx-tabulator.tabulator .tabulator-footer .tabulator-calcs-holder .tabulator-row {
+  color: var(--dx-texto); background: var(--dx-superficie) !important; font-weight: 600; border-color: var(--dx-borde-fuerte);
+}
+.dx-tabulator.tabulator .tabulator-footer .tabulator-calcs-holder { border-top: 1px solid var(--dx-borde-fuerte); border-bottom: 1px solid var(--dx-borde); }
+.dx-tabulator.tabulator .tabulator-tableholder .tabulator-table .tabulator-row.tabulator-calcs.tabulator-calcs-bottom { border-top: 1px solid var(--dx-borde-fuerte); }
+
+/* Pie y paginación, con la estética de los botones de datx.ui */
+.dx-tabulator.tabulator .tabulator-footer { color: var(--dx-texto-suave); background: transparent; border-top: 0; font-weight: 400; }
+.dx-tabulator.tabulator .tabulator-footer .tabulator-footer-contents { padding: 10px 0 0; font-size: 0.8rem; }
+.dx-tabulator.tabulator .tabulator-footer .tabulator-paginator { color: var(--dx-texto-suave); }
+.dx-tabulator.tabulator .tabulator-footer .tabulator-page,
+.dx-tabulator.tabulator .tabulator-footer .tabulator-page-size {
+  min-width: 28px; height: 28px; margin: 0 2px; padding: 0 8px; font: inherit; font-size: 0.8rem; color: var(--dx-texto);
+  background: var(--dx-superficie); border: 0; border-radius: var(--dx-radio); box-shadow: inset 0 0 0 1px var(--dx-borde-fuerte);
+}
+.dx-tabulator.tabulator .tabulator-footer .tabulator-page-size { margin: 0 8px 0 4px; padding: 0 6px; }
+.dx-tabulator.tabulator .tabulator-footer .tabulator-page.active {
+  color: #fff; background: var(--dx-primario); box-shadow: none; font-weight: 600;
+}
+.dx-tabulator.tabulator .tabulator-footer .tabulator-page:disabled { opacity: 0.45; }
+@media (hover: hover) and (pointer: fine) {
+  .dx-tabulator.tabulator .tabulator-footer .tabulator-page:not(:disabled):not(.active):hover { color: var(--dx-texto); background: var(--dx-superficie-2); }
+}
+.dx-tabulator.tabulator .tabulator-footer .tabulator-page:focus-visible,
+.dx-tabulator.tabulator .tabulator-footer .tabulator-page-size:focus-visible { outline: 2px solid var(--dx-primario); outline-offset: 1px; }
+
+.dx-tabulator.tabulator .tabulator-placeholder .tabulator-placeholder-contents { color: var(--dx-texto-suave); font-size: 0.875rem; font-weight: 400; }
+
+/* ---------- Texto con formato (datx.markdown) ---------- */
+
+.dx-markdown { color: var(--dx-texto); line-height: 1.6; }
+.dx-markdown > :first-child { margin-top: 0; }
+.dx-markdown h1, .dx-markdown h2, .dx-markdown h3, .dx-markdown h4 { color: var(--dx-texto-titulo); margin: 1.2em 0 0.5em; }
+.dx-markdown p, .dx-markdown ul, .dx-markdown ol, .dx-markdown blockquote, .dx-markdown pre { margin: 0 0 0.8em; }
+.dx-markdown ul, .dx-markdown ol { padding-left: 1.4em; }
+.dx-markdown blockquote { padding-left: 0.9em; border-left: 3px solid var(--dx-borde-fuerte); color: var(--dx-texto-suave); }
+.dx-markdown code { font-family: ui-monospace, monospace; font-size: 0.85em; background: var(--dx-superficie-2); border-radius: 4px; padding: 0.1em 0.35em; }
+.dx-markdown pre { background: var(--dx-superficie-2); border-radius: var(--dx-radio); padding: 10px 12px; overflow-x: auto; }
+.dx-markdown pre code { background: none; padding: 0; }
+.dx-markdown table { border-collapse: collapse; width: 100%; font-size: 0.875rem; margin: 0 0 0.8em; }
+.dx-markdown th, .dx-markdown td { border-bottom: 1px solid var(--dx-borde); padding: 6px 8px; text-align: left; }
+.dx-markdown th { color: var(--dx-texto-titulo); }
+.dx-markdown hr { border: 0; border-top: 1px solid var(--dx-borde); margin: 1.2em 0; }
+
+
+/* Modo «Editar textos» del portal: los textos del catálogo se marcan y se eligen con un clic. */
+body.dx-editando [data-dx-texto],
+body.dx-editando [data-dx-texto-attr] {
+  /* Color del propio texto: se ve también sobre botones y fondos de color. */
+  outline: 1px dashed color-mix(in srgb, currentColor 55%, transparent);
+  outline-offset: 2px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+body.dx-editando [data-dx-texto]:hover,
+body.dx-editando [data-dx-texto-attr]:hover {
+  outline-style: solid;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+body.dx-editando .dx-texto-resaltado {
+  outline: 2px solid var(--dx-primario);
+  background: color-mix(in srgb, var(--dx-primario) 16%, transparent);
+}

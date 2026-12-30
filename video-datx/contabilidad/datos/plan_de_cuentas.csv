@@ -1,0 +1,65 @@
+﻿codigo,cuenta,capitulo,grupo,rubro,tipo,saldo_normal,regularizadora
+1.1.01.01,Caja,Activo,Activo corriente,Caja y bancos,activo,deudor,no
+1.1.01.02,Banco cuenta corriente,Activo,Activo corriente,Caja y bancos,activo,deudor,no
+1.1.01.03,Valores a depositar,Activo,Activo corriente,Caja y bancos,activo,deudor,no
+1.1.02.01,Fondos comunes de inversión,Activo,Activo corriente,Inversiones temporarias,activo,deudor,no
+1.1.03.01,Deudores por ventas,Activo,Activo corriente,Créditos por ventas,activo,deudor,no
+1.1.03.02,Previsión para deudores incobrables,Activo,Activo corriente,Créditos por ventas,activo,acreedor,si
+1.1.04.01,IVA crédito fiscal,Activo,Activo corriente,Otros créditos,activo,deudor,no
+1.1.04.02,IVA saldo a favor,Activo,Activo corriente,Otros créditos,activo,deudor,no
+1.1.04.03,Anticipos de impuesto a las ganancias,Activo,Activo corriente,Otros créditos,activo,deudor,no
+1.1.04.04,Seguros pagados por adelantado,Activo,Activo corriente,Otros créditos,activo,deudor,no
+1.1.05.01,Mercaderías línea Hogar,Activo,Activo corriente,Bienes de cambio,activo,deudor,no
+1.1.05.02,Mercaderías línea Industrial,Activo,Activo corriente,Bienes de cambio,activo,deudor,no
+1.2.01.01,Depósitos en garantía,Activo,Activo no corriente,Créditos no corrientes,activo,deudor,no
+1.2.02.01,Participaciones en otras sociedades,Activo,Activo no corriente,Inversiones permanentes,activo,deudor,no
+1.2.03.01,Rodados,Activo,Activo no corriente,Bienes de uso,activo,deudor,no
+1.2.03.02,"Muebles, útiles e instalaciones",Activo,Activo no corriente,Bienes de uso,activo,deudor,no
+1.2.03.03,Equipos de computación,Activo,Activo no corriente,Bienes de uso,activo,deudor,no
+1.2.03.04,Amortización acumulada bienes de uso,Activo,Activo no corriente,Bienes de uso,activo,acreedor,si
+1.2.04.01,Software y licencias,Activo,Activo no corriente,Activos intangibles,activo,deudor,no
+1.2.04.02,Amortización acumulada intangibles,Activo,Activo no corriente,Activos intangibles,activo,acreedor,si
+2.1.01.01,Proveedores de mercaderías,Pasivo,Pasivo corriente,Deudas comerciales,pasivo,acreedor,no
+2.1.01.02,Acreedores por gastos y servicios,Pasivo,Pasivo corriente,Deudas comerciales,pasivo,acreedor,no
+2.1.02.01,Préstamos bancarios corrientes,Pasivo,Pasivo corriente,Préstamos,pasivo,acreedor,no
+2.1.03.01,Sueldos a pagar,Pasivo,Pasivo corriente,Remuneraciones y cargas sociales,pasivo,acreedor,no
+2.1.03.02,Cargas sociales a pagar,Pasivo,Pasivo corriente,Remuneraciones y cargas sociales,pasivo,acreedor,no
+2.1.03.03,Provisión sueldo anual complementario,Pasivo,Pasivo corriente,Remuneraciones y cargas sociales,pasivo,acreedor,no
+2.1.04.01,IVA débito fiscal,Pasivo,Pasivo corriente,Cargas fiscales,pasivo,acreedor,no
+2.1.04.02,IVA a pagar,Pasivo,Pasivo corriente,Cargas fiscales,pasivo,acreedor,no
+2.1.04.03,Ingresos brutos a pagar,Pasivo,Pasivo corriente,Cargas fiscales,pasivo,acreedor,no
+2.1.04.04,Impuesto a las ganancias a pagar,Pasivo,Pasivo corriente,Cargas fiscales,pasivo,acreedor,no
+2.1.05.01,Anticipos recibidos de clientes,Pasivo,Pasivo corriente,Anticipos de clientes,pasivo,acreedor,no
+2.1.06.01,Dividendos a pagar,Pasivo,Pasivo corriente,Otras deudas,pasivo,acreedor,no
+2.1.07.01,Previsión para juicios,Pasivo,Pasivo corriente,Previsiones,pasivo,acreedor,no
+2.2.01.01,Préstamos bancarios no corrientes,Pasivo,Pasivo no corriente,Préstamos no corrientes,pasivo,acreedor,no
+2.2.02.01,Impuesto diferido,Pasivo,Pasivo no corriente,Pasivo por impuesto diferido,pasivo,acreedor,no
+3.1.01.01,Capital suscripto e integrado,Patrimonio neto,Patrimonio neto,Capital social,patrimonio_neto,acreedor,no
+3.1.02.01,Ajuste de capital,Patrimonio neto,Patrimonio neto,Ajuste de capital,patrimonio_neto,acreedor,no
+3.1.03.01,Reserva legal,Patrimonio neto,Patrimonio neto,Reservas,patrimonio_neto,acreedor,no
+3.1.04.01,Resultados no asignados,Patrimonio neto,Patrimonio neto,Resultados no asignados,patrimonio_neto,acreedor,no
+4.1.01.01,Ventas línea Hogar,Resultados,Resultado bruto,Ventas,ingreso,acreedor,no
+4.1.01.02,Ventas línea Industrial,Resultados,Resultado bruto,Ventas,ingreso,acreedor,no
+4.1.01.03,Devoluciones y bonificaciones,Resultados,Resultado bruto,Ventas,ingreso,deudor,si
+4.1.02.01,Costo de ventas línea Hogar,Resultados,Resultado bruto,Costo de ventas,egreso,deudor,no
+4.1.02.02,Costo de ventas línea Industrial,Resultados,Resultado bruto,Costo de ventas,egreso,deudor,no
+4.2.01.01,Sueldos comerciales,Resultados,Gastos operativos,Gastos de comercialización,egreso,deudor,no
+4.2.01.02,Cargas sociales comerciales,Resultados,Gastos operativos,Gastos de comercialización,egreso,deudor,no
+4.2.01.03,Fletes y distribución,Resultados,Gastos operativos,Gastos de comercialización,egreso,deudor,no
+4.2.01.04,Publicidad y marketing,Resultados,Gastos operativos,Gastos de comercialización,egreso,deudor,no
+4.2.01.05,Impuesto a los ingresos brutos,Resultados,Gastos operativos,Gastos de comercialización,egreso,deudor,no
+4.2.01.06,Deudores incobrables,Resultados,Gastos operativos,Gastos de comercialización,egreso,deudor,no
+4.2.02.01,Sueldos administrativos,Resultados,Gastos operativos,Gastos de administración,egreso,deudor,no
+4.2.02.02,Cargas sociales administrativas,Resultados,Gastos operativos,Gastos de administración,egreso,deudor,no
+4.2.02.03,Alquileres,Resultados,Gastos operativos,Gastos de administración,egreso,deudor,no
+4.2.02.04,Servicios (energía e internet),Resultados,Gastos operativos,Gastos de administración,egreso,deudor,no
+4.2.02.05,Honorarios profesionales,Resultados,Gastos operativos,Gastos de administración,egreso,deudor,no
+4.2.02.06,Seguros,Resultados,Gastos operativos,Gastos de administración,egreso,deudor,no
+4.2.02.07,Amortizaciones,Resultados,Gastos operativos,Gastos de administración,egreso,deudor,no
+4.2.02.08,Gastos generales,Resultados,Gastos operativos,Gastos de administración,egreso,deudor,no
+4.3.01.01,Rendimientos de inversiones,Resultados,Resultados financieros y otros,Resultados financieros y por tenencia,ingreso,acreedor,no
+4.3.01.02,Intereses perdidos,Resultados,Resultados financieros y otros,Resultados financieros y por tenencia,egreso,deudor,no
+4.3.01.03,Comisiones e impuestos bancarios,Resultados,Resultados financieros y otros,Resultados financieros y por tenencia,egreso,deudor,no
+4.3.02.01,Otros ingresos,Resultados,Resultados financieros y otros,Otros ingresos y egresos,ingreso,acreedor,no
+4.3.02.02,Otros egresos,Resultados,Resultados financieros y otros,Otros ingresos y egresos,egreso,deudor,no
+4.4.01.01,Impuesto a las ganancias,Resultados,Impuestos sobre el resultado,Impuesto a las ganancias,egreso,deudor,no

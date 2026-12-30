@@ -16,6 +16,8 @@ export type GuionChat = {
   cursor: [number, number, number];
   /** Al enviar, el pedido y la cámara quedan quietos (la escena termina ahí, sin conversación). */
   quieto?: boolean;
+  /** Pregunta del chat vacío. */
+  titulo?: string;
 };
 
 export const BOTON_ENVIAR: Punto = [1578, 997];
@@ -53,7 +55,7 @@ export const ChatUI: React.FC<{t: number; guion: GuionChat}> = ({t, guion}) => {
       <div className="ventana-barra"><i /><i /><i /><span>Asistente · conectado a datx</span></div>
       <div className="chat">
         <div className="vacio" style={{opacity: quieto ? 1 : 1 - p(t, envia, envia + 0.4, einout)}}>
-          <b>¿Qué bloque armamos hoy?</b>
+          <b>{guion.titulo ?? '¿Qué bloque armamos hoy?'}</b>
           <small>Describilo con tus palabras y lo construyo con tus datos.</small>
         </div>
         <div className="conv">

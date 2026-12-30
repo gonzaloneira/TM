@@ -12,6 +12,7 @@ import {ChatFlujo, Flujo} from './pedidos/Escenas';
 import {DURACION_FLUJO, ESCENAS_FLUJO} from './pedidos/guion';
 import {CierreFlujo} from './escenas/Marca';
 import {DatxAnticipos, DURACION_1, DURACION_2, PedidosAnticipos} from './anticipos/Videos';
+import {Contabilidad, DUR_CONTABILIDAD} from './contabilidad/Video';
 import {MiniaturaPedidos, MiniaturaTablero} from './anticipos/Miniaturas';
 import {EscenaPlaya, EscenaRenuncia, LaminaEquipo, LaminaPlanilla} from './renuncia/Laminas';
 import {DUR_PRESENTACION, Presentacion} from './presentacion/Video';
@@ -46,6 +47,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="PedidosAnticipos" component={PedidosAnticipos} durationInFrames={DURACION_2} fps={30} width={1920} height={1080} />
     </Folder>
     <Composition id="PresentacionDatx" component={Presentacion} durationInFrames={DUR_PRESENTACION} fps={30} width={1920} height={1080} />
+    <Composition id="Contabilidad" component={Contabilidad} durationInFrames={DUR_CONTABILIDAD} fps={30} width={1920} height={1080} />
     <Folder name="Presentacion">
       <Still id="Miniatura" component={Miniatura} width={1280} height={720} />
       {Object.entries(LAMINAS_PRESENTACION).map(([id, c]) => <Still key={id} id={id} component={c} width={1920} height={1080} />)}
