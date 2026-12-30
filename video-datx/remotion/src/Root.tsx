@@ -14,6 +14,7 @@ import {CierreFlujo} from './escenas/Marca';
 import {DatxAnticipos, DURACION_1, DURACION_2, PedidosAnticipos} from './anticipos/Videos';
 import {EscenaPlaya, EscenaRenuncia, LaminaEquipo, LaminaPlanilla} from './renuncia/Laminas';
 import {DUR_PRESENTACION, Presentacion} from './presentacion/Video';
+import {Miniatura} from './presentacion/Miniatura';
 import {LAMINAS_PRESENTACION} from './presentacion/Laminas';
 
 loadFont({family: 'Figtree', url: staticFile('Figtree.woff2'), weight: '400 800'});
@@ -43,6 +44,7 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Composition id="PresentacionDatx" component={Presentacion} durationInFrames={DUR_PRESENTACION} fps={30} width={1920} height={1080} />
     <Folder name="Presentacion">
+      <Still id="Miniatura" component={Miniatura} width={1280} height={720} />
       {Object.entries(LAMINAS_PRESENTACION).map(([id, c]) => <Still key={id} id={id} component={c} width={1920} height={1080} />)}
     </Folder>
     <Folder name="Renuncia">
