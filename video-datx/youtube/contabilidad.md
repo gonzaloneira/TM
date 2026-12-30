@@ -11,6 +11,8 @@ Mayores llenos de códigos, asientos que se buscan por otro menú y listados en 
 
 En este video, el pedido a la IA es: "Rearmá mi contabilidad en datx: un tablero con el estado de resultados por mes, en pesos y en dólares. Al tocar un importe quiero ver el mayor y, desde ahí, el asiento."
 
+Tu sistema contable sigue siendo el mismo: no hay que cambiarlo ni migrar nada. datx toma esa información y la rearma para que la veas mejor.
+
 0:00 ¿Tu sistema contable se ve así?
 0:29 Pedile a la IA que lo rearme en datx
 0:47 Ya podés usar tu tablero
