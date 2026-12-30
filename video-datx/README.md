@@ -33,6 +33,14 @@ Remotion tiene licencia gratuita para personas y empresas de hasta 3 empleados; 
 cd remotion && npm run audio && npm run render-pedidos
 ```
 
+## Video de presentación: "Todo empezó con una planilla"
+
+`datx-presentacion.mp4` (~80 s): qué es datx, en una sola toma sin cortes. Está en la composición `PresentacionDatx` (`remotion/src/presentacion/Video.tsx`: los tiempos están en `T` y los textos en `FRASES`); el libreto, en `presentacion/LIBRETO.md`. Los datos son de ejemplo.
+
+```bash
+cd remotion && python3 ../audio.py public/audio --presentacion && npm run render-presentacion
+```
+
 ## Versiones con pantallas de anticipo
 
 Los mismos dos videos, pero antes de cada momento clave aparece una pantalla con letra grande (4 s) que anticipa la escena siguiente. No están los pasos de la IA procesando: después del pedido se ve la pantalla de bloques de datx, el aviso de subida y el bloque nuevo que aparece en su carpeta. Entre tramos no hay fundido cruzado: cada uno se funde al fondo y entra el siguiente.

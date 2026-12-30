@@ -3,8 +3,8 @@ import {AbsoluteFill, random} from 'remotion';
 import {LOGO_DEFS} from '../logo';
 
 /** Diseño del video "Todo empezó con una planilla": cuadros quietos para aprobar antes de animar. */
-const C = {fondo: '#F4F7F5', tinta: '#0F2C2A', gris: '#8A9A96', linea: '#C6D2CE', suave: '#E6EDEA', verde: '#138A6A', menta: '#20D49A', lima: '#B0D86E', rojo: '#D6452D', rosa: '#FBE3DE', oscuro: '#082121'};
-const MONO = 'JetBrains Mono, monospace';
+export const C = {fondo: '#F4F7F5', tinta: '#0F2C2A', gris: '#8A9A96', linea: '#C6D2CE', suave: '#E6EDEA', verde: '#138A6A', menta: '#20D49A', lima: '#B0D86E', rojo: '#D6452D', rosa: '#FBE3DE', oscuro: '#082121'};
+export const MONO = 'JetBrains Mono, monospace';
 
 const Lienzo: React.FC<{fondo?: string; children: React.ReactNode}> = ({fondo = C.fondo, children}) => (
   <AbsoluteFill style={{background: fondo, fontFamily: 'Figtree, sans-serif'}}>
@@ -22,7 +22,7 @@ const Frase: React.FC<{a: string; b?: string; color?: string}> = ({a, b, color =
 );
 
 /** Celda seleccionada, el motivo del video. */
-const Celda: React.FC<{x: number; y: number; w: number; h: number; color?: string; fondo?: string; children?: React.ReactNode}> = ({x, y, w, h, color = C.verde, fondo = '#fff', children}) => (
+export const Celda: React.FC<{x: number; y: number; w: number; h: number; color?: string; fondo?: string; children?: React.ReactNode}> = ({x, y, w, h, color = C.verde, fondo = '#fff', children}) => (
   <g>
     <rect x={x} y={y} width={w} height={h} fill={fondo} stroke={color} strokeWidth={7} />
     <rect x={x + w - 11} y={y + h - 11} width={22} height={22} fill={color} stroke={fondo} strokeWidth={5} />
@@ -39,7 +39,7 @@ export const P1Celda: React.FC = () => (
   </Lienzo>
 );
 
-const VERSIONES: [string, string][] = [
+export const VERSIONES: [string, string][] = [
   ['ventas.xlsx', '1.284.500'], ['ventas_v2.xlsx', '1.291.200'], ['ventas_v3.xlsx', '1.279.840'], ['ventas_FINAL.xlsx', '1.302.115'],
   ['ventas_FINAL_v2.xlsx', '1.284.900'], ['ventas_FINAL_ok.xlsx', '1.297.360'], ['ventas_FINAL_esta_sí.xlsx', '1.310.070'],
 ];
@@ -99,7 +99,7 @@ export const P3Error: React.FC = () => {
 };
 
 /** Ruido suave para las líneas torcidas. */
-const onda = (i: number, x: number, s: string) => Math.sin(x / (70 + 60 * random(s + i)) + random(s + 'f' + i) * 6) * 26 + Math.sin(x / 190 + i * 1.7) * 30;
+export const onda = (i: number, x: number, s: string) => Math.sin(x / (70 + 60 * random(s + i)) + random(s + 'f' + i) * 6) * 26 + Math.sin(x / 190 + i * 1.7) * 30;
 export const P4Giro: React.FC = () => {
   const orden = (x: number) => Math.min(1, Math.max(0, (x - 420) / 760)) ** 0.8;
   const linea = (pts: [number, number][]) => 'M' + pts.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join(' L');
@@ -124,17 +124,17 @@ export const P4Giro: React.FC = () => {
 /* ---------- Las herramientas, sobre la misma grilla ---------- */
 
 type Mod = {n: string; dib: React.ReactNode};
-const Persona: React.FC<{x: number; y: number; f: string; l: string}> = ({x, y, f, l}) => <g><circle cx={x} cy={y} r={27} fill={f} /><text x={x} y={y + 9} fontSize={25} fontWeight={800} fill={C.oscuro} textAnchor="middle">{l}</text></g>;
+export const Persona: React.FC<{x: number; y: number; f: string; l: string}> = ({x, y, f, l}) => <g><circle cx={x} cy={y} r={27} fill={f} /><text x={x} y={y + 9} fontSize={25} fontWeight={800} fill={C.oscuro} textAnchor="middle">{l}</text></g>;
 /** Módulos de 540×310. */
-const MODS: Mod[] = [
+export const MODS: Mod[] = [
   {n: 'Ventas', dib: [70, 105, 88, 140, 122, 172].map((h, i) => <rect key={i} x={40 + i * 78} y={280 - h} width={54} height={h} fill={i === 5 ? C.menta : C.verde} opacity={i === 5 ? 1 : 0.35 + i * 0.1} />)},
   {n: 'Pedidos', dib: (
     <g>
       <path d="M96 190 H444" stroke={C.linea} strokeWidth={6} />
       <path d="M96 190 H270" stroke={C.menta} strokeWidth={6} />
-      <Persona x={96} y={190} f={C.menta} l="V" /><Persona x={270} y={190} f={C.lima} l="D" />
+      <Persona x={96} y={190} f={C.menta} l="V" /><Persona x={270} y={190} f="#A8EADF" l="G" />
       <circle cx={444} cy={190} r={27} fill="#fff" stroke={C.linea} strokeWidth={5} />
-      {['Cargado', 'Armado', 'Despachado'].map((t, i) => <text key={t} x={96 + i * 174} y={258} fontSize={27} fontWeight={600} fill={i < 2 ? C.tinta : C.gris} textAnchor="middle">{t}</text>)}
+      {['Cargado', 'Aprobado', 'Despachado'].map((t, i) => <text key={t} x={96 + i * 174} y={258} fontSize={27} fontWeight={600} fill={i < 2 ? C.tinta : C.gris} textAnchor="middle">{t}</text>)}
     </g>
   )},
   {n: 'Aprobaciones', dib: [0, 1, 2].map((i) => (

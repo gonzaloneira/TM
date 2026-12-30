@@ -98,7 +98,7 @@ def env_adsr(n, a=0.005, d=0.1, s=0.6, r=0.05):
     return e
 
 
-def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8):
+def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8, ORDEN=(0, 1, 2, 3)):
     n = int(DUR * SR)
     L = np.zeros(n)
     R = np.zeros(n)
@@ -118,7 +118,7 @@ def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8):
     t = 0.0
     k = 0
     while t < DUR:
-        raiz, notas = acordes[k % 4]
+        raiz, notas = acordes[ORDEN[k % 4]]
         largo = 2 * compas
         hay_ritmo = INTRO_FIN - 0.01 <= t < CIERRE
         # colchón ancho (estéreo por desafinación)
@@ -153,7 +153,7 @@ def musica(DUR=DUR, INTRO_FIN=INTRO_FIN, CIERRE=CIERRE, MELODIA=28.8):
                 mezclar(R, s, t + i * beat / 2, 0.16)
         # melodía tipo campana (desde la escena del bloque)
         if MELODIA - 2 * compas <= t < CIERRE + 2 * compas:
-            for pos, m in melodia[k % 4]:
+            for pos, m in melodia[ORDEN[k % 4]]:
                 dn = int(0.7 * SR)
                 ta = np.arange(dn) / SR
                 s = (np.sin(2 * np.pi * hz(m) * ta) + 0.25 * np.sin(2 * np.pi * hz(m) * 2 * ta)) * np.exp(-ta * 5)
@@ -263,9 +263,39 @@ def anticipos(d):
     guardar(os.path.join(d, 'tecleo-aplicaciones.wav'), tecleo(PROMPT_APLICACIONES, *PD_ESCRIBE), 0.35)
 
 
+def error():
+    """Golpe grave que cae: se borró la fila."""
+    dn = int(1.1 * SR)
+    tt = np.arange(dn) / SR
+    f = 60 + 120 * np.exp(-tt * 9)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 4)
+    return s + 0.25 * sierra_suave(98, tt, 6, 0.6) * np.exp(-tt * 6) + 0.25 * sierra_suave(104, tt, 6, 0.6) * np.exp(-tt * 6)
+
+
+def presentacion(d):
+    """Video "Todo empezó con una planilla" (79,5 s): la música se corta cuando se borra la fila (32,7 s) y vuelve con el giro."""
+    bloque = 8 * 60 / 118
+    m = np.zeros((int(79.5 * SR), 2))
+    a = musica(DUR=36.0, INTRO_FIN=3 * bloque, CIERRE=99, MELODIA=999, ORDEN=(2, 3, 0, 1))
+    corte = int(32.7 * SR)
+    a = a[:corte]
+    a[-900:] *= np.linspace(1, 0, 900)[:, None]
+    m[:corte] += a
+    t0 = 35.0
+    b = musica(DUR=79.5 - t0, INTRO_FIN=2 * bloque, CIERRE=34.6, MELODIA=4 * bloque + 0.01)
+    i = int(t0 * SR)
+    m[i:i + len(b)] += b[:len(m) - i]
+    guardar(os.path.join(d, 'musica-presentacion.wav'), m, 0.8)
+    guardar(os.path.join(d, 'error.wav'), error(), 0.7)
+    guardar(os.path.join(d, 'tecleo-celda.wav'), tecleo('123456789', 0.0, 0.8), 0.3)
+
+
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else '.'
     os.makedirs(d, exist_ok=True)
+    if '--presentacion' in sys.argv:
+        presentacion(d)
+        sys.exit()
     if '--anticipos' in sys.argv:
         anticipos(d)
         sys.exit()
@@ -280,3 +310,4 @@ if __name__ == '__main__':
     guardar(os.path.join(d, 'tecleo-pedidos.wav'), tecleo(PD_PROMPT, *PD_ESCRIBE), 0.35)
     guardar(os.path.join(d, 'tecleo-corto.wav'), tecleo('abcdefghijklmnopq', 0.0, 1.3), 0.3)
     anticipos(d)
+    presentacion(d)
