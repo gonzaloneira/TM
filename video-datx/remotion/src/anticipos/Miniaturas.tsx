@@ -101,3 +101,33 @@ export const MiniaturaPedidosC: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/** Opción D: pareja de MiniaturaTablero. El pedido arriba y las dos aplicaciones abajo. */
+export const MiniaturaPedidosD: React.FC = () => (
+  <Base lineas={['Pedí tu', 'aplicación']} tam={114}>
+    {[
+      {n: 'Ventas', b: 'Cargar', x: 664, y: 226, r: -2, ico: 'M-44 -34 H-28 L-12 22 H34 L46 -16 H-22', ruedas: true},
+      {n: 'Depósito', b: 'Despachar', x: 952, y: 240, r: 2.5, ico: 'M0 -44 L42 -22 V24 L0 46 L-42 24 V-22 Z M-42 -22 L0 0 L42 -22 M0 0 V46', ruedas: false},
+    ].map((a) => (
+      <g key={a.n} transform={`translate(${a.x} ${a.y}) rotate(${a.r} 134 190)`}>
+        <rect x={8} y={14} width={268} height={380} rx={34} fill="#000" opacity={0.3} />
+        <rect width={268} height={380} rx={34} fill="#fff" />
+        <rect x={69} y={36} width={130} height={130} rx={30} fill="#20D49A" />
+        <g transform="translate(134 101)" fill="none" stroke="#062B24" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round">
+          <path d={a.ico} />
+          {a.ruedas && <><circle cx={-6} cy={42} r={5} /><circle cx={28} cy={42} r={5} /></>}
+        </g>
+        <text x={134} y={232} fontSize={50} fontWeight={800} letterSpacing="-0.025em" fill={C.tinta} textAnchor="middle">{a.n}</text>
+        <rect x={24} y={276} width={220} height={74} rx={16} fill="#DDF8EC" />
+        <text x={134} y={325} fontSize={36} fontWeight={800} fill="#13836C" textAnchor="middle">{a.b}</text>
+      </g>
+    ))}
+    <g transform="translate(626 62) rotate(-2.5 305 62)">
+      <rect x={6} y={12} width={610} height={122} rx={22} fill="#000" opacity={0.35} />
+      <rect width={610} height={122} rx={22} fill="#fff" stroke={C.menta} strokeWidth={8} />
+      <text x={30} y={76} fontSize={41} fontWeight={700} letterSpacing="-0.03em" fill={C.tinta}>Armame una aplicación…</text>
+      <rect x={514} y={22} width={78} height={78} rx={16} fill="#13A97C" />
+      <path d="M553 82 V42 M536 58 L553 41 L570 58" fill="none" stroke="#fff" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  </Base>
+);
