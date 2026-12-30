@@ -1,6 +1,6 @@
 # Ficha de YouTube: pedidos entre ventas y depósito
 
-Video: `datx-pedidos-deposito-anticipos.mp4` · Miniatura: `youtube/miniatura-pedidos.png`
+Video: `datx-pedidos-deposito-anticipos.mp4` · Miniatura: `youtube/miniatura-pedidos-A.png`, `-B.png` o `-C.png` (a elegir)
 
 **Título:** Pedidos entre ventas y depósito, sin llamadas ni planillas | datx
 
