@@ -1,6 +1,8 @@
 # Video: datx, de un prompt a un bloque
 
 > Canal de YouTube de datx: youtube.com/@datx-ok. En descripciones y mensajes va siempre el link del canal, no el de cada video. Los links van cortos, sin https://: youtube.com/@datx-ok y datx.com.ar.
+>
+> Fichas de YouTube (título, descripción, etiquetas) y miniaturas de los tres videos: `youtube/`. Las miniaturas salen de las composiciones `Miniatura`, `MiniaturaTablero` y `MiniaturaPedidos` (`npx remotion still … --scale=1.5`).
 
 Video de 49 s (1920×1080, 30 fps) hecho con [Remotion](https://www.remotion.dev).
 
