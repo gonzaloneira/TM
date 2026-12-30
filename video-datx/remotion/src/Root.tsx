@@ -13,6 +13,7 @@ import {DURACION_FLUJO, ESCENAS_FLUJO} from './pedidos/guion';
 import {CierreFlujo} from './escenas/Marca';
 import {DatxAnticipos, DURACION_1, DURACION_2, PedidosAnticipos} from './anticipos/Videos';
 import {EscenaPlaya, EscenaRenuncia, LaminaEquipo, LaminaPlanilla} from './renuncia/Laminas';
+import {LAMINAS_PRESENTACION} from './presentacion/Laminas';
 
 loadFont({family: 'Figtree', url: staticFile('Figtree.woff2'), weight: '400 800'});
 loadFont({family: 'JetBrains Mono', url: staticFile('JetBrainsMono.woff2'), weight: '500'});
@@ -38,6 +39,9 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Con-anticipos">
       <Composition id="DatxAnticipos" component={DatxAnticipos} durationInFrames={DURACION_1} fps={30} width={1920} height={1080} />
       <Composition id="PedidosAnticipos" component={PedidosAnticipos} durationInFrames={DURACION_2} fps={30} width={1920} height={1080} />
+    </Folder>
+    <Folder name="Presentacion">
+      {Object.entries(LAMINAS_PRESENTACION).map(([id, c]) => <Still key={id} id={id} component={c} width={1920} height={1080} />)}
     </Folder>
     <Folder name="Renuncia">
       <Still id="LaminaPlanilla" component={LaminaPlanilla} width={1920} height={1080} />
