@@ -19,7 +19,9 @@ const adj = Object.fromEntries(m.adjuntos.map((a) => [a.nombre, {columnas: [], f
 const boot = {token: 'x', marca: {}, textos: m.textos, adjuntos: m.adjuntos, preferencias: {}, consultas: {}, acciones: {}, correos: {}, api: '/api'};
 const js = (s) => s.replace(/<\/script/g, '<\\/script');
 const html = `<!doctype html><html lang="es" data-tema="claro"><head><meta charset="utf-8"><style>${leer('runtime/lib/tom-select.min.css')}</style><style>${leer('runtime/lib/vanilla-calendar.min.css')}</style><style>${leer('runtime/datx.css')}</style>
-<style>:root{--dx-primario:#0f766e;--dx-fuente:Inter,sans-serif}*{caret-color:transparent}::-webkit-scrollbar{width:0;height:0}</style>
+<style>:root{--dx-primario:#0f766e;--dx-fuente:Inter,sans-serif}*{caret-color:transparent}
+/* El tablero usa un gris muy claro en el buscador y las fechas (12 %): en video se pierde contra el blanco, así que se refuerza. */
+.herr .dx-input{background-color:#D9DEE5!important}.herr .dx-input:not(:focus){box-shadow:inset 0 0 0 1px #B9C2CE!important}.herr .dx-input::placeholder{color:#55637A!important}::-webkit-scrollbar{width:0;height:0}</style>
 <script>window.__DATX__=${js(JSON.stringify(boot))};window.fetch=async(u,o)=>{const b=JSON.parse(o&&o.body||'{}');const r=/adjunto/.test(u)?window.__ADJ__[b.nombre]:{ok:true};return new Response(JSON.stringify(r),{status:200,headers:{'content-type':'application/json'}})};window.__ADJ__=${js(JSON.stringify(adj))}</script>
 <script>${js(leer('runtime/lib/tom-select.min.js'))}</script><script>${js(leer('runtime/lib/vanilla-calendar.min.js'))}</script><script>${js(leer('runtime/datx.js'))}</script></head><body>${leer('tablero.html')}</body></html>`;
 

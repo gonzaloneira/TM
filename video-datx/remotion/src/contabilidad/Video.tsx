@@ -19,9 +19,9 @@ export const TRAMOS: Tramo[] = [
   {tipo: 'escena', nombre: 'Sistema viejo', dur: s(DUR_VIEJO), render: () => <Viejo />},
   {tipo: 'anticipo', texto: 'Pedile a la IA que lo rearme en datx', destacarDesde: 5},
   {tipo: 'escena', nombre: 'Pedido', dur: s(14.0), render: () => <PedidoEscena guion={GUION} tecleo="tecleo-contabilidad.wav" />},
-  {tipo: 'escena', nombre: 'Rearmado', dur: s(DUR_REARMADO), render: () => <Rearmado />},
   {tipo: 'listo', texto: 'Ya podés usar tu tablero', destacarDesde: 3},
-  {tipo: 'escena', nombre: 'Tablero', dur: s(DUR_TABLERO), render: () => <Tablero />},
+  {tipo: 'escena', nombre: 'Rearmado', dur: s(DUR_REARMADO), render: () => <Rearmado />},
+  {tipo: 'escena', nombre: 'Tablero', pegado: true, dur: s(DUR_TABLERO), render: () => <Tablero />},
   {tipo: 'escena', nombre: 'Cierre', dur: 195, render: () => <Cierre name="Cierre" style={CENTRADO} lema="Tu contabilidad, del resultado al asiento." destacarDesde={2} tam={104} ancho={1250} />},
 ];
 export const DUR_CONTABILIDAD = duracionTotal(TRAMOS);

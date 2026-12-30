@@ -106,7 +106,7 @@ export const Rearmado: React.FC = () => {
   const x = lerp(0, 1920, k);
   return (
     <>
-      <Titular t={t} frases={[[0.1, 'La IA lo rearma', 'en datx']]} />
+      <Titular t={t} frases={[[0.1, 'De tu sistema viejo', 'a tu tablero en datx']]} />
       <Pantalla zoom={1} foco={[960, 540]} style={BAJO_TITULAR}>
         <ViejoUI t={7.5} />
         <div style={{position: 'absolute', inset: 0, clipPath: `inset(0 ${1920 - x}px 0 0)`}}><Img src={foto('00-anual')} style={LLENO} /></div>
